@@ -229,6 +229,16 @@
         "uri": "at://did:plc:6vxjigxrqizmbo56gojxico3/app.bsky.feed.post/3n35phh4fgs25",
         "cid": "bafyreicaf5jjaudwtamggdoxqykx4jxow3ol32y5plokobk4hsfvtsm2ry"
       }
+    },
+    "src\\content\\blog\\muxl-two-ways.mdx": {
+      "contentHash": "5085e3ed75227599a5e6a81427ca6e0e54a36e6f1570bba41588ddcd840429bc",
+      "atUri": "at://did:plc:6vxjigxrqizmbo56gojxico3/site.standard.document/3n3fvci6vt52s",
+      "lastPublished": "2026-11-28T23:48:41.955Z",
+      "slug": "muxl-two-ways",
+      "bskyPostRef": {
+        "uri": "at://did:plc:6vxjigxrqizmbo56gojxico3/app.bsky.feed.post/3n3fvciygog2i",
+        "cid": "bafyreiaifietonfd23t3qrn7em6fdvifjcnihcmxz2fsmxaosylholmjku"
+      }
     }
   },
   "publication": {
