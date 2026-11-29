@@ -45,7 +45,7 @@ export const AT_ALTERNATES = {
 	'prism-wasm-web-tile': [`at://${T}/cafe.thunderbird.prism.game/3n2x6qcq6jkxq`],
 	// The saved daily game in its save-prompt and PDSls screenshots (the tile comes from its embed).
 	'contagion-web-tile-promises': [`at://${T}/cafe.thunderbird.contagion.game/3n35fdoxrgcj2`],
-	// The two videos and their tile posts it invites you to open (the squirrel and Videos come from their embeds).
+	// The two videos and their tile posts it invites you to open (the squirrel and Clips come from their embeds).
 	'muxl-two-ways': [
 		`at://${P}/cafe.thunderbird.video.track/3n3dr2mezr2oa`,
 		`at://${P}/cafe.thunderbird.tile.post/3n3fotmii2cxe`,

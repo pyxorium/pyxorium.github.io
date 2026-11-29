@@ -13,48 +13,48 @@ Here's a squirrel in Wash Park, eight seconds of it. Press play.
 
 <WebTile uri="at://did:plc:6vxjigxrqizmbo56gojxico3/ing.dasl.masl/3n3aakxwtwswp" height={540} />
 
-That video isn't one file. It's eight one-second pieces of picture and eight of sound, each its own file in the tile, stored in an atproto account. The strip along the top lights up as each second's piece arrives and is checked against its address. **Fetch all** asks for every piece at once and joins them back into one ordinary MP4, the same bytes every time.
+That video isn't one file. It's eight one-second pieces of picture and eight of sound, each its own file in the tile, stored in an atproto account. The strip along the top lights up as each second's piece arrives and is checked against its address, a CID made from the piece's own bytes. **Fetch all** asks for every piece at once and joins them back into one ordinary MP4, the same bytes every time.
 
-The squirrel video was made to try out MUXL, a new format from the DASL family. Getting eight seconds to play smoothly taught a few things. It worked best when the video used at most about a third of the connection, which for 720p means about 3.5 Mbit/s. To help dial it in, the player asks for the second you're watching and the next two seconds together, so the connection never sits idle. A small watchdog nudges the browser along if it stops to wait and forgets to start again. And the poster is made with the very first frame, so nothing jumps when the video starts.
+The squirrel video was made to try out MUXL, a new format from the DASL family. Getting eight seconds to play smoothly taught a few things. It worked best when the video used at most about a third of the viewer's connection; on mine that meant 720p at about 3.5 Mbit/s. To help keep it smooth, the player asks for the second you're watching and the next two seconds together, so the connection never sits idle. A small watchdog nudges the browser along if it stops to wait and forgets to start again. And the poster image is made from the very first frame, so nothing jumps when the video starts.
 
-The squirrel is one way to put a video in a web tile: **the tile brings its own player.** The rest of this post is about the other way, and then about trusting the code that plays a video in each.
+The squirrel shows one way to display video with a web tile: **the tile brings its own player.** This post also describes another way, where the video is only data, with no player code of its own, and a separate renderer web tile chosen by the host plays it. Each way asks you to trust something different.
 
 ## MUXL in a minute
 
-[MUXL](https://dasl.ing/muxl.html) (Media Uniform eXact Layout) is DASL's spec for video, edited by Eli Mallon at Streamplace. It's a strict, deterministic way of laying out an MP4, which gives it three properties this post leans on:
+Web tiles are part of DASL, a family of small specs built on content addresses. [MUXL](https://dasl.ing/muxl.html) (Media Uniform eXact Layout) is DASL's spec for video, edited by Eli Mallon at Streamplace. It's a strict, deterministic way of laying out an MP4, which gives it three properties this post leans on:
 
 - **The same bytes every time.** The same media always comes out byte for byte the same, so it always has the same address (CID). The pieces join back into one flat MP4, and you can check that the result is exactly the file you expected.
 - **Checked a second at a time.** Each piece is its own file with its own address, so a player can check every second as it arrives instead of waiting for a whole file. That's what the squirrel's strip shows, and the seconds bar in the concerts below.
 - **Separate tracks.** Picture and sound are separate pieces, so a player can fetch just the sound. That's **Listen only**, below.
 
-MUXL was made for Streamplace's livestreams, where each one-second segment is also signed by the streamer with S2PA, a provenance layer that sits beside MUXL. These videos aren't signed yet. Checking by address proves the bytes are the ones the record lists; it doesn't prove who filmed them. Streamplace's post [S2PA and MUXL: Bringing Video to Content-Addressed Systems](https://blog.stream.place/3mfd2zatm4c2s) explains both, and the code is at [streamplace/muxl](https://github.com/streamplace/muxl).
+MUXL was made for Streamplace's livestreams, where each one-second segment is also signed by the streamer with S2PA, a provenance layer that sits beside MUXL. The videos demoed in this blog post aren't signed yet; more on that in [Trusting the player, trusting the video](#trusting-the-player-trusting-the-video), below. Streamplace's post [S2PA and MUXL: Bringing Video to Content-Addressed Systems](https://blog.stream.place/3mfd2zatm4c2s) explains both, and the code is at [streamplace/muxl](https://github.com/streamplace/muxl).
 
 In addition to using it for video, I considered using MUXL for some Opus audio files I'd made, but found it added about 60% to the files. So the songs on [Mixtape Burndown](/blog/mixtape-burndown/) tapes stay in WebM.
 
-## The other way: a record the host plays
+## The other way: a data record the host plays
 
-On May 3, 2022, Waxahatchee opened for Jason Isbell and the 400 Unit at Red Rocks Amphitheatre, and I filmed "Fruits of My Labor" on my phone from the seats. Those 80 seconds are now 80 one-second pieces of picture and 80 of sound in my own atproto account, with one record that lists them all, played in [Raku](https://raku.lexicographer.space/) by a renderer tile called **Videos**.
+On May 3, 2022, Waxahatchee opened for Jason Isbell and the 400 Unit at Red Rocks Amphitheatre, and I filmed "Fruits of My Labor" on my phone from the seats. Those 80 seconds are now 80 one-second pieces of picture and 80 of sound in my own atproto account, with one record that lists them all, played in [Raku](https://raku.lexicographer.space/) by a renderer tile called **Clips**.
 
 [![Screenshot of the video's card picture: Waxahatchee on stage at Red Rocks at dusk, seen from the crowd, the stage roof and the red rocks behind, purple stage lights, the singer on both side screens.](../../assets/muxl-two-ways-waxahatchee-card.jpg)](https://raku.lexicographer.space/#t=at%3A%2F%2Fdid%3Aplc%3Arqbqpaaluty5v47jwciowpik%2Fcafe.thunderbird.video.track%2F3n3dr2mezr2oa&a=0)
 
 **[Open "Fruits of My Labor" in Raku](https://raku.lexicographer.space/#t=at%3A%2F%2Fdid%3Aplc%3Arqbqpaaluty5v47jwciowpik%2Fcafe.thunderbird.video.track%2F3n3dr2mezr2oa&a=0)** · [the post](https://raku.lexicographer.space/#t=at%3A%2F%2Fdid%3Aplc%3Arqbqpaaluty5v47jwciowpik%2Fcafe.thunderbird.tile.post%2F3n3fotmii2cxe&a=0)
 
-Unlike the squirrel, the concert can't play right here on this page yet. The Videos web tile renderer has no network of its own: the page showing it has to fetch each piece from the account's server, check it, and hand it over. Raku does that today. This blog doesn't yet, so for now the concerts open in Raku.
+Unlike the squirrel, the concert doesn't carry player code, so it needs a host to pick a player and feed it the pieces. This blog can't be that host yet, so for now the concerts open in Raku, which plays them with Clips.
 
-Here is the Videos renderer tile itself, opened on its own, with no video handed to it. It explains what it is and offers both concerts:
+Here is the Clips renderer tile itself, opened on its own, with no video handed to it. It explains what it is and offers both concerts' data records:
 
-<WebTile uri="at://did:plc:6vxjigxrqizmbo56gojxico3/ing.dasl.masl/3n3fk6nz7yw2i" height={540} />
+<WebTile uri="at://did:plc:6vxjigxrqizmbo56gojxico3/ing.dasl.masl/3n3hqsmajta2h" height={540} />
 
-### A video post is a song post with a different record
+### A video tile post is like a song tile post, but with a different record
 
-This is the same shape as songs. On [Mixtape Burndown](/blog/mixtape-burndown/), each imported song became its own `cafe.thunderbird.audio.track` record, played in Raku by a renderer tile called Tracks. A video is a `cafe.thunderbird.video.track` record, played by Videos. The record reuses the song record's show section (who, where, when, how it was recorded), and a video post is built exactly like a song post. Here are the No Expectations song post and the Fruits of My Labor video post side by side:
+This is the same shape as songs. On [Mixtape Burndown](/blog/mixtape-burndown/), each imported song became its own `cafe.thunderbird.audio.track` record (a record that follows the lexicon of that name), played in Raku by a renderer tile called Tracks. A video is a `cafe.thunderbird.video.track` record, played by Clips. The record reuses the song record's show section (who, where, when, how it was recorded), and a video post is built exactly like a song post. Here are the No Expectations song post and the Fruits of My Labor video post side by side:
 
 <JobsTable tintLast={false}>
 
 | Post | Song post | Video post |
 |---|---|---|
 | What's posted | A song from a show | A video from a show |
-| The post's `tile` | Tracks, a renderer tile | Videos, a renderer tile |
+| The post's `tile` | Tracks, a renderer tile | Clips, a renderer tile |
 | The post's `record` | `cafe.thunderbird.audio.track` | `cafe.thunderbird.video.track` |
 | The card | Title, band · venue · date · length | The video's card picture, title, band · venue · date · length |
 | In Tile posts | Play here, Expand, hearts | Play here, Expand, hearts |
@@ -65,13 +65,13 @@ Video tile post in the Raku web tile browser
 
 ![Screenshot of the video post in Raku's Tile posts, from @pyxorium.com: Waxahatchee opening for Jason Isbell and the 400 Unit at Red Rocks, May 3, 2022. Filmed from the audience. Below, the card: the picture of the stage at dusk with a Play here button, then Fruits of My Labor, Waxahatchee · Red Rocks Amphitheatre, Morrison, CO · May 3, 2022 · 1:20, Shared by @pyxorium.com, and a heart and Share at the bottom.](../../assets/muxl-two-ways-post-card.png)
 
-**[Open this post in Raku](https://raku.lexicographer.space/#t=at%3A%2F%2Fdid%3Aplc%3Arqbqpaaluty5v47jwciowpik%2Fcafe.thunderbird.tile.post%2F3n3fotmii2cxe&a=0)**
+**[Open this tile post in Raku](https://raku.lexicographer.space/#t=at%3A%2F%2Fdid%3Aplc%3Arqbqpaaluty5v47jwciowpik%2Fcafe.thunderbird.tile.post%2F3n3fotmii2cxe&a=0)**
 
 The `cafe.thunderbird.video.track` record isn't only for concerts. Its fields are worded for any event: who is performing or speaking, and the show, tour, series or event it was part of. A lecture would fit as well as a concert.
 
 ## Watching it
 
-Press play in Raku and Videos fetches the second you're watching and the next two seconds, then keeps five ahead once it's moving. Five rather than two because an account's server doesn't answer every request in the same time, and a longer lead covers a slow answer. Before you press play, nothing is fetched but a few small starting files and the poster.
+Press play in Raku and Clips fetches a three-second stretch (the second you're watching and the two that follow), then keeps five seconds ahead once it's moving. An account's server doesn't answer every request in the same time, so the longer lead helps cover a slow answer. Before you press play, nothing is fetched but a few small starting files and the poster image.
 
 The bar under the video is the seconds. Each one lights green once its picture and sound have arrived and matched their addresses, dim green when only the sound is in, amber while it's arriving, and red if a piece didn't match. You can click or drag it to jump.
 
@@ -79,9 +79,9 @@ The bar under the video is the seconds. Each one lights green once its picture a
 
 **Credits** lists who's in it, where and when, and how it was filmed, with the record's two links: the band and the venue. The last row says who chose the player.
 
-![Screenshot of Videos' Credits over the concert in Raku: By Waxahatchee, Written by Lucinda Williams, Opening for Jason Isbell and the 400 Unit, Where Red Rocks Amphitheatre, Morrison, CO, When May 3, 2022, Recorded on A phone in the audience, Part of Saint Cloud tour, Credit Filmed by @pyxorium.com from the audience, Player Videos, a player tile chosen by the app showing this video. Below, two link buttons, Waxahatchee and Red Rocks Amphitheatre, and the lines The page showing this tile asks before opening a link, Shared by @pyxorium.com, and Stored as MUXL: 80 one-second pieces per track, each checked against its address as it arrives.](../../assets/muxl-two-ways-credits.png)
+![Screenshot of Clips' Credits over the concert in Raku: By Waxahatchee, Written by Lucinda Williams, Opening for Jason Isbell and the 400 Unit, Where Red Rocks Amphitheatre, Morrison, CO, When May 3, 2022, Recorded on A phone in the audience, Part of Saint Cloud tour, Credit Filmed by @pyxorium.com from the audience, Player Clips, a player tile chosen by the app showing this video. Below, two link buttons, Waxahatchee and Red Rocks Amphitheatre, and the lines The page showing this tile asks before opening a link, Shared by @pyxorium.com, and Stored as MUXL: 80 one-second pieces per track, each checked against its address as it arrives.](../../assets/muxl-two-ways-credits.png)
 
-The links are data in the record, not code. Videos can't open them itself; it asks Raku, and Raku opens only https links the record lists, after asking you:
+The links are data in the record, not code. Clips can't open them itself; it asks Raku, and Raku opens only https links the record lists, after asking you:
 
 ![Screenshot of Raku's message over the concert's Credits: This opens a page outside Raku, redrocksonline.com, https://www.redrocksonline.com/, "Fruits of My Labor" asks to open "Red Rocks Amphitheatre", a link its record lists. Only continue if you trust this site. Open and Cancel buttons.](../../assets/muxl-two-ways-link-message.png)
 
@@ -91,7 +91,7 @@ The gear holds five looks for the picture: Original, Black & white, Sepia, Polar
 
 The phone's clip was 1080p at about 17 Mbit/s. I re-encoded it to 720p at about 3.3 Mbit/s, with a keyframe on every whole second so that MUXL cuts it into one-second pieces. Every piece is under 1 MB; most seconds of picture are around 400 KB.
 
-The fades are part of the video, not the player: the sound fades in over three quarters of a second, and at the end the sound and picture fade out. Baked into the encode, they're the same in Videos, in Listen only, and in the flat MP4. I chose them by ear and eye in a small fade tuner page, with the first and last four seconds looping, their waveforms, and markers to drag, which then wrote out the exact ffmpeg settings:
+The fades are part of the video, not the player: the sound fades in over three quarters of a second, and at the end the sound and picture fade out. Baked into the encode, they're the same in Clips, in Listen only, and in the flat MP4. I chose them by ear and eye in a small fade tuner page, with the first and last four seconds looping, their waveforms, and markers to drag, which then wrote out the exact ffmpeg settings:
 
 ![Screenshot of the fade tuner page: the concert's video at the top, buttons to play the first or last 4 seconds, two waveforms with the sound level drawn in gold and the picture's brightness in blue, the markers where the sound comes up at 0.75 s and where the sound and picture fade out at 1:18.25 and 1:19, and a panel of settings on the right: sound fade-in length and curve, sound fade-out start, length and curve, picture fade start and length, snapshots, and the ffmpeg settings to copy.](../../assets/muxl-two-ways-fade-tuner.png)
 
@@ -111,50 +111,73 @@ A longer video makes a bigger record, since the record lists every piece. This o
 
 ## Ways to trust the code that plays a video
 
-A web tile runs boxed off from the page showing it, with no network of its own and no access to your accounts. That's the safety, and it's the same for every tile. But a host can say something more about the code playing a video, and the two ways in this post say different things. A third, from an earlier post, rounds it out:
+Whatever plays a video in this blog post is a web tile: the squirrel's own tile, or the Clips tile playing a concert's data record. A web tile runs boxed off from the page showing it, with no network of its own and no access to your accounts. That's the safety, and it's the same for every tile.
+
+But a host can say something more about which player code is in the tile's box. This post covers two ways: a video tile that brings its own player, and a player tile the host chooses for a video data record. An earlier post covered another way to trust code, by verifying a game's engine:
 
 <JobsTable>
 
 | Way | Who supplies the code | What's checked | So the code is |
 |---|---|---|---|
-| Contagion's game engine | The game tile ships an `engine.wasm` | Runs it boxed off and checks its answer against the record being saved | **Verified** |
-| Videos, a renderer | Raku picks it; the poster supplies only data | Fetches one exact version of Videos by its address, and checks every file's bytes | **Chosen by the host** |
 | The squirrel's own player | The video tile brings it | Its four player files match addresses on Raku's list, every other file is the video's own pieces and pictures, and every byte matches | **Recognized** |
+| Clips, a renderer | Raku picks it; whoever shares the video supplies only data | Fetches one exact version of Clips by its address, and checks every file's bytes | **Chosen by the host** |
+| Contagion's game engine | The game tile ships an `engine.wasm` | Runs it boxed off and checks its answer against the record being saved | **Verified** |
 
 </JobsTable>
 
-[Contagion's post](/blog/contagion-web-tile-promises/) covers the first row. The other two show up in Raku as the same small ✓ at the left of the address box, with a different panel when you click it. On the concert:
-
-![Screenshot of the concert in Raku with the check mark in the address box clicked, and its panel: Player chosen by Raku. This video is played by a renderer tile, Videos, that Raku has chosen and approved. Raku fetches a single version of Videos by its address, and checks every file. The video's record holds only the video and its details.](../../assets/muxl-two-ways-concert-check.png)
-
-And on the squirrel:
+[Contagion's post](/blog/contagion-web-tile-promises/) covers the last row. The first two show up in Raku as the same small ✓ at the left of the address box, with a different panel when you click it. On the squirrel:
 
 ![Screenshot of the squirrel tile in Raku with the check mark in the address box clicked, and its panel: Known player. This video tile brings its own player. Raku recognizes it: its files match the addresses on Raku's list (the MUXL video player), and every other file is the video's own pieces and pictures. Recognizing the player says which code this is, not what it does: like every tile, it runs boxed off from Raku and your accounts.](../../assets/muxl-two-ways-squirrel-check.png)
 
-The honest limits: recognizing a player says which code it is, not that it's safe; the boxing-off does that. Recognition covers only a tile whose other files are all declared media. And a recognized player is still code someone wrote: you trust it because you know it, not because anything checks what it does on each play. With a renderer, the poster supplies no code at all.
+And on the concert:
+
+![Screenshot of the concert in Raku with the check mark in the address box clicked, and its panel: Player chosen by Raku. This video is played by a renderer tile, Clips, that Raku has chosen and approved. Raku fetches a single version of Clips by its address, and checks every one of Clips' files. Raku also checks each piece of the video against its CID before handing it to Clips. The video's record holds only the video and its details.](../../assets/muxl-two-ways-concert-check.png)
+
+The honest limits: recognizing a player says which code it is, not that it's safe; the boxing-off does that. Recognition covers only a tile whose other files are all declared media. And a recognized player is still code someone wrote: you trust it because you know it, not because anything checks what it does on each play. With a renderer, whoever shares the video supplies no code at all.
+
+## Trusting the player, trusting the video
+
+The table above is about the code that plays a video. The video itself is a separate question, and it's really several:
+
+<JobsTable tintLast={false}>
+
+| Question | What answers it | Here |
+|---|---|---|
+| Which code plays it? | The ways above | Yes |
+| Are these exactly the bytes the record lists? | Each piece's CID | Yes |
+| Who vouches for these bytes? | S2PA signatures | Not yet |
+| Is this a copy of something known, even re-encoded? | PFP, perceptual fingerprints | Not yet |
+
+</JobsTable>
+
+Every piece is checked against its CID twice: by Raku when it fetches the piece from the account's server, and again by Clips before it plays. Clips checks for itself so the claim holds in any page that shows it, not only Raku. But Clips checks against the record its host hands it. That the record is the real one, from that account, rests on the host.
+
+A CID proves which bytes, not who stands behind them. S2PA, which Streamplace uses to sign every second of a livestream, would let whoever publishes a video sign each piece with a key tied to their DID, so the pieces carry who vouches for them wherever they're copied. And when a copy has been re-encoded, its CIDs and any signature are gone; finding it is what PFP is for. Neither is used here yet.
 
 ## Moderation, in general terms
 
-Video on an open network needs moderating, and MUXL helps in a few plain ways. The pieces of a MUXL video join back into an ordinary MP4, which the existing tools for checking video and matching audio can scan as they are. Everything a contained tile can show is listed in its record, so nothing can appear that a reviewer couldn't have seen first. A label could apply to a single second's piece rather than the whole video. And the links are data in the record, not tucked away in code. One limit: an address only catches identical bytes. A copy that's been re-encoded has a different address, and matching it is what perceptual fingerprints, DASL's PFP, are for, a spec that sits beside MUXL and S2PA in DASL's media group.
+Video on an open network needs moderating, and MUXL helps in a few plain ways. The pieces of a MUXL video join back into an ordinary MP4, which the existing tools for checking video and matching audio can scan as they are. Everything a contained tile can show is listed in its record, so nothing can appear that a reviewer couldn't have seen first. A label could apply to a single second's piece rather than the whole video. And the links are data in the record, not tucked away in code. One limit: an address only catches identical bytes; for re-encoded copies, see [Trusting the player, trusting the video](#trusting-the-player-trusting-the-video), above.
 
 ## What's next
 
-- **The concerts playing right here.** Next I'll take the part of Raku that answers Videos (fetching each piece, checking it, asking before links) and make it a shared piece that other pages can use. Then this blog can play the concerts in the post, the Thunderbird Café Station could play songs and videos, and so could a video library.
-- **WebGL looks** for Videos: cartoon, grain, VHS.
+- **The concerts playing right here.** Next I'll take the part of Raku that answers Clips (fetching each piece, checking it, asking before links) and make it a shared piece that other pages can use. Then this blog can play the concerts in the post, the Thunderbird Café Station could play songs and videos, and so could a video library.
+- **WebGL looks** for Clips: cartoon, grain, VHS.
 - **A MUXL inspector tile**, showing every piece, its size, its address and the flat MP4's.
 - **Raku remembering a renderer's look.**
 - **A MUXL maker in the Foundry**, with the fade tuner built in.
-- Perhaps a third video: the band played "Hey Joe" that night too.
+- Perhaps a third video: the Otis Taylor Band played "Hey Joe" that night too.
 
 ## For builders
 
-**The record.** `cafe.thunderbird.video.track` is published from thunderbird.cafe and lives in [the video-tracks repo](https://github.com/pyxorium/video-tracks), with the scripts that make the pieces and publish a video. Before publishing it, I asked Attie what video records already exist on atproto. Streamplace's `place.stream.video` is the main one, along with post embeds such as Bluesky's. Ours stays its own kind because its pieces are ordinary account blobs addressed with sha-256, which Raku can check, while `place.stream.video` points to Streamplace's own track records with BLAKE3 hashes. Where they overlap, it uses the same names and meanings: `durationMs`, `tags` written as `group:value` (`event:concert`, `genre:blues`), and `contentRights`. A `format` field says how the video is stored (`muxl` for now), leaving room for single WebM or MP4 files later, since DASL itself needs only addresses.
+**CIDs.** A CID (content identifier) is an address made from content's own bytes: in DASL, always a SHA-256 hash, with a few bytes in front saying whether it's raw bytes (a file) or DRISL (structured data, like a record). Raw files' CIDs start `bafkrei…`, records' `bafyrei…`. Every second of these videos is a raw file with its own CID, and so is every file of a tile. DASL also has [BDASL](https://dasl.ing/bdasl.html), which adds BLAKE3 for large files: its tree hash lets a reader check a big file piece by piece as it streams. But browsers don't have BLAKE3 built in. MUXL gets the same check-as-it-arrives a different way, by cutting the video into one-second files small enough to hash whole with the SHA-256 every browser already has.
 
-**Videos' messages.** Videos asks its host for `piece` (a file the record lists, by its address), `picture` (the poster) and `link` (one of the record's links). Raku answers only for files the record lists, fetches each from the account's own server, checks its address before handing it over, and opens only https links the record lists, after asking.
+**The record.** `cafe.thunderbird.video.track` is published from thunderbird.cafe and lives in [the video-tracks repo](https://github.com/pyxorium/video-tracks), with the scripts that make the pieces and publish a video. Before publishing it, I asked Attie what video records already exist on atproto. Streamplace's `place.stream.video` is the main one, along with post embeds such as Bluesky's. Ours stays its own kind because its pieces are ordinary account blobs with DASL CIDs, which Raku can check, while `place.stream.video` points to Streamplace's own track records with BLAKE3 hashes. Where they overlap, it uses the same names and meanings: `durationMs`, `tags` written as `group:value` (`event:concert`, `genre:blues`), and `contentRights`. A `format` field says how the video is stored (`muxl` for now), leaving room for single WebM or MP4 files later, since DASL itself needs only addresses.
+
+**Clips' messages.** Clips asks its host for `piece` (a file the record lists, by its address), `picture` (the poster image) and `link` (one of the record's links). Raku answers only for files the record lists, fetches each from the account's own server, checks its address before handing it over, and opens only https links the record lists, after asking.
 
 **The known-player list** lives in Raku's config: the four player files of the squirrel's current version, by address. Revising the squirrel would mean adding its new addresses.
 
-**The code:** [pyxorium/video-tracks](https://github.com/pyxorium/video-tracks) (the record, the media and publish scripts), [pyxorium/renderer-tiles](https://github.com/pyxorium/renderer-tiles) (Videos, beside Tracks), [pyxorium/raku](https://github.com/pyxorium/raku) (the host side and the known-player check). The MUXL pieces are made with the WebAssembly build of [streamplace/muxl](https://github.com/streamplace/muxl) (`go/muxl.wasm`), run under Node.
+**The code:** [pyxorium/video-tracks](https://github.com/pyxorium/video-tracks) (the record, the media and publish scripts), [pyxorium/renderer-tiles](https://github.com/pyxorium/renderer-tiles) (Clips, beside Tracks), [pyxorium/raku](https://github.com/pyxorium/raku) (the host side and the known-player check). The MUXL pieces are made with the WebAssembly build of [streamplace/muxl](https://github.com/streamplace/muxl) (`go/muxl.wasm`), run under Node.
 
 *Please support bands and venues that allow recording by attending shows and buying merch.*
 
@@ -164,7 +187,7 @@ Video on an open network needs moderating, and MUXL helps in a few plain ways. T
 - [S2PA and MUXL: Bringing Video to Content-Addressed Systems](https://blog.stream.place/3mfd2zatm4c2s), Streamplace's post, and its code at [streamplace/muxl](https://github.com/streamplace/muxl)
 - [Raku](https://raku.lexicographer.space/), and its code at [pyxorium/raku](https://github.com/pyxorium/raku)
 - The squirrel: [in Raku](https://raku.lexicographer.space/#t=at%3A%2F%2Fdid%3Aplc%3A6vxjigxrqizmbo56gojxico3%2Fing.dasl.masl%2F3n3aakxwtwswp&a=0) and [on appmosphe.re](https://appmosphe.re/@thunderbird.cafe/3n3aakxwtwswp)
-- Videos' code: [pyxorium/renderer-tiles](https://github.com/pyxorium/renderer-tiles); the record and scripts: [pyxorium/video-tracks](https://github.com/pyxorium/video-tracks)
+- Clips' code: [pyxorium/renderer-tiles](https://github.com/pyxorium/renderer-tiles); the record and scripts: [pyxorium/video-tracks](https://github.com/pyxorium/video-tracks)
 - [Mixtape Burndown: live shows on a web tile cassette, and one song at a time](/blog/mixtape-burndown/), where Tracks and song posts came from
 - [Contagion: a web tile game that brings its own promises](/blog/contagion-web-tile-promises/)
 - [Renderer tiles: showing atproto records inside Raku](/blog/renderer-tiles/)
