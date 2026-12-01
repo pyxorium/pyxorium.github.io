@@ -9,14 +9,15 @@ import Header from '../components/Header.astro';
 import type { postAtTags } from '../lib/at-tags.js';
 
 // atTags: a blog post's at-tags, from postAtTags in src/lib/at-tags.js (other pages using this layout have none).
-type Props = CollectionEntry<'blog'>['data'] & { atTags?: ReturnType<typeof postAtTags> };
+// csp: the page's security policy (posts with a video, src/lib/post-csp.js); noindex: a hidden lab page.
+type Props = CollectionEntry<'blog'>['data'] & { atTags?: ReturnType<typeof postAtTags>; csp?: string | null; noindex?: boolean };
 
-const { title, description, pubDate, updatedDate, heroImage, atTags } = Astro.props;
+const { title, description, pubDate, updatedDate, heroImage, atTags, csp = null, noindex = false } = Astro.props;
 ---
 
 <html lang="en">
 	<head>
-		<BaseHead title={title} description={description} image={heroImage} />
+		<BaseHead title={title} description={description} image={heroImage} csp={csp} noindex={noindex} />
 		{atTags && <AtTags {...atTags} />}
 		<style>
 			main {

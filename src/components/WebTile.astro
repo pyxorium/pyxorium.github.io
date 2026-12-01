@@ -66,19 +66,13 @@ const { uri, height = 500 } = Astro.props;
 </style>
 
 <script>
-  import { TileMothership } from '@dasl/tile-loader';
-  // Our own AT loader: same as the official ATTileLoader, plus did:web
-  // accounts, and it keeps downloaded files. See src/lib/at-tile-loader.js.
-  import { ATTileLoaderWithDidWeb } from '../lib/at-tile-loader.js';
-  // One shared loader for the page, and a watchdog with Try again on each
-  // tile. See src/lib/web-tile-mount.js.
+  // The page's one loader (src/lib/page-tiles.js): our own AT loader (as the
+  // official ATTileLoader, plus did:web accounts, keeping downloaded files),
+  // after Clips at its pinned version, shared with any <ClipsVideo> on the
+  // page. A watchdog with Try again on each tile: src/lib/web-tile-mount.js.
   import { createTileMounter } from '../lib/web-tile-mount.js';
-  import { TILE_LOAD_DOMAIN } from '../lib/tile-load-domain.js';
+  import { pageTiles } from '../lib/page-tiles.js';
 
-  const mount = createTileMounter({
-    loadDomain: TILE_LOAD_DOMAIN,
-    Mothership: TileMothership,
-    loaders: [new ATTileLoaderWithDidWeb()],
-  });
+  const mount = createTileMounter({ mothership: pageTiles().mothership });
   document.querySelectorAll<HTMLElement>('.web-tile-mount').forEach(mount);
 </script>

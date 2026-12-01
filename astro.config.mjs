@@ -9,7 +9,8 @@ import { defineConfig, fontProviders } from 'astro/config';
 // (/blog/seven-up/, /blog/daisy/). The Rooms lab (Oct 24 2026) is hidden while it's a proof of concept. The way
 // pages (/way/<tile>/<exit>, Oct 26 2026: where a tile's exit leads, e.g. the Escher maze's obelisk) are hidden
 // for now too; they come from C:\thunderbird-cafe\maze-tiles\scripts\copy-to-site.mjs.
-const HIDDEN_PAGES = ['/webtiles/rooms-lab/', '/way/'];
+// The video lab (Dec 1 2026, /webtiles/video-lab/) tries the blog's video player before a post uses it.
+const HIDDEN_PAGES = ['/webtiles/rooms-lab/', '/way/', '/webtiles/video-lab/'];
 
 // https://astro.build/config
 export default defineConfig({

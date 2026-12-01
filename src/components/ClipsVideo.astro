@@ -1,0 +1,26 @@
+---
+// A video record played right here, by Clips (the MUXL video renderer), with the blog as its host: the record looked
+// up, Clips loaded at the version renderer-host pins, every piece checked against its CID and its S2PA signature
+// checked (claude/renderer-host-module-plan.md, step 2). Under it: "✓ Record played here via Clips, an embedded web
+// tile. Open the record in Raku ↗" (RH12).
+//   <ClipsVideo uri="at://did:plc:…/cafe.thunderbird.video.track/…" alt="What the video shows" />
+// uri: the DID form (it's also the post's at:alternate). alt: one line for the post's atproto record ("Video: …",
+// scripts/clean_mdx_for_atproto.mjs) and for screen readers. A post that uses it gets the video page policy
+// (src/lib/post-csp.js) on the built page.
+interface Props {
+  uri: string;
+  alt?: string;
+}
+const { uri, alt = '' } = Astro.props;
+---
+<div class="clips-video" data-uri={uri} role="group" aria-label={alt || 'Video'}></div>
+
+<script>
+  import { mountClipsPlayer } from 'renderer-host/player.js';
+  import { pageTiles, SITE_HOST_NAME } from '../lib/page-tiles.js';
+
+  const { mothership, resolver, files } = pageTiles();
+  document.querySelectorAll<HTMLElement>('.clips-video').forEach((el) => {
+    if (el.dataset.uri) mountClipsPlayer(el, { uri: el.dataset.uri, mothership, resolver, files, hostName: SITE_HOST_NAME });
+  });
+</script>

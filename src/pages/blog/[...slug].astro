@@ -3,6 +3,8 @@ import { type CollectionEntry, getCollection, render } from 'astro:content';
 import BlogPost from '../../layouts/BlogPost.astro';
 import { postAtTags } from '../../lib/at-tags.js';
 import { AT_ALTERNATES } from '../../lib/at-alternates.js';
+import { postCsp, playsVideo } from '../../lib/post-csp.js';
+import { TILE_LOAD_DOMAIN } from '../../lib/tile-load-domain.js';
 
 export async function getStaticPaths() {
 	const posts = await getCollection('blog');
@@ -17,8 +19,10 @@ const post = Astro.props;
 const { Content } = await render(post);
 // at-tags: the post's own record, the records it shows, its author (src/lib/at-tags.js, src/lib/at-alternates.js).
 const atTags = postAtTags({ id: post.id, ...post.data, body: post.body, extra: AT_ALTERNATES[post.id] ?? [] });
+// A post that plays a video (<ClipsVideo>) gets the video page policy, on the built page only (claude/renderer-host-module-plan.md, RH10).
+const csp = import.meta.env.PROD && playsVideo(post.body) ? postCsp(TILE_LOAD_DOMAIN) : null;
 ---
 
-<BlogPost {...post.data} atTags={atTags}>
+<BlogPost {...post.data} atTags={atTags} csp={csp}>
 	<Content />
 </BlogPost>

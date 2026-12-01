@@ -20,10 +20,11 @@ export function isRecordUri(value) {
 	return typeof value === 'string' && RECORD_URI.test(value);
 }
 
-// Tiles a post embeds: <WebTile uri="at://…"> and <CosmicJunkyardDemo uri="at://…">, read from the post's own text.
+// Records a post shows: <WebTile uri="at://…">, <CosmicJunkyardDemo uri="at://…"> and <ClipsVideo uri="at://…"> (a
+// video record, played by Clips), read from the post's own text.
 // Code (fenced blocks and inline code) is skipped, so examples such as `<WebTile uri="..." />` never count, and so
 // is anything that isn't a full DID-form record address (placeholders like at://…).
-const EMBED = /<(?:WebTile|CosmicJunkyardDemo)\b[^>]*?\suri=["'](at:\/\/[^"']+)["']/g;
+const EMBED = /<(?:WebTile|CosmicJunkyardDemo|ClipsVideo)\b[^>]*?\suri=["'](at:\/\/[^"']+)["']/g;
 
 export function embeddedRecords(body = '') {
 	const text = String(body)

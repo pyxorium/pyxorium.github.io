@@ -121,6 +121,12 @@ test('embeds: code and placeholders never count; repeats once', () => {
 	assert.deepEqual(postAtTags({ body }).alternate, [real]);
 });
 
+test('a video played by Clips (<ClipsVideo uri>) counts as a record the post shows', () => {
+	const video = `at://${P}/cafe.thunderbird.video.track/3n3l4rodhakw5`;
+	const body = [`<ClipsVideo uri="${video}" alt="Doodle-Oop" />`, '`<ClipsVideo uri="at://did:plc:aaaaaaaaaaaaaaaaaaaaaaaa/cafe.thunderbird.video.track/x" />`'].join('\n');
+	assert.deepEqual(embeddedRecords(body), [video]);
+});
+
 test('every AT_ALTERNATES entry names a real post', () => {
 	const slugs = Object.keys(EXPECTED);
 	for (const slug of Object.keys(AT_ALTERNATES)) assert.ok(slugs.includes(slug), slug);

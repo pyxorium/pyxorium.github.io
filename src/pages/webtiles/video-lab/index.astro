@@ -1,0 +1,24 @@
+---
+// /webtiles/video-lab: a hidden page (HIDDEN_PAGES in astro.config.mjs, noindex, unlinked, out of the sitemap) for trying
+// the blog's video player before a post uses it (claude/renderer-host-module-plan.md, step 2b): the three videos played
+// here by Clips, with the blog as their host, and a tile embed beside them sharing the page's one loader. The same
+// layout and the same video policy as a post with <ClipsVideo>.
+import BlogPost from '../../../layouts/BlogPost.astro';
+import ClipsVideo from '../../../components/ClipsVideo.astro';
+import WebTile from '../../../components/WebTile.astro';
+import { postCsp } from '../../../lib/post-csp.js';
+import { TILE_LOAD_DOMAIN } from '../../../lib/tile-load-domain.js';
+const P = 'did:plc:rqbqpaaluty5v47jwciowpik';
+const csp = import.meta.env.PROD ? postCsp(TILE_LOAD_DOMAIN) : null;
+---
+<BlogPost title="Video lab" description="Videos played here by Clips, with this blog as their host." pubDate={new Date('2026-12-01')} csp={csp} noindex>
+	<p>Hidden. Each video below is played by Clips, loaded at its pinned version; this page fetches every piece, checks it against its CID and, for a signed video, its S2PA signature.</p>
+	<h2>Doodle-Oop (signed)</h2>
+	<ClipsVideo uri={`at://${P}/cafe.thunderbird.video.track/3n3l4rodhakw5`} alt="(The World Is A Little Bit Under The Weather) Doodle-Oop, the NOLA Central All-Stars at Central Jazz 2018" />
+	<h2>Fruits of My Labor</h2>
+	<ClipsVideo uri={`at://${P}/cafe.thunderbird.video.track/3n3dr2mezr2oa`} alt="Fruits of My Labor, Waxahatchee at Red Rocks, May 3 2022" />
+	<h2>One More Short Song</h2>
+	<ClipsVideo uri={`at://${P}/cafe.thunderbird.video.track/3n3falxkk4kp4`} alt="One More Short Song, the Otis Taylor Band at Dazzle, June 1 2017" />
+	<h2>The squirrel (a tile with its own player, on the same loader)</h2>
+	<WebTile uri="at://did:plc:6vxjigxrqizmbo56gojxico3/ing.dasl.masl/3n3aakxwtwswp" height={540} />
+</BlogPost>

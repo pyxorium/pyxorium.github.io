@@ -12,15 +12,21 @@ interface Props {
 	title: string;
 	description: string;
 	image?: ImageMetadata;
+	// a page security policy, first in the head (posts with a video: src/lib/post-csp.js); none by default
+	csp?: string | null;
+	// a hidden lab page (HIDDEN_PAGES in astro.config.mjs)
+	noindex?: boolean;
 }
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
-const { title, description, image = FallbackImage } = Astro.props;
+const { title, description, image = FallbackImage, csp = null, noindex = false } = Astro.props;
 ---
 
 <!-- Global Metadata -->
 <meta charset="utf-8" />
+{csp && <meta http-equiv="Content-Security-Policy" content={csp} />}
+{noindex && <meta name="robots" content="noindex, nofollow" />}
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <link rel="icon" href="/favicon.ico" sizes="any" />
 <link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png" />
