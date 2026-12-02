@@ -239,6 +239,16 @@
         "uri": "at://did:plc:6vxjigxrqizmbo56gojxico3/app.bsky.feed.post/3n3fvciygog2i",
         "cid": "bafyreiaifietonfd23t3qrn7em6fdvifjcnihcmxz2fsmxaosylholmjku"
       }
+    },
+    "src\\content\\blog\\s2pa-signed-video.mdx": {
+      "contentHash": "cf211246ce20fbb4dc0bfaafa2bbe70a253a8ca1516d843a00a5ef1606801f9b",
+      "atUri": "at://did:plc:6vxjigxrqizmbo56gojxico3/site.standard.document/3n3nnwdfs3h2h",
+      "lastPublished": "2026-12-02T01:57:55.257Z",
+      "slug": "s2pa-signed-video",
+      "bskyPostRef": {
+        "uri": "at://did:plc:6vxjigxrqizmbo56gojxico3/app.bsky.feed.post/3n3nnwe2hc32z",
+        "cid": "bafyreifk5kctpvsspxnwcw6pharxdsixc2x3qgtj4jtwsceij5irs5xkgq"
+      }
     }
   },
   "publication": {

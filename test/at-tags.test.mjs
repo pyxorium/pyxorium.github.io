@@ -42,6 +42,7 @@ const EXPECTED = {
 	raku: [doc('3mykkt54p5t26'), [tile(G, '3mxgglpomrm2d'), tile(T, '3myfnyphiuw2t'), tile(T, '3myfnywxt6v2r')]],
 	'renderer-tiles': [doc('3mzqerccutl2k'), [MAZE_PLACE, SLIDE, tile(T, '3mzp2cmnlwa26'), tile(T, '3mzoty54cln2u')]],
 	rooms: [doc('3mzir2h5j5e2z'), [tile(T, '3myn75d2d222d')]],
+	's2pa-signed-video': [doc('3n3nnwdfs3h2h'), [`at://${P}/cafe.thunderbird.video.track/3n3l4rodhakw5`, `at://${P}/cafe.thunderbird.video.track/3n3dr2mezr2oa`, `at://${P}/cafe.thunderbird.video.track/3n3falxkk4kp4`, `at://${P}/cafe.thunderbird.tile.post/3n3l5fd7d4csk`]],
 	'seven-up': [doc('3my3evqeicw2v'), [tile(T, '3my27cwible2m'), tile(T, '3my27d43kry2d')]],
 	'tile-files': [doc('3n2ridfza5h2s'), []],
 	'tile-posts': [doc('3n24zywptby2c'), [tile(W, '3n22c4q7vxsrg')]],
