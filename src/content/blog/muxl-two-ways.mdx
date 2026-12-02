@@ -41,6 +41,8 @@ On May 3, 2022, Waxahatchee opened for Jason Isbell and the 400 Unit at Red Rock
 
 Unlike the squirrel, the concert doesn't carry player code, so it needs a host to pick a player and feed it the pieces. This blog can't be that host yet, so for now the concerts open in Raku, which plays them with Clips.
 
+*Update, December 2026: videos like this one now play right in a blog page, checked by this blog. This concert plays in [S2PA: video signed one second at a time](/blog/s2pa-signed-video/#the-concerts-from-the-muxl-post-playing-here).*
+
 Here is the Clips renderer tile itself, opened on its own, with no video handed to it. It explains what it is and offers both concerts' data records:
 
 <WebTile uri="at://did:plc:6vxjigxrqizmbo56gojxico3/ing.dasl.masl/3n3hqsmajta2h" height={540} />
@@ -103,6 +105,8 @@ On June 1, 2017, the Otis Taylor Band played the early show at Dazzle in Denver.
 
 **[Open "One More Short Song" in Raku](https://raku.lexicographer.space/#t=at%3A%2F%2Fdid%3Aplc%3Arqbqpaaluty5v47jwciowpik%2Fcafe.thunderbird.video.track%2F3n3falxkk4kp4&a=0)** · [the post](https://raku.lexicographer.space/#t=at%3A%2F%2Fdid%3Aplc%3Arqbqpaaluty5v47jwciowpik%2Fcafe.thunderbird.tile.post%2F3n3fmhptokc2y&a=0)
 
+*Update, December 2026: this concert plays right in the page in [the new post](/blog/s2pa-signed-video/#the-concerts-from-the-muxl-post-playing-here) too.*
+
 This one was filmed on a small recorder rather than a phone, at 29.97 frames a second instead of 30. A keyframe every 30 frames would slowly drift off the whole seconds, so the encode forces one on the first frame of each second instead; the pieces still line up with the clock. That's 278 one-second pieces for each track.
 
 Near the end, Otis called everyone down to the dance floor, so I set the recorder down and went. The picture goes black for about the last fifteen seconds while the band plays on at full volume.
@@ -150,6 +154,8 @@ The table above is about the code that plays a video. The video itself is a sepa
 
 </JobsTable>
 
+*Update, December 2026: S2PA signatures are no longer "not yet": a signed video, played in the page with every second's signature checked by this blog, is in [the new post](/blog/s2pa-signed-video/#what-the-signature-proves-and-what-it-doesnt).*
+
 Every piece is checked against its CID twice: by Raku when it fetches the piece from the account's server, and again by Clips before it plays. Clips checks for itself so the claim holds in any page that shows it, not only Raku. But Clips checks against the record its host hands it. That the record is the real one, from that account, rests on the host.
 
 A CID proves which bytes, not who stands behind them. S2PA, which Streamplace uses to sign every second of a livestream, would let whoever publishes a video sign each piece with a key tied to their DID, so the pieces carry who vouches for them wherever they're copied. And when a copy has been re-encoded, its CIDs and any signature are gone; finding it is what PFP is for. Neither is used here yet.
@@ -161,6 +167,7 @@ Video on an open network needs moderating, and MUXL helps in a few plain ways. T
 ## What's next
 
 - **The concerts playing right here.** Next I'll take the part of Raku that answers Clips (fetching each piece, checking it, asking before links) and make it a shared piece that other pages can use. Then this blog can play the concerts in the post, the Thunderbird Café Station could play songs and videos, and so could a video library.
+  *Update, December 2026: done. See [the new post](/blog/s2pa-signed-video/).*
 - **WebGL looks** for Clips: cartoon, grain, VHS.
 - **A MUXL inspector tile**, showing every piece, its size, its address and the flat MP4's.
 - **Raku remembering a renderer's look.**
