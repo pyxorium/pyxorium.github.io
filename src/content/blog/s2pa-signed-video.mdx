@@ -1,0 +1,133 @@
+---
+title: 'S2PA: video signed one second at a time, played by the Clips web tile'
+description: 'Every second of this concert video carries its own S2PA signature, checked as it plays right here in the blog page. Signed video on atproto, two hosts, same answer.'
+pubDate: 'Dec 1 2026'
+heroImage: '../../assets/s2pa-signed-video-cover.jpg'
+---
+
+import ClipsVideo from '../../components/ClipsVideo.astro';
+
+<ClipsVideo uri="at://did:plc:rqbqpaaluty5v47jwciowpik/cafe.thunderbird.video.track/3n3l4rodhakw5" alt="(The World Is A Little Bit Under The Weather) Doodle-Oop, the NOLA Central All-Stars live at Central Jazz, Central City, Colorado, June 9, 2018" />
+
+That's the NOLA Central All-Stars playing the Meters' "(The World Is A Little Bit Under The Weather) Doodle-Oop" at Central Jazz in Central City, Colorado, on June 9, 2018. I filmed it on my phone from the audience. It runs 76 seconds.
+
+Press play and watch the bar under the video. Each second is its own small file, carrying its own S2PA signature, made with a key that one of my atproto accounts, thunderbirdwine.bsky.social, lists in its DID document. As every piece arrives, this page checks it twice: first against its CID, the address made from its own bytes, then its signature against that listed key. A second that passes both checks gets a thin blue line under it. Open **Credits** and, once the video has played through, you'll see "✓ Signed by thunderbirdwine.bsky.social: all 76 seconds checked".
+
+[Raku](https://raku.lexicographer.space/) checks the same pieces and gets the same answer. Two hosts, same answer: the proof isn't held by either site; it travels inside the video's own bytes. The video is played by Clips, the same renderer tile as in [MUXL: two ways to put a video in a web tile](/blog/muxl-two-ways/), but this time the blog itself is the host.
+
+## What the signature proves, and what it doesn't
+
+A signature is only as useful as what you take it to mean, so here it is plainly.
+
+**It proves** that whoever controlled a key listed in thunderbirdwine.bsky.social's DID document signed these exact bytes, one second at a time. In short: this account vouches for this video. And because the proof sits inside each piece, it holds for a downloaded copy, a copy hosted somewhere else, or a single second cut out on its own.
+
+**It doesn't prove** who filmed it. The signed note says "Filmed by pyxorium.com", but that's a claim the signer makes; anyone can sign footage they didn't shoot. It doesn't prove the footage is untouched since it was filmed: that would take a camera that signs as it records, and this 2018 phone didn't, and I re-encoded the video anyway. And it doesn't prove when it was signed. The time in each piece is the signer's own statement, and so is the record's date, which the check leans on (more on that below).
+
+**What was already true without S2PA:** inside atproto, every record in an account is signed by the account's own key, and the video's record lists each piece's CID. So "this account published these pieces" was already provable, but only by going through the account. S2PA puts that proof into the media itself.
+
+## How it was signed
+
+[S2PA](https://dasl.ing/s2pa.html) is DASL's way of signing media with a key tied to a DID, rather than to a certificate from a company. Streamplace uses it to sign every second of a livestream; here it signs a recorded video, made of MUXL pieces just like the concerts in the MUXL post.
+
+**The key.** I made a new signing key (secp256k1, the same kind of key that signs the account's own records) and added it to thunderbirdwine.bsky.social's DID document, under the name `s2pa`. Adding it was a PLC update, a public change to the account's identity, kept in its history. Anyone can look at it on [plc.directory](https://plc.directory/did:plc:joer5rzmwgec3dkr4srfmq45). The entry reads:
+
+```json
+{
+  "id": "did:plc:joer5rzmwgec3dkr4srfmq45#s2pa",
+  "type": "Multikey",
+  "controller": "did:plc:joer5rzmwgec3dkr4srfmq45",
+  "publicKeyMultibase": "zQ3shVVEy3EdWWKN5J2EKhQPrGoEL78DmhPzixhHioB7N5ZX5"
+}
+```
+
+The key's certificate names the DID itself as the signer. Nothing chains it to a certificate authority: the DID document is what vouches for the key.
+
+**Two accounts, two roles.** The pieces are signed by thunderbirdwine.bsky.social, a side account of mine, so that learning keys and PLC updates put nothing important at risk. The video's record lives in my main account, pyxorium.com, so Credits shows "Shared by @pyxorium.com" above "✓ Signed by thunderbirdwine.bsky.social". That's the point of signing the bytes: the proof belongs to the pieces, not to whichever account stores them.
+
+**Every second signed on its own.** The video was trimmed and re-encoded into 720p with a keyframe on every whole second, then MUXL cut it into 76 one-second pieces of picture and 76 of sound. MUXL's own tools signed all 152 in a couple of seconds and then checked each one. A signature adds about 13 KB to each piece (most of it space reserved for the signature itself), so the picture grows by about 5% and the sound by about a third: Listen only costs a little more than before.
+
+**An honest edit note.** Each signature covers a short note in C2PA's standard place for edits. It says where the video came from (filmed on a phone in the audience) and everything done to it since: trimmed, the phone's wrong rotation flag removed (the picture was already upright), faded in and out, resized from 1080p to 720p, re-encoded, and cut into one-second pieces. Nothing that changes what happened on stage.
+
+## How it's checked
+
+For each second, the page showing the video does two checks, in order.
+
+1. **The CID.** The piece's bytes must match the address its record lists. This is the same check every MUXL video gets, signed or not. A piece that fails is never played.
+2. **The signature.** The page reads the signature inside the piece, checks it covers these exact bytes and this note, and checks it with the key in its certificate. Then it reads the signer's DID history from plc.directory, once per video, and asks: was this key listed in the signer's DID document when the video was published? It accepts the key under any name the account gave it, not only `s2pa`.
+
+Checking against the history rather than today's DID document means the video stays signed if the key is later removed or replaced. Its date comes from the record, which is the account's own statement, so it's a reasonable check rather than a hard proof, and Credits doesn't claim more than that.
+
+A second whose signature doesn't check still plays, with a pink-red line instead of a blue one, the way a browser still shows a page marked "not secure". The piece has already passed its CID check, so only one question failed: who vouches for it. An unsigned video, like the concerts below, shows no lines at all. If plc.directory is slow or can't be reached, the video still plays; it just isn't marked.
+
+Each check takes a few milliseconds a piece.
+
+## How it plays here: the renderer host
+
+Until now, only Raku could play these videos. A video record carries no player code, so it needs a host that picks a player, loads it, and answers its requests. Raku did all of that with code that lived inside Raku.
+
+That code now lives in its own small package, [renderer-host](https://github.com/pyxorium/renderer-host), and both Raku and this blog use it. It holds what any page needs to host the Clips renderer tile:
+
+- **Loading Clips at one exact version,** by its address, with every one of its files checked.
+- **Answering Clips' requests:** each piece the record lists, fetched from the account's own server and checked against its CID before it's handed over; the poster picture; and links, opened only if they're https links the record lists, after asking you.
+- **The signatures:** the S2PA check, and the signer's DID history.
+- **Which version of Clips to load.** The package names it, so a host's code and the Clips version it was tested with move together.
+
+Each host hands the package the tile loader it already has, so a page keeps one loader for all its tiles. Raku keeps its own link message, the ✓ panel and its light mode. This blog uses the package's plain versions: a caption line under each video, and a small box when a video asks to open a link.
+
+The page also tells Clips its name, so Clips can say who did the checking. In Raku, Credits says the signatures were "checked by Raku as it arrives"; here it says "checked by thunderbird.cafe as it arrives". If a page doesn't give a name, Clips says "the page showing this video".
+
+![Screenshot of Clips' Credits for Doodle-Oop in two places, one above the other. In this blog post: Signed by thunderbirdwine.bsky.social: all 76 seconds checked. Each second carries its own S2PA signature, checked by thunderbird.cafe as it arrives, against a key thunderbirdwine.bsky.social listed in its DID document (as #s2pa) when this video was published. It shows the account vouches for these bytes; the rest of the credits are its own words. In Raku: the same box, word for word, except checked by Raku as it arrives.](../../assets/s2pa-signed-video-credits.png)
+
+Raku and this blog now share this code, so on their own they're not independent witnesses. What makes the answer travel is that the proof is in the bytes. Before publishing, I also checked every piece with the `verify` command in MUXL's own tools, which uses the C2PA project's code rather than ours, and it agreed on all 152.
+
+Below each video here is the line "✓ Record played here via Clips, an embedded web tile. Open the record in Raku ↗". That link opens the same record in Raku, so you can see the same video with Raku's ✓ and compare.
+
+Pages that play videos also get a stricter page policy: they may fetch from any https address, since an account can live on any server, but may only frame tiles from the tile loading server. What actually limits fetching is the package's rule: only files the record lists, each checked by its CID.
+
+## The concerts from the MUXL post, playing here
+
+The two concerts from the MUXL post couldn't play in a blog page then. Now they can. Neither is signed, so you'll see the green seconds but no blue lines, and nothing about signatures in Credits. That's the difference a signature makes, a scroll apart.
+
+Waxahatchee, "Fruits of My Labor", opening for Jason Isbell and the 400 Unit at Red Rocks Amphitheatre on May 3, 2022:
+
+<ClipsVideo uri="at://did:plc:rqbqpaaluty5v47jwciowpik/cafe.thunderbird.video.track/3n3dr2mezr2oa" alt="Fruits of My Labor, Waxahatchee live at Red Rocks Amphitheatre, May 3, 2022" />
+
+The Otis Taylor Band, "One More Short Song", at Dazzle in Denver on June 1, 2017, with the cello and violin solos that open it:
+
+<ClipsVideo uri="at://did:plc:rqbqpaaluty5v47jwciowpik/cafe.thunderbird.video.track/3n3falxkk4kp4" alt="One More Short Song, the Otis Taylor Band live at Dazzle, Denver, June 1, 2017" />
+
+Their links work here too. Ask Credits to open one, and this page shows the link's address and asks before opening it.
+
+## What's next
+
+- **Raku on the newer package,** so Raku's Clips names its host the same way.
+- **The Thunderbird Café Station and a video library** on the same player, and songs too once Tracks joins the package.
+- **A camera's signature beside S2PA.** Some cameras and phones now sign what they capture with C2PA, which proves "this device captured it". A video could carry both: the device's signature from the moment it was filmed, and an S2PA signature saying who vouches for it now.
+
+## For builders
+
+**The package.** [pyxorium/renderer-host](https://github.com/pyxorium/renderer-host), taken as a GitHub dependency by tag: Raku uses `v0.1.0`, this blog `v0.2.0`, which adds a whole player for pages that aren't Raku. In this blog's posts a video is one line:
+
+```mdx
+<ClipsVideo uri="at://did:plc:…/cafe.thunderbird.video.track/…" alt="What the video shows" />
+```
+
+**The signature message.** After handing Clips a piece (`gotPiece`), the host sends `{ pieceSigned, from, signed }`, where `signed` is `{ by, handle, key }` (the signer's DID, its checked handle, and the name of the key's entry) or `{ error }`: `unsigned`, `broken`, `not-listed` or `not-checked`. An older Clips ignores the message. Only the one-second pieces are checked, not the index or the starting files.
+
+**The check.** Plain JavaScript in `s2pa-check.js` and `s2pa.js`: the C2PA box in front of each piece, the hash of each listed assertion, the media hash over every other box, then the ES256K signature with [@noble/curves](https://github.com/paulmillr/noble-curves), with WebCrypto for SHA-256. About 10 KB of each signature box is padding that the signature doesn't cover, by design; the piece's CID still covers every byte. The S2PA spec leaves did:plc to the application, so "listed in the signer's PLC history at the record's date, under any name" is our rule, consistent with the spec.
+
+**The code:** [pyxorium/renderer-host](https://github.com/pyxorium/renderer-host) (the host side and the signature check), [pyxorium/renderer-tiles](https://github.com/pyxorium/renderer-tiles) (Clips), [pyxorium/video-tracks](https://github.com/pyxorium/video-tracks) (the record, and the scripts that make signed pieces and publish a video), [pyxorium/raku](https://github.com/pyxorium/raku). Signing and `verify` use the WebAssembly build of [streamplace/muxl](https://github.com/streamplace/muxl).
+
+*Please support bands and venues that allow recording by attending shows and buying merch.*
+
+## Links
+
+- [S2PA](https://dasl.ing/s2pa.html) and [MUXL](https://dasl.ing/muxl.html), the DASL specs, and [DASL](https://dasl.ing/)
+- [S2PA and MUXL: Bringing Video to Content-Addressed Systems](https://blog.stream.place/3mfd2zatm4c2s), Streamplace's post, and its code at [streamplace/muxl](https://github.com/streamplace/muxl)
+- Doodle-Oop [in Raku](https://raku.lexicographer.space/#t=at%3A%2F%2Fdid%3Aplc%3Arqbqpaaluty5v47jwciowpik%2Fcafe.thunderbird.video.track%2F3n3l4rodhakw5&a=0) and [its tile post](https://raku.lexicographer.space/#t=at%3A%2F%2Fdid%3Aplc%3Arqbqpaaluty5v47jwciowpik%2Fcafe.thunderbird.tile.post%2F3n3l5fd7d4csk&a=0)
+- thunderbirdwine.bsky.social's DID document and history [on plc.directory](https://plc.directory/did:plc:joer5rzmwgec3dkr4srfmq45)
+- [MUXL: two ways to put a video in a web tile](/blog/muxl-two-ways/), where Clips and the concerts came from
+- [Contagion: a web tile game that brings its own promises](/blog/contagion-web-tile-promises/)
+- [Raku](https://raku.lexicographer.space/), and its code at [pyxorium/raku](https://github.com/pyxorium/raku)
+- [Web Tiles, by Robin Berjon](https://berjon.com/web-tiles/)
+- [Waxahatchee](https://www.waxahatchee.com/), [Red Rocks Amphitheatre](https://www.redrocksonline.com/), [Otis Taylor](https://www.otistaylor.com/) and [Dazzle](https://www.dazzledenver.com/)
