@@ -249,6 +249,16 @@
         "uri": "at://did:plc:6vxjigxrqizmbo56gojxico3/app.bsky.feed.post/3n3nnwe2hc32z",
         "cid": "bafyreifk5kctpvsspxnwcw6pharxdsixc2x3qgtj4jtwsceij5irs5xkgq"
       }
+    },
+    "src\\content\\blog\\muxl-mixed-sources.mdx": {
+      "contentHash": "7198e22413e39703e62211cd72dc80c7e9ef3e69cc74e9fd934abcc887a6f9b9",
+      "atUri": "at://did:plc:6vxjigxrqizmbo56gojxico3/site.standard.document/3n3wxonbgj223",
+      "lastPublished": "2026-12-05T18:46:31.791Z",
+      "slug": "muxl-mixed-sources",
+      "bskyPostRef": {
+        "uri": "at://did:plc:6vxjigxrqizmbo56gojxico3/app.bsky.feed.post/3n3wxontxfs2j",
+        "cid": "bafyreiftixtqvtna6ox4afumzgi27foibhona2gjb7isy7sinuegv4mofi"
+      }
     }
   },
   "publication": {
