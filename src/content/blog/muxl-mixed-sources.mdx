@@ -1,0 +1,111 @@
+---
+title: 'Mixed sources: one MUXL video in a web tile, its pieces from iroh and a PDS'
+description: 'One concert video in a web tile, its seconds from two places: over iroh from my computer, and from a PDS. Each piece is checked by its address, whichever source sent it.'
+pubDate: 'Dec 5 2026'
+heroImage: '../../assets/muxl-mixed-sources-cover.jpg'
+---
+
+import ClipsVideo from '../../components/ClipsVideo.astro';
+
+![Screenshot of the bottom of the Clips player in Raku, paused at 0:23 of 1:16, with a thin striped line above the seconds bar: violet and grey blocks in a repeating pattern.](../../assets/muxl-mixed-sources-line.png)
+
+![Screenshot of the same line enlarged four times, seconds 0 to 19: five seconds all violet, five violet then grey, five grey then violet, five all grey. Under the green seconds, a row of blue dashes.](../../assets/muxl-mixed-sources-line-zoom.png)
+
+That thin striped violet and grey line on top is the point of this post. It's the Clips web tile playing a concert video in [Raku](https://raku.lexicographer.space/), and each block on the line says where that second came from. Violet: over [iroh](https://www.iroh.computer/), from my own computer. Grey: from pyxorium.com's PDS, the atproto server where the video's record lives. Each second is split down the middle, picture on the left half and sound on the right, so a second can be half one and half the other (e.g. its picture from iroh and its sound from the PDS).
+
+When the video ended, Clips' Credits counted them up:
+
+![Screenshot of Clips' Credits, the Sources box: where each second's pieces came from. muxl-iroh-gateway.fly.dev, 80 pieces (violet). pyxorium.com's PDS, 72 pieces (grey). The line above each second shows it: picture on the left, sound on the right. Raku checked every piece against its address as it arrived, whichever place sent it.](../../assets/muxl-mixed-sources-credits.png)
+
+One video, 152 pieces, two places. Raku checked every one against the address its record gives it, and the video played through. This was a lab run on my computer on December 5, 2026.
+
+## Reading the line
+
+The video is Doodle-Oop, the signed concert video from [the S2PA post](/blog/s2pa-signed-video/). Its pieces all live in my PDS, as before. For this run I put some of them on my computer too (served by an iroh node), chosen to make a pattern you can read: blocks of five seconds, repeating every twenty.
+
+| Seconds | Picture | Sound |
+|---|---|---|
+| 0 to 4 | iroh | iroh |
+| 5 to 9 | iroh | PDS |
+| 10 to 14 | PDS | iroh |
+| 15 to 19 | PDS | PDS |
+| 20 to 24, and so on | the same again | |
+
+So the line runs all violet, violet then grey, grey then violet, all grey, and starts over. Over the video's 76 seconds that's 80 pieces from my computer and 72 from the PDS, which is what Credits counted. The green seconds are the pieces checked against their addresses, and the blue dashes under them are each second's S2PA signature, checked too: a piece is the same piece whichever place sends it, signature and all.
+
+Here is the same video, playing in this page:
+
+<ClipsVideo uri="at://did:plc:rqbqpaaluty5v47jwciowpik/cafe.thunderbird.video.track/3n3l4rodhakw5" alt="(The World Is A Little Bit Under The Weather) Doodle-Oop, the NOLA Central All-Stars live at Central Jazz, Central City, Colorado, June 9, 2018" />
+
+In this page every piece comes from the PDS, so there's one source and no line on top. Clips only draws the top line when a video's pieces have come from more than one place. The green blocks represent the one-second pieces, and the lower blue line shows the S2PA signatures.
+
+## What, not where
+
+At the CID Congress on December 3, [Rüdiger Klaehn](https://mu.social/profile/rklaehn.bsky.social), who works on [iroh](https://www.iroh.computer/), gave a talk on iroh-blobs and global content discovery. This post incorporates aspects of iroh discussed in that presentation.
+
+iroh starts from an idea Rüdiger sums up in [his J On The Beach 2025 talk on content-addressed storage and verified streaming](https://www.youtube.com/watch?v=tlSwje2ru34): "it's basically who, not where." In iroh you reach a computer by its node id, a public key that stays the same wherever the computer is. You say who you want to talk to, and iroh works out where they are and how to connect.
+
+Content addressing takes the same step for the bytes themselves: what, not where. The video's record doesn't say where its pieces are. It lists each piece by its CID, an address made from the piece's own bytes. Any place that hands over bytes matching that address has handed over the right piece, so it doesn't matter which place it was. Raku checks every piece against its CID as it arrives, whether it came from the PDS or from my computer. The trust stays with the record, not with whoever sent the bytes.
+
+There was one update that needed to be made to the earlier version of the Doodle-Oop video record. atproto names a piece by its sha-256 hash; iroh names the same bytes by their BLAKE3 hash. So now, each line of the video's `index.json`, the list of its pieces that the record vouches for by its CID, carries both: the sha-256 CID Raku checks, and a BLAKE3 label iroh understands. Same bytes, two labels. The pieces themselves didn't change, and neither did their signatures.
+
+Put together: the record says what, the node id says who, and iroh works out where.
+
+## How it's wired
+
+Browsers can't talk to an iroh node directly yet, so there's a small server in the middle. Four parts:
+
+1. **Clips** asks Raku for each second's picture and sound, a few seconds ahead. Clips has no network of its own: it never fetches anything itself.
+2. **Raku** asks the other source first: here muxl-iroh-gateway, a small server on [Fly](https://fly.io/). If it hasn't answered in 1.5 seconds, Raku asks the PDS as well and takes whichever answer comes first and checks.
+3. **The gateway** knows the video's record and its `index.json`, so it can look up each piece's BLAKE3 label. It asks my computer for that piece over iroh, by its BLAKE3 hash, finding my computer by its node id. It checks the bytes against the sha-256 CID, keeps a copy in memory and hands them on.
+4. **My computer** runs [sendme](https://www.iroh.computer/sendme), n0's ready-made iroh program, on a folder holding the pieces under plain numbers. The names don't matter: every piece is asked for by what it is.
+
+For the 72 pieces my folder didn't hold, my computer answered "not held", the gateway passed that on to Raku as a plain "not found", and Raku went to the PDS. In the log of the run, Raku asked the PDS about 140 milliseconds after asking the gateway: a short detour, not a 1.5-second wait.
+
+## Why bother
+
+Partly speed. On December 4 I timed single plays of the same video from each place, all on my home connection, so take these as a rough picture, not a benchmark. Per file, as Raku measured:
+
+| Source | Average | Slowest |
+|---|---|---|
+| The gateway, fetching over iroh from my computer | 278 ms | 916 ms |
+| The gateway, from its copy in memory | 102 ms | 232 ms |
+| A plain test server holding copies of the pieces | 110 to 117 ms | 266 to 372 ms |
+| pyxorium.com's PDS | about 600 to 900 ms | about 2 s |
+
+On December 5, the day these pictures were taken, the PDS was running a little slower than that. The video skipped briefly twice, both times during stretches when the PDS was sending the big picture pieces: from seconds 10 to 19 and 35 to 39 those took about 4.5 to 5.3 seconds each, the slowest about 7. Meanwhile the pieces over iroh kept arriving in about a third of a second. Two sources can be smoother than one, if the player leans on the one that's answering.
+
+Then storage. A PDS keeps an account's records and files, and a long video is a lot of files. Pieces named by what they are can be held anywhere, by anyone: a home computer, a small server, someone else who wants to help share it. The record still says exactly which bytes count.
+
+## Possible future directions
+
+- **Playing it live in this page.** Not yet: the pieces are on my computer only while I'm testing, so most readers would find the gateway with nothing to fetch from and see one source. `sendme` and the gateway are already iroh nodes; what's missing is one that's always on, a small server or a second machine holding the pieces.
+- **Leaning on the quicker source,** and reading further ahead. Raku now asks the other source first and the PDS after 1.5 seconds; December 5 suggests it should notice which place has been answering faster lately, and ask further ahead when one is slow.
+- **[Firkin](https://tangled.org/tokono.ma/firkin),** a content-addressed store with a way to fetch by CID over plain HTTPS, as another source.
+- **A second holder,** so the gateway can choose between computers that hold the same pieces.
+- **Checking chunk by chunk.** BLAKE3 can check a piece as it streams in, a small chunk at a time, instead of waiting for the whole piece. For now, Raku checks each whole piece by its sha-256.
+
+*This post grew out of [Rüdiger Klaehn](https://mu.social/profile/rklaehn.bsky.social)'s talk at the CID Congress (December 3, 2026). The gateway is built on iroh-blobs, which he works on, and the quote above is from [his J On The Beach 2025 talk](https://www.youtube.com/watch?v=tlSwje2ru34). For more on finding content by its hash, see his [Iroh content discovery experiments](https://iroh.computer/blog/iroh-content-discovery) and [his blog](https://rklaehn.github.io/blog).*
+
+## For builders
+
+**The gateway.** [pyxorium/muxl-iroh-gateway](https://github.com/pyxorium/muxl-iroh-gateway), in Rust, run on Fly. It's told the video records to serve and the holder's node id. At start it reads each record and its `index.json` from the PDS, checks `index.json` against the record's CID, and answers `GET /pieces/<sha-256 CID>` by asking the holder for that piece's BLAKE3 hash. It uses iroh and iroh-blobs at exactly the versions `sendme` uses, so the two speak the same protocol. If the holder stops answering, every ask gets an instant 404 while a background check tries the holder again about every 10 seconds. It keeps pieces in memory only and answers only for Raku. It's an experiment, not a service.
+
+**The BLAKE3 labels.** Each line of `index.json` has a `blake3` field (64 hex digits) between its `sha256` and its `cid`. [pyxorium/video-tracks](https://github.com/pyxorium/video-tracks)' `make-media` writes them for every new video, and `label-blake3.mjs` adds them to an older one. No lexicon change: the record already vouches for `index.json` by its CID.
+
+**The other source in the host.** [pyxorium/renderer-host](https://github.com/pyxorium/renderer-host) `v0.4.0` takes an optional second source for a video's pieces (off by default; the PDS as fallback) and tells Clips where each piece came from, as a `source` in its answer. Clips, in [pyxorium/renderer-tiles](https://github.com/pyxorium/renderer-tiles), draws the line from that. In [Raku](https://github.com/pyxorium/raku) it's a lab setting in the address: `#lab-pieces=iroh` turns it on, `#lab-pieces=off` turns it off, and a LAB tag shows while it's on.
+
+**The holder.** [sendme](https://www.iroh.computer/sendme), by n0, run as `sendme send <folder> --ticket-type id`. With the same secret key each time, its node id stays the same, so the gateway is set up once.
+
+*Please support bands and venues that allow recording by attending shows and buying merch.*
+
+## Links
+
+- [iroh](https://www.iroh.computer/) and [its docs](https://www.iroh.computer/docs); [sendme](https://www.iroh.computer/sendme); [iroh-blobs](https://github.com/n0-computer/iroh-blobs)
+- Rüdiger Klaehn's talks at J On The Beach: [Content addressed storage and verified streaming for iroh](https://www.youtube.com/watch?v=tlSwje2ru34) (2025) and [How iroh moves bytes over the internet](https://www.youtube.com/watch?v=uj-7Y_7p4Dg) (2024)
+- [MUXL](https://dasl.ing/muxl.html) and [DASL](https://dasl.ing/)
+- Doodle-Oop [in Raku](https://raku.lexicographer.space/#t=at%3A%2F%2Fdid%3Aplc%3Arqbqpaaluty5v47jwciowpik%2Fcafe.thunderbird.video.track%2F3n3l4rodhakw5&a=0) and [its tile post](https://raku.lexicographer.space/#t=at%3A%2F%2Fdid%3Aplc%3Arqbqpaaluty5v47jwciowpik%2Fcafe.thunderbird.tile.post%2F3n3l5fd7d4csk&a=0)
+- [S2PA: video signed one second at a time, played by the Clips web tile](/blog/s2pa-signed-video/)
+- [MUXL: two ways to put a video in a web tile](/blog/muxl-two-ways/)
+- [Raku](https://raku.lexicographer.space/), and its code at [pyxorium/raku](https://github.com/pyxorium/raku)
+- [Web Tiles, by Robin Berjon](https://berjon.com/web-tiles/)

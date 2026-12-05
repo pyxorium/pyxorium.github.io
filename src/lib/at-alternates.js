@@ -54,4 +54,6 @@ export const AT_ALTERNATES = {
 	],
 	// Doodle-Oop's tile post it invites you to open (the three videos come from their <ClipsVideo> players).
 	's2pa-signed-video': [`at://${P}/cafe.thunderbird.tile.post/3n3l5fd7d4csk`],
+	// Doodle-Oop's tile post it invites you to open (the video comes from its <ClipsVideo> player).
+	'muxl-mixed-sources': [`at://${P}/cafe.thunderbird.tile.post/3n3l5fd7d4csk`],
 };
