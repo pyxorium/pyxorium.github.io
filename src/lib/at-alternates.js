@@ -56,4 +56,6 @@ export const AT_ALTERNATES = {
 	's2pa-signed-video': [`at://${P}/cafe.thunderbird.tile.post/3n3l5fd7d4csk`],
 	// Doodle-Oop's tile post it invites you to open (the video comes from its <ClipsVideo> player).
 	'muxl-mixed-sources': [`at://${P}/cafe.thunderbird.tile.post/3n3l5fd7d4csk`],
+	// The showcase world and its world post, both in the post's screenshots and links (the game comes from its embed).
+	'thunderbird-blocks': [`at://${P}/cafe.thunderbird.blocks.world/3n43qygdbls6i`, `at://${P}/cafe.thunderbird.tile.post/3n43rh4gghckl`],
 };

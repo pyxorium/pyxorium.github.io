@@ -1,0 +1,128 @@
+---
+title: 'Thunderbird Blocks: a block game where your worlds live in your own account'
+description: 'A block game built on ClassiCube, in a browser tab or inside a post. Each world you save becomes a record you own, with a licence you choose.'
+pubDate: 'Dec 7 2026'
+heroImage: '../../assets/thunderbird-blocks-cover.jpg'
+---
+
+import WebTile from '../../components/WebTile.astro';
+import Enlarge from '../../components/Enlarge.astro';
+import blocksStill from '../../assets/thunderbird-blocks-still.jpg';
+
+Thunderbird Blocks is a block-building game in a web tile. You start on a dark, mossy hill. Far away on the last ridge, something gold is glittering: Soria Moria, a palace from a Norwegian folk tale. Walk there, fly there, dig, build, or tear the hills down.
+
+It plays right here. Press Play to load it (about 8 MB):
+
+<WebTile uri="at://did:plc:6vxjigxrqizmbo56gojxico3/ing.dasl.masl/3n3zem5m6qktq" height={405} poster={blocksStill} playLabel="Play Thunderbird Blocks" />
+
+On a computer: W, A, S and D to walk, the space bar to jump, the left mouse button to break a block and the right one to place one. Drag with the right button held down to look around, or use the arrow keys. B opens the blocks, and Esc opens the menu, where **Change texture pack** switches between the two looks, Storybook and Winter. On a phone there's a touch pad, and an Xbox controller works too.
+
+Thunderbird Blocks is built on [ClassiCube](https://www.classicube.net/), an open-source block game by UnknownShadow200 and contributors, in the style of Minecraft Classic. The art, the Soria Moria world, the music and the sounds in Thunderbird Blocks are our own, all made in code and all CC0. There's nothing to buy and nothing to install: it's a tab, or a box inside a post.
+
+On this page the game can't keep a world in your account. To save one, **[play it in Raku](https://raku.lexicographer.space/#t=at%3A%2F%2Fdid%3Aplc%3A6vxjigxrqizmbo56gojxico3%2Fing.dasl.masl%2F3n3zem5m6qktq&a=0)**.
+
+## A familiar game, in a different home
+
+Thunderbird Blocks is a small new game. What's different is everything around the game, because it lives on atproto, the protocol under Bluesky, Blacksky, mu and other apps.
+
+If you have an atproto account, the one you use for any of them, or for the atproto games gathered on [atmosphere.games](https://atmosphere.games), that's the account you play and save with. Anyone with one can play and save. And it isn't only for signing in: saving a world, choosing its licence, crediting the world it came from, and posting it for others to play all happen through records in your own account. You don't make a separate account for Thunderbird Blocks.
+
+## Your worlds live in your account
+
+Save a world the usual way, from the game's own menu (Esc, then **Save level**). In Raku, a sheet comes up offering to keep it in your account, with a title and a licence you choose:
+
+![Screenshot of Raku's save sheet over the game: Save this world to @pyxorium.com? A picture of the view, a gold gateway on a snowy hill; 320 × 96 × 320 blocks · 214 KB; the title Soria Moria in winter; Licence: CC BY 4.0, Change, with: Anyone may copy, change and share it, crediting you. Then: Saved worlds are public: anyone with the link can open one and look around. "All rights reserved" asks Raku not to save copies for others; it's a request Raku honours, not a lock. Buttons: Save to my account, Not now, and Use another account.](../../assets/thunderbird-blocks-save.png)
+
+Saving writes a world record into your account. Inside it is the world itself, the `.cw` file exactly as the game wrote it, the same kind of file ClassiCube has always saved. Around it, the record adds a picture of the view, the world's size, which pack it was built in, and the licence you chose. There's no game server holding your worlds. They're in your account, on your PDS, and if you move your account to another server, your worlds move with it.
+
+<Enlarge>
+
+![Diagram of a world's journey. On the left, inside a dashed outline labelled Raku: Thunderbird Blocks, You save a world using the game's own menu; Raku offers to keep it, with a title and a licence you choose. An arrow, Save to my account, leads to a box labelled Your atproto account, holding A world record, cafe.thunderbird.blocks.world, in your PDS, with six fields: world, the .cw file, as the game wrote it; poster, a picture of the view; contentRights, the licence you chose; pack, Storybook or Winter; size, width × height × length; basedOn, the world it copies, if any. Under them: yours: it goes wherever your account goes. Three arrows lead down from the account: to Thunderbird Blocks, inside a dashed Raku outline, which opens it from its link, or right in a world post, in its own pack; to Plain ClassiCube, which opens the same .cw file as it is, torch and portal pane included; and, dashed, to A copy of the record, in someone else's account, if the licence allows; its basedOn names yours. Underneath: The world inside is an ordinary ClassiCube file. The record around it is what atproto adds: where it lives, who made it, and how it may be used.](../../assets/thunderbird-blocks-diagram.png)
+
+</Enlarge>
+
+Raku keeps a page of your worlds, where you can open one, copy its link, post it, rename it, change its licence or delete it:
+
+![Screenshot of Raku's My worlds page for @pyxorium.com: Your saved worlds are public: anyone with a link can open one. Worlds show in Discover only when you post them. One world, its picture a gold gateway with snowy hills behind, titled Soria Moria in winter, 320 × 96 × 320 blocks · CC BY 4.0 · Dec 7, 2026, with six buttons: Open, Copy link, Post, Rename, Change licence and Delete.](../../assets/thunderbird-blocks-my-worlds.png)
+
+That's a world I built for this post: Soria Moria in winter, with a gold gateway on the hill and lanterns along the palace hall. **[Open it in Raku](https://raku.lexicographer.space/#t=at%3A%2F%2Fdid%3Aplc%3Arqbqpaaluty5v47jwciowpik%2Fcafe.thunderbird.blocks.world%2F3n43qygdbls6i&a=0)** and walk around in it.
+
+## Licences and credit that mean something
+
+Anyone can open a public world and build in it. That's a visit: nothing is saved unless they save. When they do, Raku makes them a copy in their own account, and the copy's record names yours as the world it's based on (`basedOn`), so the credit travels with it. A CC BY-SA world's copies stay CC BY-SA.
+
+"All rights reserved" means Raku won't save copies of your world for anyone else. The sheet says plainly what that is: a request that Raku honours, not a lock. Records on atproto are public, so a world can still be read by anything that reads records. What the licence gives you is a clear statement, kept with the world, of what you allow.
+
+## Sharing is publishing
+
+A world can be posted to Raku's Tile posts, where people play it right in the post, with hearts and comments like any other post:
+
+![Screenshot of a post in Raku's Tile posts by Nathan Cassell, @pyxorium.com: Soria Moria in winter: a gold gateway on the hill, and lanterns along the palace hall. Open it in Thunderbird Blocks and build; saving makes your own copy, credited. CC BY 4.0. Below, the game playing in the post, looking at the gold gateway with its glowing pane, the hotbar along the bottom and a rose in hand; under it, Soria Moria in winter, 320 × 96 × 320 blocks · CC BY 4.0, by @pyxorium.com.](../../assets/thunderbird-blocks-world-post.png)
+
+That's **[the world's post](https://raku.lexicographer.space/#t=at%3A%2F%2Fdid%3Aplc%3Arqbqpaaluty5v47jwciowpik%2Fcafe.thunderbird.tile.post%2F3n43rh4gghckl&a=0)**: press Play here and you're standing at the gateway. A world's link works the same way anywhere you can paste a link. Instead of a screenshot of what someone built, you get the place itself.
+
+## The game is a record too
+
+The game isn't on a server you connect to. Thunderbird Blocks is a web tile: a small app published as a record in an atproto account (here, thunderbird.cafe's), its files listed by their addresses. Web tiles are [a format by Robin Berjon](https://berjon.com/web-tiles/), and any host that speaks it can run one. Thunderbird Blocks runs in Raku, on [appmosphe.re](https://appmosphe.re/), in mu posts, and on this page. Each new version is published in place, at the same address.
+
+![Screenshot of two views side by side. On the left, a post on mu on a computer: Nathan Cassell, @pyxorium.com, Thunderbird Blocks, a web tile game built on ClassiCube (Minecraft Classic-style). Still a work in progress, feel free to check it out. Tip: on desktop, the arrow keys let you look around. Below, the game in Winter, the gold palace on a snowy ridge at the end of a winding path. On the right, the same post in mu's app on an Android phone, the game in Storybook, green hills and the palace, with a round touch pad at the lower left, Fly and Speed buttons at the top right, a menu button at the top centre, a jump button, and the hotbar.](../../assets/thunderbird-blocks-hosts.png)
+
+Tile hosts keep their tiles boxed in, and a game has to cope with that. A tile can't lock the mouse pointer, so you look around by dragging with the right button held down; a right click without a drag still places a block. A tile can't open a full screen either, so the game fills whatever box it's given, from a post in a feed to a whole window. On phones, a touch pad and buttons appear: tap to place, hold to break. And an Xbox controller works in a tile: the right trigger breaks, the left trigger places, and X opens the blocks.
+
+## Open formats, both ways
+
+The world inside each record is an ordinary ClassiCube world file. I downloaded the file straight from the record of Soria Moria in winter and opened it in the regular ClassiCube game on Windows, with our Winter pack loaded there too:
+
+![Screenshot of a window titled ClassiCube 1.4.0 (Singleplayer), showing the same world: the gold gateway on the mossy hill, its pane glowing, the palace faint through it, snowy hills and trees with string lights on both sides, a red rose in hand and the Winter pack's hotbar along the bottom.](../../assets/thunderbird-blocks-classicube.png)
+
+It works the other way too: a world saved in ClassiCube loads into Thunderbird Blocks (**Load level**, then **Upload**), and from there into your account. The packs are standard ClassiCube texture packs. Thunderbird Blocks adds two blocks of its own, a torch and a portal pane, and it writes them into each world's own file, so they come along wherever the world goes.
+
+Thunderbird Blocks is built on ClassiCube by UnknownShadow200 and contributors, under the BSD 3-clause licence, and ClassiCube doesn't endorse this tile. ClassiCube has its own community and its own servers, and if you enjoy this, [play the real thing](https://www.classicube.net/) too.
+
+## How it was made
+
+**The art is drawn by code.** A Python script draws every block, the player's look (the Builder, in a beanie and a zip jacket) and the menus, from a palette and a few rules. There are two packs. Storybook is warm and green. Winter puts snow on the grass and the trees, string lights in the spruce, a wrapped present where the TNT was, and a knitted hat on the Builder. I judged them by eye on comparison sheets, every block side by side, Storybook beside Winter. Packs change the look, not the land: Soria Moria is the same place in both.
+
+![Screenshot of two views side by side, both in the Winter pack. On the left, the gold gateway on the mossy hill, its pane glowing with white sparkles, the palace faint through it. On the right, a corridor in the palace, gold walls lined with lanterns and a red carpet leading in, framed by two stone pillars.](../../assets/thunderbird-blocks-gateway-lanterns.png)
+
+**Soria Moria** is a nod to Theodor Kittelsen's painting *Far, far away he saw something bright and glittering* (1900): a lone figure on a dark hill, and a palace glowing on the last ridge. The world borrows only the mood and the composition, in blocks: the outcrop where you start, three ridges, a lake with a plank bridge, a gravel path, and the palace, with a red carpet inside leading up to a hearth.
+
+**The music and sounds are made in code too.** A Python script synthesises every instrument, with no samples: a harp like a kantele, a Hardanger-style drone, a willow flute, a frame drum, and softer pads, celesta and glass bells. There are three folk pieces and three ambient ones, about two minutes each. The game picks the piece and the moment, a piece now and then with quiet in between, and the page around it plays it, fading out when you open the menu. Footsteps and block sounds are made the same way.
+
+**Two new blocks.** The torch casts a warm light on the blocks around it; Winter draws it as a lantern. The portal pane is a thin, glowing pane you can walk through, and panes that touch form one gateway. For now it only looks the part. You can build gateways in your worlds now, and they'll come alive when portals arrive.
+
+## Honest limits
+
+- **No multiplayer yet.** Thunderbird Blocks is single-player for now. Building together needs a server or a relay for real-time play: atproto stores and shares records, it doesn't carry live play.
+- **Worlds are public.** A world record is one of your account's public records. atproto's Spaces, for data shared only with people you choose, opened as a beta on December 1, 2026, and a future version of Thunderbird Blocks will use them for private worlds.
+- **"All rights reserved" is a request, not a lock**, as above.
+- **Size.** A world's file can be up to 5 MB. Big worlds and big packs will need more thought.
+- **A small game, for now.** It's building only, with no survival, crafting or animals yet. What it adds so far is where your worlds live; more to do in them comes later.
+
+## What's next
+
+- **A sky:** day and night, and weather that changes.
+- **Building together:** more than one player in a world, through a Raku room.
+- **Animals,** in their own round.
+- **Portals,** joining worlds to each other and to other tiles. The portal pane is ready for them.
+- **Private worlds,** through atproto's Spaces.
+- **Packs as records,** with their own licences, starting with a Colorado pack: red sandstone, aspens and columbines.
+
+Worlds and packs are plain formats, so the layer underneath isn't ours alone. Someone could make their own block tile, call it Mandala Blocks, and open your worlds and use your packs in it.
+
+## For builders
+
+**The world record.** `cafe.thunderbird.blocks.world`, published from thunderbird.cafe: a `title`, the `world` file (the `.cw` as the game wrote it, up to 5 MB), a `poster` with its `aspectRatio`, the `size` in blocks, `contentRights` with the licence (the same values Streamplace uses), an optional `pack`, an optional `basedOn` (a strong reference to the exact version a copy came from), and the `tile` that saved it.
+
+**One lesson from uploading.** Bluesky's PDS reads a file's type from its bytes and turns away a record that names a different one, so a world goes up as `application/gzip`, which is what a `.cw` file is.
+
+**Opening a world in ClassiCube.** Download the `world` file from the record, give it a `.cw` name, put it in ClassiCube's `maps` folder, choose Enhanced mode (so the torch and portal pane show), then **Load level**. The tile's packs are standard ClassiCube texture packs; in the tile each one carries an 8-byte label in front, so the PDS doesn't mistake it for something else. Drop the first 8 bytes and it's an ordinary zip for ClassiCube's `texpacks` folder.
+
+## Links
+
+- [Thunderbird Blocks in Raku](https://raku.lexicographer.space/#t=at%3A%2F%2Fdid%3Aplc%3A6vxjigxrqizmbo56gojxico3%2Fing.dasl.masl%2F3n3zem5m6qktq&a=0)
+- [Soria Moria in winter](https://raku.lexicographer.space/#t=at%3A%2F%2Fdid%3Aplc%3Arqbqpaaluty5v47jwciowpik%2Fcafe.thunderbird.blocks.world%2F3n43qygdbls6i&a=0), and [its post](https://raku.lexicographer.space/#t=at%3A%2F%2Fdid%3Aplc%3Arqbqpaaluty5v47jwciowpik%2Fcafe.thunderbird.tile.post%2F3n43rh4gghckl&a=0)
+- [ClassiCube](https://www.classicube.net/), and its code at [ClassiCube/ClassiCube](https://github.com/ClassiCube/ClassiCube)
+- [atmosphere.games](https://atmosphere.games)
+- [Raku](https://raku.lexicographer.space/), and its code at [pyxorium/raku](https://github.com/pyxorium/raku)
+- [Web Tiles, by Robin Berjon](https://berjon.com/web-tiles/), and [the tiles spec](https://tangled.org/robin.berjon.com/dasl-tiles)
