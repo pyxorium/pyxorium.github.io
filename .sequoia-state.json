@@ -259,6 +259,16 @@
         "uri": "at://did:plc:6vxjigxrqizmbo56gojxico3/app.bsky.feed.post/3n3wxontxfs2j",
         "cid": "bafyreiftixtqvtna6ox4afumzgi27foibhona2gjb7isy7sinuegv4mofi"
       }
+    },
+    "src\\content\\blog\\thunderbird-blocks.mdx": {
+      "contentHash": "0df61878973280ae0c8dc96c3dd1a0bba80067a9a0f69032677d18065c7ff8c0",
+      "atUri": "at://did:plc:6vxjigxrqizmbo56gojxico3/site.standard.document/3n43wtc7abb2j",
+      "lastPublished": "2026-12-07T18:14:33.821Z",
+      "slug": "thunderbird-blocks",
+      "bskyPostRef": {
+        "uri": "at://did:plc:6vxjigxrqizmbo56gojxico3/app.bsky.feed.post/3n43wtcx3wl2z",
+        "cid": "bafyreiecrdsqdljuopshqccnpluvviyuy7rmavgau7m6d6357vyzia5qpy"
+      }
     }
   },
   "publication": {
