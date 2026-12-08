@@ -269,6 +269,16 @@
         "uri": "at://did:plc:6vxjigxrqizmbo56gojxico3/app.bsky.feed.post/3n43wtcx3wl2z",
         "cid": "bafyreiecrdsqdljuopshqccnpluvviyuy7rmavgau7m6d6357vyzia5qpy"
       }
+    },
+    "src\\content\\blog\\blocks-gateways.mdx": {
+      "contentHash": "daeae306f9c9e1bfce7aeb1f74ffc2b454852a83d5bbde5b62883b251b210a00",
+      "atUri": "at://did:plc:6vxjigxrqizmbo56gojxico3/site.standard.document/3n46cygclir2w",
+      "lastPublished": "2026-12-08T16:57:29.292Z",
+      "slug": "blocks-gateways",
+      "bskyPostRef": {
+        "uri": "at://did:plc:6vxjigxrqizmbo56gojxico3/app.bsky.feed.post/3n46cyh2cux2f",
+        "cid": "bafyreidzeq73hdmlx3ry3tw5gxitwpyefc4c3ke6fm6kmgjp3wzhi5kdcm"
+      }
     }
   },
   "publication": {
