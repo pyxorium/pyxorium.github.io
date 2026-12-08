@@ -1,0 +1,108 @@
+---
+title: 'Connecting web tile worlds: building walkable gateways in Thunderbird Blocks'
+description: 'Build a doorway of portal panes in Thunderbird Blocks, choose where it leads, then walk through to another world. The link is a record in your own account.'
+pubDate: 'Dec 8 2026'
+heroImage: '../../assets/blocks-gateways-cover.jpg'
+---
+
+import Enlarge from '../../components/Enlarge.astro';
+import LoopVideo from '../../components/LoopVideo.astro';
+
+The gateways promised in [the last post](/blog/thunderbird-blocks/) now work. In Thunderbird Blocks you can build a doorway, fill it with portal panes, and choose in Raku where it leads. Walk into it and you come out in another world, one step out of its gateway, facing away from it as if you'd just stepped through.
+
+Here's a trip you can take. Soria Moria in winter, the world from the last post, has a gold gate on the hill. It now leads to Storybook Cove, a small world on a sunny shore, and the cove's gateway leads back. **[Try it in Raku](https://raku.lexicographer.space/#t=at%3A%2F%2Fdid%3Aplc%3Arqbqpaaluty5v47jwciowpik%2Fcafe.thunderbird.blocks.world%2F3n43qygdbls6i&a=0)**: walk up the hill and through the gold gate. Walking through needs no sign-in.
+
+## The trip
+
+You walk into the gold gate's glowing pane, and the snow is gone. For a moment a screen names where you're going, Storybook Cove, and who made it, @pyxorium.com. Then you're standing on green grass by the sea, with a wooden doorway at your back.
+
+<LoopVideo src="/blog/blocks-gateways/blocks-gateways-trip.mp4" poster="/blog/blocks-gateways/blocks-gateways-trip-poster.jpg" width={1280} height={708} alt="A short silent clip of a trip through a gateway. In the Winter pack, on a snowy hill, the view walks up a gravel path to a gold doorway filled with a glowing pane, the palace faint through it, and steps into the pane. A dark screen shows Storybook Cove, by @pyxorium.com. Then the view is green grass in the Storybook pack, looking out over a blue sea, and turns around to a wooden doorway filled with the same glowing pane." />
+
+Both worlds play in the same game, so Raku swaps the world in place, and the music carries on. Raku's **Back** takes you back to the gold gate, and **Forward** to the cove again. The address in Raku's bar follows the gateway you took, so a reload or a shared link lands where you were.
+
+## Your gateways, your links
+
+A world in Thunderbird Blocks is a record in your own account (the last post shows how saving works). A gateway is part of the world: the game finds each doorway of panes, and Raku gives each one a name, `gate-1`, `gate-2`, and so on, kept in the world's record.
+
+Where a gateway leads is kept in a small record called a signpost, also in your own account. It's the same kind of signpost that joins [the Escher maze and Winter Forest](/blog/ways-portal-loop/), now with a world as one more place it can point to.
+
+<Enlarge>
+
+![The gateways of Storybook Cove. On the left, a panel for the account pyxorium.com, holding the world record Storybook Cove, cafe.thunderbird.blocks.world, with its two gateways, gate-1, To Soria Moria, and gate-2, To the maze, and a note: the game finds each doorway of panes; Raku names it and keeps the name in the world's record. An arrow labelled Leads to…, in Raku's My worlds, writes, runs from each gateway to its signpost in the same account: signpost 3n464nzmav2nh.gate-1, to the world Soria Moria in winter, entrance gate-1; and signpost 3n464nzmav2nh.gate-2, to the tile Escher maze. From each signpost an arrow, labelled Raku follows it, leads out of the account: to Soria Moria in winter, a world in the Winter pack, where anyone's world could be, and you arrive one step out of the Gold gate, facing away from it; and, dashed, to the Escher maze, a web tile, not a block world, where you arrive by the obelisk. Underneath: Raku reads a gateway's signpost only from the account of the world's owner, so only the owner decides where it leads. A key: the ways format, drawn in teal, is the gateways' names, the signposts, and the links they make, as in the maze and Winter Forest; a dashed outline is a sealed web tile.](../../assets/blocks-gateways-diagram.png)
+
+</Enlarge>
+
+Only a world's owner decides where its gateways lead. When you walk into a gateway, Raku looks for its signpost in the account of the person who made the world, and nowhere else, so nobody can point your gateways somewhere you didn't choose.
+
+What you link to is up to you. A gateway can lead to any public world, yours or anyone else's, or to another web tile. Linking isn't copying: the other world stays in its owner's account, exactly as they keep it, and you're only pointing at it.
+
+## Build your own
+
+Here's how Storybook Cove got its gateway, step by step. The steps are for a computer with a mouse and keyboard; a phone or an Xbox controller is mentioned where it differs.
+
+1. **Open Thunderbird Blocks in Raku and sign in.** **[Open the game](https://raku.lexicographer.space/#t=at%3A%2F%2Fdid%3Aplc%3A6vxjigxrqizmbo56gojxico3%2Fing.dasl.masl%2F3n3zem5m6qktq&a=0)** and sign in with your atproto account (**Sign in**, at the right end of Raku's top bar). Build in Soria Moria, or make a fresh place: Esc, then **Generate new level...** I made Storybook Cove from a small generated level, 128 × 64 × 128 blocks.
+
+2. **Pick the portal pane.** Press B to open the blocks (on a phone, tap the dots at the end of the hotbar; on a controller, press X). The portal pane is the last one, after the torch. There's only one pane in the list: the game turns it the right way as you place it.
+
+![Screenshot of Thunderbird Blocks' inventory over a blue sea in the Storybook pack: a grid of blocks, with the last one, a thin glowing blue pane, picked. The line at the top reads Portal pane-NS (ID 67).](../../assets/blocks-gateways-inventory.png)
+
+3. **Build a doorway and fill it with panes.** Any frame will do. Then face the doorway and place panes in the gap (right click; on a phone, tap; on a controller, the left trigger). Panes that touch become one gateway, however big. The pane follows what you click: aim at the ground in the doorway and it stands across it, aim at a pane and the next one joins it, aim at the inside of a pillar and it spans the gap to that pillar.
+
+![Screenshot of two views side by side from the same spot on a grassy shore in the Storybook pack. On the left, an empty doorway of wooden planks, two blocks wide, with the sea and a sandy island through it. On the right, the same doorway filled with glowing blue panes, flecked with pale yellow.](../../assets/blocks-gateways-doorway.png)
+
+4. **Save the world to your account.** Esc, then **Save level...**, then **Save** (on a phone, the menu button at the top, then **Main menu**, then **Save level...**). Raku's sheet asks for a title and a license, as in [the last post](/blog/thunderbird-blocks/). The first time, the button reads **Sign in again to allow saving worlds**, and your account server asks you to approve in a small window.
+
+5. **Find your gateways.** Open Raku's account menu (your picture at the right of the top bar), choose **My worlds**, and click **Gateways** beside your world. Your doorway is there as Gateway 1, leading nowhere yet. **Rename** gives it a name of your own; I called mine To Soria Moria.
+
+![Screenshot of Raku's My worlds page for @pyxorium.com, showing Storybook Cove, 128 × 64 × 128 blocks · CC BY 4.0 · Dec 8, 2026, with its picture of the wooden doorway and the buttons Open, Copy link, Post, Gateways, Rename, Change licence and Delete. Below, Gateways (2): To Soria Moria, gate-1 · leads to: Soria Moria in winter, gate-1; and To the maze, gate-2 · leads to: Escher maze; each with Leads to… and Rename.](../../assets/blocks-gateways-my-worlds.png)
+
+6. **Choose where it leads.** Click **Leads to…** beside the gateway. Pick one of your worlds from the list, then where you arrive: at its start point, or through one of its gateways. Or paste a link to anyone's world, or to a web tile. Then **Save**. The first time, the button reads **Sign in again to allow linking gateways**: one more approval, in the small window again.
+
+7. **Link it back.** A link goes one way. For a gateway that leads back, do the same from the other world. Here, the gold gate in Soria Moria in winter got its own **Leads to…**, pointing at Storybook Cove's To Soria Moria.
+
+![Screenshot of two Leads to… sheets side by side in Raku's My worlds. On the left, under Storybook Cove: Where To Soria Moria leads. Now: Nowhere yet. One of your worlds: Soria Moria in winter, and Arrive through Gold gate (gate-1), with the note “Soria Moria in winter”: 1 gateway; buttons Save, Lead nowhere and Cancel. On the right, under Soria Moria in winter: Where Gold gate leads. Now: Nowhere yet. One of your worlds: Storybook Cove, and Arrive through To Soria Moria (gate-1), with the same three buttons.](../../assets/blocks-gateways-leads-to.png)
+
+8. **Walk through.** Open your world and walk into the gateway. If you've changed the world since you saved it, Raku asks first: **Save and go**, **Go without saving**, or **Stay**.
+
+## One network of ways
+
+Storybook Cove has a second gateway, To the maze, a mossy stone doorway a little way along the shore. Its **Leads to…** has a pasted link to the [Escher maze](/blog/ways-portal-loop/), a web tile that isn't a block world at all. Walk in, and Raku loads the maze, and you arrive by its obelisk.
+
+![Screenshot of two views side by side. On the left, a doorway of mossy stone on a grassy shore in the Storybook pack, filled with glowing panes, with the sea and the island behind. On the right, the Escher maze: a white figure on a cream checkered floor beside a stone obelisk with a blue tip, a golden ramp behind, and Raku's note You arrive by the obelisk.](../../assets/blocks-gateways-maze.png)
+
+That's the bigger idea behind gateways. Block worlds and web tiles join one network of ways, and every link in it is a record in somebody's own account. The maze's own way out, the obelisk, still leads to Winter Forest, so this link goes one way: Raku's **Back** brings you to the cove.
+
+If you've built a world of your own, you can link one of its gateways to Soria Moria in winter. It won't lead back unless its owner adds a link from their side, which is how it should be.
+
+## Honest limits
+
+- **Travel happens in Raku**, in a world's own tab. On mu and appmosphe.re, walking into a gateway shows a note, "Gateways lead to other worlds in Raku." A world playing inside a post asks you to open it in its own tab. Travel inside posts may come later.
+- **One destination per gateway** from **Leads to…** for now.
+- **Links are public**, like worlds themselves ([the last post](/blog/thunderbird-blocks/) has more on that).
+- **A link points to another world; it doesn't keep a copy.** If its owner changes the world or deletes it, or removes the gateway you'd arrive through, you land at its start with a note, or the gateway says "The way is blocked."
+- **Your changes to someone else's world don't travel with you.** Saving a copy first works where its license allows.
+
+## What's next
+
+- **Several destinations** from **Leads to…**, so a gateway can offer a choice.
+- **Travel inside posts**, not only in a world's own tab.
+- **Private worlds**, through atproto's Spaces, as promised last time.
+
+## For builders
+
+**The signpost.** One `cafe.thunderbird.way.signpost` per gateway, in the account of the world's author, with the record key `<world key>.<gateway name>`. Storybook Cove's first gateway is `3n464nzmav2nh.gate-1`. Its `to` holds one destination with a `world` (the world record's address) and an `entrance` (`gate-1`), or no `entrance` for the world's start point. A destination can also be a `tile`, as for the maze, or a `place`. An empty `to` means the gateway leads nowhere yet.
+
+**The world record.** `cafe.thunderbird.blocks.world` gains an optional `gateways` list, at most 64, each `{ id, box, axis, label? }`: its name, the box of blocks it fills, which way its panes face, and the label from **Rename**. An optional `lastGateway` keeps the highest number given so far, so a removed gateway's name is never handed out again. Worlds saved before gateways have no list: Raku numbers their gateways in a fixed order by position, so an unchanged world always gets the same names.
+
+Thunderbird Blocks is built on ClassiCube by UnknownShadow200 and contributors, and ClassiCube doesn't endorse this tile. The full credit is in [the last post](/blog/thunderbird-blocks/).
+
+## Links
+
+- [Soria Moria in winter](https://raku.lexicographer.space/#t=at%3A%2F%2Fdid%3Aplc%3Arqbqpaaluty5v47jwciowpik%2Fcafe.thunderbird.blocks.world%2F3n43qygdbls6i&a=0) and [Storybook Cove](https://raku.lexicographer.space/#t=at%3A%2F%2Fdid%3Aplc%3Arqbqpaaluty5v47jwciowpik%2Fcafe.thunderbird.blocks.world%2F3n464nzmav2nh&a=0), in Raku
+- [Thunderbird Blocks in Raku](https://raku.lexicographer.space/#t=at%3A%2F%2Fdid%3Aplc%3A6vxjigxrqizmbo56gojxico3%2Fing.dasl.masl%2F3n3zem5m6qktq&a=0)
+- [Thunderbird Blocks: a block game where your worlds live in your own account](/blog/thunderbird-blocks/), the last post
+- [Ways: walking a portal loop between web tiles](/blog/ways-portal-loop/), on ways and signposts
+- The lexicons [cafe.thunderbird.way.signpost](https://pdsls.dev/at://did:plc:6vxjigxrqizmbo56gojxico3/com.atproto.lexicon.schema/cafe.thunderbird.way.signpost) and [cafe.thunderbird.blocks.world](https://pdsls.dev/at://did:plc:6vxjigxrqizmbo56gojxico3/com.atproto.lexicon.schema/cafe.thunderbird.blocks.world)
+- [Raku](https://raku.lexicographer.space/), and its code at [pyxorium/raku](https://github.com/pyxorium/raku)
+- [ClassiCube](https://www.classicube.net/)
+- [The tiles spec](https://tangled.org/robin.berjon.com/dasl-tiles), by Robin Berjon
