@@ -93,6 +93,15 @@ p {
 .prose p {
 	margin-bottom: 2em;
 }
+/* A paragraph that leads into a list (often ending in a colon) sits close to it (Dec 2026, the building-together post). */
+.prose p:has(+ ul),
+.prose p:has(+ ol) {
+	margin-bottom: 0.5em;
+}
+.prose p + ul,
+.prose p + ol {
+	margin-top: 0;
+}
 textarea {
 	width: 100%;
 	font-size: 16px;

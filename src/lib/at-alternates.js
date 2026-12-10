@@ -69,4 +69,10 @@ export const AT_ALTERNATES = {
 		`at://${P}/cafe.thunderbird.way.signpost/3n464nzmav2nh.gate-2`,
 		tile(P, '3myyjuyr2ja2s'),
 	],
+	// The tile, colorado's Grass (the base world) and pyxorium's credited copy, both linked in the post.
+	'blocks-together': [
+		tile(T, '3n3zem5m6qktq'),
+		'at://did:plc:ro563p5faldqu44apudq44k4/cafe.thunderbird.blocks.world/3n4bzovj742q6',
+		`at://${P}/cafe.thunderbird.blocks.world/3n4c7catrd2jx`,
+	],
 };

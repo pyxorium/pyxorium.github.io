@@ -1,0 +1,128 @@
+---
+title: 'Building together in a web tile: one world, several players, every save your own'
+description: 'Multiple players in a Raku room build one Thunderbird Blocks world, with no game server. Each person saves to their own account through Raku, only after they say yes.'
+pubDate: 'Dec 10 2026'
+heroImage: '../../assets/blocks-together-cover.jpg'
+---
+
+import Enlarge from '../../components/Enlarge.astro';
+import LoopVideo from '../../components/LoopVideo.astro';
+import JobsTable from '../../components/JobsTable.astro';
+
+This week three Builders shared one world in the Thunderbird Blocks web tile:
+
+- colorado.atprotocol.space, on a computer
+- pyxorium.com, in a second browser
+- Ada, a typed name, on a phone
+
+The world was Grass, a small flat field, and an arch went up in it. They were in a Raku room, and there was no game server anywhere: each person's copy of Thunderbird Blocks kept the whole world, and the room carried each change in the world from one copy to the others.
+
+<LoopVideo src="/blog/blocks-together/blocks-together-arch.mp4" poster="/blog/blocks-together/blocks-together-arch-poster.jpg" width={1246} height={686} waitForPlay alt="A silent clip, at real speed, from colorado's view in Thunderbird Blocks, in the Storybook pack. On a flat green field by the sea stand two Builders, pyxorium in a blue jacket and red cap, and Ada in a yellow jacket and blue cap, their names above their heads. Blue blocks go up into two pillars beside them, then a beam across the top. The view steps back: the two Builders stand under a finished blue arch." />
+
+The building was fun, and now we can talk about what came after it. When it was time to keep the world, nobody saved it for anybody else:
+
+- colorado saved Grass again, to colorado's own account
+- pyxorium saved a copy, to pyxorium's own account
+- Ada, with no account, kept nothing
+
+Each save went through that person's own Raku, after they said yes. The tile itself wrote nothing at all.
+
+That's the same promise the [Contagion post](/blog/contagion-web-tile-promises/) was about, a sealed tile with no network and no sign-in, now holding up with several people at once.
+
+## How to build together
+
+The steps are for a computer with a mouse and keyboard; a phone is mentioned where it differs.
+
+1. **Open a room and the tile.** In Raku, type `raku:room` in the address box and choose **New room**, then send the others the room's link (**Copy invite link**). They join signed in, which shows their handle, or with a name they type. A phone can host the room, too. Under "Tiles opened for everyone", paste Thunderbird Blocks' address, choose **Preview**, then **Open for everyone**. On the tile's card, the room's host then chooses **Share live with the room**.
+
+2. **Start a session.** Each copy starts in Soria Moria. To build in one of your own worlds, choose **Open a world…** under the card first: it opens the world in your own copy only. Then press Esc in the game and choose **Build together...** (on a phone, the "…" button). Pick one of the six Builders and choose **Start**.
+
+![Screenshot of Thunderbird Blocks' game menu over a flat green field in the Storybook pack: Options..., Generate new level..., Change texture pack..., Load level..., Hotkeys... and Save level..., with Build together... under them, and Back to game at the bottom.](../../assets/blocks-together-menu.png)
+
+![Screenshot of the Build together screen over the same field: Build together in Grass, Others in the room can join you here, Your Builder, and a row of six Builders in different colors, the first one framed, with Start and Cancel.](../../assets/blocks-together-start.png)
+
+3. **Join.** Everyone else in the room sees a yellow line at the top right, "colorado is building in Grass", and the same menu button now reads **Join colorado...** Pick a Builder and choose **Join**. The world comes with everything built so far. If you'd changed a world of your own in the meantime, the game asks first: **Save and join**, or **Join without saving**.
+
+![Screenshot of the Join screen in pyxorium's copy, inside the room's card in Raku: Join colorado in Grass, 1 building: colorado, Your Builder, six Builders with colorado's under the first one and the second one framed, and Join and Cancel. At the top right, yellow lines: colorado is building in Grass, Esc > Join colorado.](../../assets/blocks-together-join.png)
+
+4. **Build and chat.** Blocks you place show up in everyone's copy. Press T to chat (on a phone, **Chat** in the "…" menu), and hold Tab to see who's building. Names float over the Builders: white for a signed-in handle, grey for a typed name. To see every name at once, not only the one you're looking at, set **Options...** > **Graphics options...** > **Names** to All.
+
+![Screenshot of two Builders on a green field in Thunderbird Blocks: pyxorium, in a blue jacket and red cap, with its name above in white, and Ada, in a yellow jacket and blue cap, with her name above in grey.](../../assets/blocks-together-names.png)
+
+5. **Save.** Esc, then **Save level...**, then **Save**, as when you play alone. Raku's own save sheet comes up, the same sheet as in a tab. (If you expanded the room's stage, fold it back with Esc to see the sheet.) The world's owner saves it again in place; anyone else saves a credited copy, where the world's license allows; a typed name can't save. When the owner saves, everyone sees "colorado saved Grass" in the game, and a line under the card, with **Open in a tab**.
+
+![Screenshot of Raku's save sheet in the room: Save “Grass” again to @colorado.atprotocol.space?, with the world's picture of two Builders under a blue arch, 64 × 32 × 64 blocks · 2 KB, the title Grass, Licence: CC BY-SA 4.0 with Change, and the buttons Save, Save as a new world and Not now.](../../assets/blocks-together-save.png)
+
+![Screenshot of the room's card in pyxorium's Raku after colorado saved: in the game, colorado's Builder on the field, yellow lines reading Building together in Grass at the top right and colorado saved Grass at the bottom left; under the card, Open a world… greyed, then colorado saved Grass · Open in a tab.](../../assets/blocks-together-saved.png)
+
+## Who decides what
+
+Nobody referees the building. Instead, the building happens inside a set of conditions, and they come from three places: the world's record, the session, and each person.
+
+<JobsTable tintLast={false}>
+
+| The decision | Who makes it | Where it comes from |
+|---|---|---|
+| What each person may save | the world's owner, before anyone joins | the world's record: who owns it and its license. The owner updates the world in place; others save a credited copy; a CC BY-SA world's copies stay CC BY-SA; with all rights reserved, you can build but not keep |
+| Where the session goes, and who's in it | whoever pressed **Build together...** first, the session's leader | the session: the leader's gateway trips take everyone along, after 5 seconds' warning, and only the leader can **Remove** someone. The room's host decides who's in the room at all |
+| Whether to join, and whether to save | each person | their own Raku, which asks them, and writes only to their own account |
+
+</JobsTable>
+
+In our session, Grass's record did most of the deciding. colorado had saved it under CC BY-SA 4.0 before anyone joined, so when pyxorium saved, Raku offered a copy rather than an update, credited it to colorado, and fixed its license: copies of a CC BY-SA world stay CC BY-SA. Had Grass been all rights reserved, pyxorium could still have built in it for the whole session, and Raku would have said plainly that it doesn't save copies of that world.
+
+Leading and owning are separate. The leader moves everyone around and can remove someone, but can't save for anyone, and doesn't decide what anyone else keeps. colorado held all three roles in our session (it shared the tile, led, and owned Grass), but they can be three different people.
+
+Games here have saved to each player's own account before. [Seven-Up](/blog/seven-up/) and [Daisy](/blog/daisy/) each saved a match to both players' accounts, and [Live Pong](/blog/live-pong/) played live between copies in a Raku room. What's new in this series is the rest. There, players made choices inside fixed rules, refereed by a house tile, and what was saved was a result. Here a group changes the shared thing itself, and what each person keeps is what they made together. It also happens inside a general host: Seven-Up and Daisy each had a page built for the game, while Raku hosts any tile and saves through its ordinary save sheet.
+
+## What travels, and what doesn't
+
+<Enlarge>
+
+![The two ways Thunderbird Blocks is played, side by side. On the left, Alone: the account thunderbird.cafe publishes the Blocks tile, by CID; colorado.atprotocol.space plays it alone; Raku, signed in, asks, then saves; and in the network, colorado's account saves the world. On the right, Together, in a Raku room: thunderbird.cafe again, marked 1, with an arrow down to colorado.atprotocol.space's tile copy, colorado opens it, and dashed lines across to pyxorium.com's and Ada's tile copies, each fetches it by its address. Each copy has arrows both ways to its own Raku, marked 2. The three Rakus sit in a teal band, the shared room. A pink line runs once from colorado's Raku to the other two: the tile's address. Teal arrows run both ways between neighboring Rakus: then, session events, both ways, blocks, moves, chat, the world for newcomers. colorado's Raku, signed in, leads, asks and saves; pyxorium's, signed in, asks, then saves; Ada's, a typed name, has no saving. In the network below, colorado's account saves the world, pyxorium's account saves a copy, and under Ada a faded empty box: no account, keeps nothing. A key: 1, changed, the Blocks tile, version 8, a small local server in each copy; 2, changed, Raku, which answers the tile in a room, with its save sheet there. Underneath: Everyone loads the same tile from its publisher, by CID; nothing about it comes from another player. No server referees: every copy applies the same events in the room's order. The tile never writes anything; only each person decides what lands in their own account.](../../assets/blocks-together-diagram.png)
+
+</Enlarge>
+
+On the left is Thunderbird Blocks as it played in [the Dec 7 post](/blog/thunderbird-blocks/): one tile, one Raku, one account. On the right are the same pieces three times over, joined by a room.
+
+The tile doesn't travel. colorado opened Thunderbird Blocks for everyone, and the room passed along only its address. Each Raku then fetched the tile from its publisher, thunderbird.cafe, and checked it by its CID, so nothing about the game came from another player.
+
+Then only events travel: a block placed, a Builder moving, a chat line, and the world itself for anyone who arrives late, sent from one copy. The room's relay passes them along in one order without knowing anything about the game. Inside each copy, the game talks to a small server that lives in the same page, and every copy applies the same events in the same order, so every copy ends up with the same world.
+
+Names travel too. Each person's room name is handed to their own copy by their own Raku, and the others see it over that person's Builder, white for a signed-in handle and grey for a typed one.
+
+Saving doesn't travel. Inside a room, a world is saved only through the person's own Raku, with the same save sheet as in a tab, and nothing new crosses between computers to do it. One session can end in records in several accounts: here, Grass in colorado's account, and in pyxorium's a credited copy that names Grass as the world it's based on. Each of those records was written by that person's own Raku, after that person said yes. Neither the leader, nor the room's host, nor the tile can write for anyone else.
+
+![Screenshot of Raku's Copy saved sheet in pyxorium's browser: “Grass” is saved to @pyxorium.com (CC BY-SA 4.0), See the record, Saving it in the game again brings this back, to update it or save another, and the buttons Close and Post it.](../../assets/blocks-together-copy.png)
+
+Questions about whether or how tiles may be allowed to write records themselves are important, and this post doesn't try to answer them. It shows one way that playing together can be offered while every write still goes through each person's own host. Other solutions may involve atproto's Spaces.
+
+## Honest limits
+
+- **A session holds up to six.** A seventh person sees "This session is full (6 building)".
+- **Arriving together after a gateway trip** can put people on top of each other, or partly inside the gateway.
+- **There's no undo yet.** The leader can remove someone, and anyone can choose not to save.
+- **Worlds are public**, and so are gateway links, as before.
+- **No server checks the session's events.** Removing someone is the only defense against a tampered copy: once a person is removed, every copy ignores their events.
+
+## What's next
+
+- **Spreading arrivals** after a gateway trip, so everyone lands a step apart.
+- **Undo**, for blocks placed by mistake.
+- **Mandala Blocks together**, the second blocks tile, with worlds rolled from a recipe.
+- **Spaces**, for worlds a group keeps together.
+
+Thunderbird Blocks is built on ClassiCube by UnknownShadow200 and contributors, and ClassiCube doesn't endorse this tile. The full credit is in [the Dec 7 post](/blog/thunderbird-blocks/).
+
+## Links
+
+- [Grass](https://raku.lexicographer.space/#t=at%3A%2F%2Fdid%3Aplc%3Aro563p5faldqu44apudq44k4%2Fcafe.thunderbird.blocks.world%2F3n4bzovj742q6&a=0), colorado's world, and [pyxorium's copy](https://raku.lexicographer.space/#t=at%3A%2F%2Fdid%3Aplc%3Arqbqpaaluty5v47jwciowpik%2Fcafe.thunderbird.blocks.world%2F3n4c7catrd2jx&a=0), in Raku
+- [Thunderbird Blocks in Raku](https://raku.lexicographer.space/#t=at%3A%2F%2Fdid%3Aplc%3A6vxjigxrqizmbo56gojxico3%2Fing.dasl.masl%2F3n3zem5m6qktq&a=0)
+- [Thunderbird Blocks: a block game where your worlds live in your own account](/blog/thunderbird-blocks/), on worlds as records
+- [Connecting web tile worlds: walkable gateways in Thunderbird Blocks](/blog/blocks-gateways/), on gateways
+- [Contagion](/blog/contagion-web-tile-promises/), on how Raku checks what it saves
+- [Rooms](/blog/rooms/), on Raku's rooms
+- The lexicon [cafe.thunderbird.blocks.world](https://pdsls.dev/at://did:plc:6vxjigxrqizmbo56gojxico3/com.atproto.lexicon.schema/cafe.thunderbird.blocks.world)
+- [Raku](https://raku.lexicographer.space/), and its code at [pyxorium/raku](https://github.com/pyxorium/raku)
+- [ClassiCube](https://www.classicube.net/)
+- [The tiles spec](https://tangled.org/robin.berjon.com/dasl-tiles), by Robin Berjon
