@@ -279,6 +279,16 @@
         "uri": "at://did:plc:6vxjigxrqizmbo56gojxico3/app.bsky.feed.post/3n46cyh2cux2f",
         "cid": "bafyreidzeq73hdmlx3ry3tw5gxitwpyefc4c3ke6fm6kmgjp3wzhi5kdcm"
       }
+    },
+    "src\\content\\blog\\blocks-together.mdx": {
+      "contentHash": "26ff6246e31dcfb03f9361d63c554a781890e78613e718b37a124db330f20a7c",
+      "atUri": "at://did:plc:6vxjigxrqizmbo56gojxico3/site.standard.document/3n4ccv3yeii2x",
+      "lastPublished": "2026-12-10T07:06:17.332Z",
+      "slug": "blocks-together",
+      "bskyPostRef": {
+        "uri": "at://did:plc:6vxjigxrqizmbo56gojxico3/app.bsky.feed.post/3n4ccv4m3b22d",
+        "cid": "bafyreib5gktxwipmoakokxppa5so2ifzlzw64kdae2g7pirgefsxigfwd4"
+      }
     }
   },
   "publication": {

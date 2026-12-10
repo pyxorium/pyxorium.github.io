@@ -28,6 +28,7 @@ const SLIDE = `at://${T}/cafe.thunderbird.way.signpost/winter-forest.slide`;
 // Every post: its own record, and what it shows after the publication (in order: embeds, wishes, AT_ALTERNATES).
 const EXPECTED = {
 	'blocks-gateways': [doc('3n46cygclir2w'), [tile(T, '3n3zem5m6qktq'), `at://${P}/cafe.thunderbird.blocks.world/3n43qygdbls6i`, `at://${P}/cafe.thunderbird.blocks.world/3n464nzmav2nh`, `at://${P}/cafe.thunderbird.way.signpost/3n43qygdbls6i.gate-1`, `at://${P}/cafe.thunderbird.way.signpost/3n464nzmav2nh.gate-1`, `at://${P}/cafe.thunderbird.way.signpost/3n464nzmav2nh.gate-2`, tile(P, '3myyjuyr2ja2s')]],
+	'blocks-together': [doc('3n4ccv3yeii2x'), [tile(T, '3n3zem5m6qktq'), 'at://did:plc:ro563p5faldqu44apudq44k4/cafe.thunderbird.blocks.world/3n4bzovj742q6', `at://${P}/cafe.thunderbird.blocks.world/3n4c7catrd2jx`]],
 	'contagion-web-tile-promises': [doc('3n35ohldcmp2h'), [tile(T, '3n33t44ehtksx'), `at://${T}/cafe.thunderbird.contagion.game/3n35fdoxrgcj2`]],
 	'cosmic-junkyard-record': [doc('3n2pfh3jknp2b'), [tile(T, '3mwvoqidyqd24'), `at://${T}/cafe.thunderbird.cosmicjunkyard.run/3n2ozrhmttkwk`]],
 	'cosmic-junkyard-tile': [doc('3mwvrzywwxc2d'), [tile(T, '3mwvoqidyqd24')]],
