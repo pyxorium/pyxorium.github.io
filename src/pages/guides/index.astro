@@ -1,0 +1,120 @@
+---
+// /guides/: the quick-start guides, a card each (claude/guides-notes.md, QS4), from src/guides/guides.js. Not in the
+// site's top menu until there are two or three guides (QS5); reached through links.
+import BaseHead from '../../components/BaseHead.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { GUIDES, pageHref, pdfHref } from '../../guides/guides.js';
+---
+
+<html lang="en">
+	<head>
+		<BaseHead title="Guides | thunderbird.cafe" description="Quick-start sheets for the games and tiles on thunderbird.cafe: a page each, and a one-page PDF to print." />
+		<style>
+			main {
+				width: 1000px;
+			}
+			.lede {
+				margin: 0 0 1.5em;
+				color: rgb(var(--gray));
+			}
+			.cards {
+				list-style: none;
+				margin: 0;
+				padding: 0;
+				display: grid;
+				grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+				gap: 1.2em;
+			}
+			.card {
+				display: flex;
+				flex-direction: column;
+				background: white;
+				border-radius: 10px;
+				box-shadow: 0 1px 4px rgba(var(--gray), 25%);
+				overflow: hidden;
+				font-size: 0.85em;
+				line-height: 1.45;
+			}
+			.card img,
+			.card .stand {
+				display: block;
+				width: 100%;
+				aspect-ratio: 16 / 9;
+				object-fit: cover;
+				border-radius: 0;
+			}
+			.card .stand {
+				display: grid;
+				place-items: center;
+				background: #d9d9d9;
+				color: #555;
+				font-size: 0.85em;
+			}
+			.card-body {
+				display: flex;
+				flex-direction: column;
+				gap: 0.4em;
+				padding: 0.9em 1em 1em;
+				flex: 1;
+			}
+			.card .game {
+				margin: 0;
+				font-size: 0.8em;
+				font-weight: 500;
+				letter-spacing: 0.1em;
+				text-transform: uppercase;
+				color: var(--brick-3);
+			}
+			.card h2 {
+				margin: 0;
+				font-size: 1.35em;
+			}
+			.card h2 a {
+				color: inherit;
+				border-bottom: none;
+			}
+			.card p {
+				margin: 0;
+			}
+			.card .checked {
+				font-size: 0.85em;
+				color: rgb(var(--gray));
+			}
+			.card .links {
+				margin-top: auto;
+				padding-top: 0.3em;
+			}
+		</style>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<h1>Guides</h1>
+			<p class="lede">Quick-start sheets: what to press, with pictures. Each is a page here and a one-page PDF to print.</p>
+			<ul class="cards">
+				{
+					GUIDES.map((g) => (
+						<li class="card">
+							<a href={pageHref(g)} tabindex="-1" aria-hidden="true" style="border-bottom: none; padding: 0;">
+								{g.picture ? <img src={g.picture} alt="" /> : <div class="stand">Picture to come</div>}
+							</a>
+							<div class="card-body">
+								<p class="game">{g.game}</p>
+								<h2>
+									<a href={pageHref(g)}>{g.title}</a>
+								</h2>
+								<p>{g.line}</p>
+								<p class="checked">Checked with {g.checkedWith}</p>
+								<p class="links">
+									<a href={pageHref(g)}>Open the guide</a> · <a href={pdfHref(g)}>PDF</a>
+								</p>
+							</div>
+						</li>
+					))
+				}
+			</ul>
+		</main>
+		<Footer />
+	</body>
+</html>

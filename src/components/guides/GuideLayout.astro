@@ -1,0 +1,188 @@
+---
+// The shared layout of a quick-start guide (/guides/<slug>/; claude/guides-notes.md, QS4): the QUICK START label and
+// title, the numbered panels (the default slot: <GuidePanel>s), the tips strip (slot "tips": a <GuideTips>) and the
+// footer with the "checked with" line. On screen: the site's header and footer, a link to the PDF. In print: one US
+// letter page, two columns of four panels (the PDF is this page printed: scripts/print-guides.mjs).
+import BaseHead from '../BaseHead.astro';
+import Header from '../Header.astro';
+import Footer from '../Footer.astro';
+import { guide, pageHref, pdfHref } from '../../guides/guides.js';
+
+interface Props {
+	slug: string;
+}
+
+const g = guide(Astro.props.slug);
+const site = 'thunderbird.cafe';
+---
+
+<html lang="en">
+	<head>
+		<BaseHead title={`${g.title} | Quick start`} description={g.line} />
+	</head>
+	<body class="guide-body">
+		<div class="screen-only"><Header /></div>
+		<main class="guide">
+			<header class="guide-head">
+				<p class="guide-label">Quick start</p>
+				<h1>{g.title}</h1>
+				<p class="guide-pdf screen-only">
+					<a href={pdfHref(g)}>Download the one-page PDF</a> · <a href="/guides/">All guides</a>
+				</p>
+				<p class="guide-address print-only">{site}{pageHref(g)}</p>
+			</header>
+			<ol class="guide-panels">
+				<slot />
+			</ol>
+			<slot name="tips" />
+			<footer class="guide-foot">
+				<span>Checked with {g.checkedWith}</span>
+				{
+					g.why && (
+						<span>
+							{' · '}Why it works this way: <a href={g.why.href}><em>{g.why.title}</em></a>
+							<span class="print-only" style="white-space: nowrap"> ({site}{g.why.href.replace(/\/$/, '')})</span>
+						</span>
+					)
+				}
+			</footer>
+		</main>
+		<div class="screen-only"><Footer /></div>
+	</body>
+</html>
+
+<style is:global>
+	.guide-body .print-only {
+		display: none;
+	}
+	main.guide {
+		width: 1000px;
+		max-width: calc(100% - 2em);
+		padding: 2em 1em 3em;
+		font-size: 18px;
+		line-height: 1.5;
+	}
+	.guide-head {
+		margin-bottom: 1.5em;
+	}
+	.guide-label {
+		margin: 0 0 0.2em;
+		font-size: 0.8em;
+		font-weight: 500;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		color: var(--brick-3);
+	}
+	.guide-head h1 {
+		margin: 0 0 0.3em;
+		font-size: 2.3em;
+	}
+	.guide-pdf {
+		margin: 0;
+		font-size: 0.9em;
+		color: rgb(var(--gray));
+	}
+	.guide-panels {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		gap: 1.2em;
+	}
+	.guide kbd {
+		display: inline-block;
+		padding: 0 0.35em;
+		border: 1px solid rgba(var(--gray), 50%);
+		border-bottom-width: 2px;
+		border-radius: 4px;
+		background: white;
+		font-family: inherit;
+		font-size: 0.85em;
+		line-height: 1.35;
+	}
+	.guide code {
+		font-size: 0.9em;
+		white-space: nowrap;
+	}
+	.guide-foot {
+		margin-top: 1.5em;
+		padding-top: 0.6em;
+		border-top: 1px solid rgb(var(--gray-light));
+		font-size: 0.85em;
+		color: rgb(var(--gray));
+	}
+	@media (max-width: 760px) {
+		.guide-panels {
+			grid-template-columns: 1fr;
+		}
+		.guide-head h1 {
+			font-size: 1.8em;
+		}
+	}
+
+	/* ---- print: one US letter page (8.5 x 11 in), two columns of four panels ---- */
+	@page {
+		size: letter;
+		margin: 0.45in 0.5in;
+	}
+	@media print {
+		.guide-body {
+			background: white;
+			font-size: 9.5pt;
+			line-height: 1.3;
+			-webkit-print-color-adjust: exact;
+			print-color-adjust: exact;
+		}
+		.guide-body .screen-only {
+			display: none;
+		}
+		.guide-body .print-only {
+			display: inline;
+		}
+		main.guide {
+			width: auto;
+			max-width: none;
+			margin: 0;
+			padding: 0;
+			font-size: 9.5pt;
+		}
+		.guide-head {
+			display: grid;
+			grid-template-columns: 1fr auto;
+			align-items: baseline;
+			margin-bottom: 0.12in;
+			padding-bottom: 0.06in;
+			border-bottom: 2px solid var(--teal-600);
+		}
+		.guide-label {
+			font-size: 8pt;
+		}
+		.guide-head h1 {
+			grid-column: 1 / -1;
+			grid-row: 2;
+			margin: 0;
+			font-size: 19pt;
+		}
+		.guide-address {
+			display: block !important;
+			grid-row: 1;
+			grid-column: 2;
+			margin: 0;
+			font-size: 8pt;
+			color: rgb(var(--gray));
+		}
+		.guide-panels {
+			gap: 0.1in 0.2in;
+		}
+		.guide-foot {
+			margin-top: 0.1in;
+			padding-top: 0.05in;
+			font-size: 7.5pt;
+		}
+		.guide a {
+			color: inherit;
+			border-bottom: none;
+		}
+	}
+</style>

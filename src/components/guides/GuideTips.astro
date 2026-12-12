@@ -1,0 +1,54 @@
+---
+// The tips strip under a guide's panels: a heading and a list (the slot: <li>s). Used as <GuideTips slot="tips">.
+interface Props {
+	title?: string;
+}
+const { title = 'Tips' } = Astro.props;
+---
+
+<section class="guide-tips">
+	<h2>{title}</h2>
+	<ul>
+		<slot />
+	</ul>
+</section>
+
+<style is:global>
+	.guide-tips {
+		margin-top: 1.4em;
+		padding: 0.9em 1.2em;
+		background: var(--teal-050);
+		border-radius: 10px;
+	}
+	.guide-tips h2 {
+		margin: 0 0 0.3em;
+		font-size: 1.1em;
+	}
+	.guide-tips ul {
+		margin: 0;
+		padding-left: 1.2em;
+	}
+	.guide-tips li {
+		margin: 0.2em 0;
+	}
+	@media print {
+		.guide-tips {
+			margin-top: 0.1in;
+			font-size: 9pt;
+			padding: 0.07in 0.14in;
+			border-radius: 6px;
+		}
+		.guide-tips h2 {
+			font-size: 10pt;
+			margin-bottom: 0.02in;
+		}
+		.guide-tips ul {
+			columns: 2;
+			column-gap: 0.3in;
+		}
+		.guide-tips li {
+			margin: 0 0 0.03in;
+			break-inside: avoid;
+		}
+	}
+</style>

@@ -1,0 +1,54 @@
+---
+// Quick start: Build with a partner in Thunderbird Blocks (claude/guides-notes.md: the panels QS10, the address QS11,
+// the tips and footer QS12; bold words checked against the code Dec 11: the patch and build/together.js in
+// pyxorium/blocks-tiles, rooms-lab v0.14.0's room-page.js, tile-strip.js and stage.js, Raku's app.js and room-blocks.js).
+// The game's own buttons end in three dots ("Build together..."), Raku's in one character ("Open a world…"), as on
+// screen. Pictures: grey stand-ins until the capture session (QS7, QS8).
+import GuideLayout from '../../components/guides/GuideLayout.astro';
+import GuidePanel from '../../components/guides/GuidePanel.astro';
+import GuideTips from '../../components/guides/GuideTips.astro';
+---
+
+<GuideLayout slug="build-with-a-partner">
+	<GuidePanel n={1} title="You need">
+		<p>Raku (<a href="https://raku.lexicographer.space/">raku.lexicographer.space</a>) on a computer or phone, and a partner.</p>
+	</GuidePanel>
+
+	<GuidePanel n={2} title="Start a room" stand="Raku's room, with Copy invite link">
+		<p>On Raku's first screen, open <b>Rooms</b>, sign in or type your name, and press <b>New room</b>. Press <b>Copy invite link</b> and send it to your partner.</p>
+	</GuidePanel>
+
+	<GuidePanel n={3} title="Your partner joins the room" stand="The invite, with Your name and Join room">
+		<p>They open the link and press <b>Join room</b>. Signed in, their name shows white; with a name typed in <b>Your name</b>, it shows grey.</p>
+	</GuidePanel>
+
+	<GuidePanel n={4} title="Open the game for everyone" stand="Tiles opened for everyone, the address pasted, Preview">
+		<p>Paste Thunderbird Blocks' address in <b>Tiles opened for everyone</b>, press <b>Preview</b>, then <b>Open for everyone</b>.</p>
+		<Fragment slot="below"><p class="guide-address-line">The address: <code>@thunderbird.cafe/3n3zem5m6qktq</code></p></Fragment>
+	</GuidePanel>
+
+	<GuidePanel n={5} title="Share it live" stand="The game's card, Share live with the room">
+		<p>On the game's card, press <b>Share live with the room</b>.</p>
+	</GuidePanel>
+
+	<GuidePanel n={6} title="Start building together" stand="Build together: Your Builder, Start" inset={{ stand: 'Phone: the ... button' }}>
+		<p>In the game, press <kbd>Esc</kbd>, then <b>Build together...</b>. Pick a Builder and press <b>Start</b>.</p>
+		<p class="phone">On a phone: the <b>...</b> button.</p>
+	</GuidePanel>
+
+	<GuidePanel n={7} title="Your partner joins the game" stand="Join colorado in Soria Moria, Join">
+		<p>They press <kbd>Esc</kbd>, then <b>Join colorado...</b> (with your name), then <b>Join</b>.</p>
+	</GuidePanel>
+
+	<GuidePanel n={8} title="Chat and save" stand="Raku's save sheet">
+		<p><kbd>T</kbd> to chat, <kbd>Tab</kbd> for who's here. <b>Save level...</b> saves through your own Raku, to your own account: the world's owner saves over the world, a partner saves a copy.</p>
+	</GuidePanel>
+
+	<GuideTips slot="tips">
+		<li>See everyone's names: <kbd>Esc</kbd> &gt; <b>Options...</b> &gt; <b>Graphics options...</b> &gt; <b>Names</b>: <b>All</b>.</li>
+		<li>Start in a saved world: press <b>Open a world…</b> under the game's card <em>before</em> <b>Build together...</b>.</li>
+		<li>Done? <kbd>Esc</kbd> &gt; <b>Building together...</b> &gt; <b>Leave session</b>.</li>
+		<!-- Remove once Raku shows its save sheet over an expanded stage (claude/blocks-together-capture-notes.md, finding 1). -->
+		<li><b>Save level...</b> seems to do nothing? If the game's stage is expanded, press <b>Back to the room</b>; Raku's save sheet is behind it.</li>
+	</GuideTips>
+</GuideLayout>
