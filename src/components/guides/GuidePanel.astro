@@ -2,35 +2,39 @@
 // One numbered panel of a quick-start guide (inside GuideLayout's list): the number and a short title, a picture (or a
 // grey stand-in until the capture session), and a line or two of text (the slot). Bold words are on-screen words.
 //
-//   n        the panel's number
+//   n        the panel's number (or "2a" when the panel holds two steps: the second's own number and title go in
+//            its <div class="guide-sub">, as <h2><span class="guide-n">2b</span> …</h2>)
 //   title    its title ("Start a room")
 //   picture  a screenshot in public/guides/<slug>/ ("/guides/build-with-a-partner/02.png"), or nothing
 //   alt      the picture's alt text, starting "Screenshot of"
 //   stand    until the picture exists: what it will show, written on a grey stand-in
-//   inset    a second, small picture over the first's corner (a phone's view): { picture, alt } or { stand }
+//   inset    a second, small picture over the first's corner (a phone's view): { picture, alt, at } or { stand };
+//            at: 'top-right' or 'bottom-right' (the default), whichever corner hides nothing the reader needs
+//   wide     a long, low picture (a bar of buttons): in print it runs the panel's full width, the text under it
 // A slot "below" (<Fragment slot="below">) runs the panel's full width under the picture and text: for an address
 // too long for the text's column in print.
 interface Props {
-	n: number;
+	n: number | string;
 	title: string;
 	picture?: string;
 	alt?: string;
 	stand?: string;
-	inset?: { picture?: string; alt?: string; stand?: string };
+	inset?: { picture?: string; alt?: string; stand?: string; at?: 'top-right' | 'bottom-right' };
+	wide?: boolean;
 }
 
-const { n, title, picture, alt = '', stand, inset } = Astro.props;
+const { n, title, picture, alt = '', stand, inset, wide = false } = Astro.props;
 const hasPicture = !!(picture || stand);
 ---
 
-<li class:list={['guide-panel', { 'no-picture': !hasPicture }]}>
+<li class:list={['guide-panel', { 'no-picture': !hasPicture, wide }]}>
 	<h2><span class="guide-n">{n}</span> {title}</h2>
 	{
 		hasPicture && (
 			<div class="guide-shot">
 				{picture ? <img src={picture} alt={alt} loading="lazy" /> : <div class="guide-stand" role="img" aria-label={`Picture to come: ${stand}`}><span>{stand}</span></div>}
 				{inset && (
-					<div class="guide-inset">
+					<div class:list={['guide-inset', inset.at || 'bottom-right', { 'is-stand': !inset.picture }]}>
 						{inset.picture ? <img src={inset.picture} alt={inset.alt || ''} loading="lazy" /> : <div class="guide-stand" role="img" aria-label={`Picture to come: ${inset.stand}`}><span>{inset.stand}</span></div>}
 					</div>
 				)}
@@ -63,9 +67,11 @@ const hasPicture = !!(picture || stand);
 		flex: none;
 		display: inline-grid;
 		place-items: center;
-		width: 1.6em;
+		box-sizing: border-box;
+		min-width: 1.6em;
 		height: 1.6em;
-		border-radius: 50%;
+		padding: 0 0.3em;
+		border-radius: 0.8em;
 		background: var(--teal-600);
 		color: white;
 		font-family: 'IBM Plex Sans', sans-serif;
@@ -77,6 +83,7 @@ const hasPicture = !!(picture || stand);
 	}
 	.guide-shot img {
 		display: block;
+		box-sizing: border-box;
 		width: 100%;
 		border-radius: 6px;
 		border: 1px solid rgb(var(--gray-light));
@@ -95,10 +102,18 @@ const hasPicture = !!(picture || stand);
 	}
 	.guide-inset {
 		position: absolute;
-		right: 4%;
-		bottom: 5%;
+		right: 3%;
 		width: 22%;
-		filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25));
+		filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.45));
+	}
+	.guide-inset.bottom-right {
+		bottom: 5%;
+	}
+	.guide-inset.top-right {
+		top: 5%;
+	}
+	.guide-inset:not(.is-stand) {
+		width: 30%;
 	}
 	.guide-inset .guide-stand {
 		aspect-ratio: 9 / 16;
@@ -108,6 +123,7 @@ const hasPicture = !!(picture || stand);
 		font-size: 0.7em;
 	}
 	.guide-inset img {
+		box-sizing: border-box;
 		border: 3px solid #444;
 		border-radius: 10px;
 	}
@@ -120,6 +136,30 @@ const hasPicture = !!(picture || stand);
 	.guide-below {
 		margin: 0;
 	}
+	/* a second step inside one panel (panel 2's "your partner opens it"): its own picture and line, under a rule */
+	.guide-sub {
+		margin-top: 0.3em;
+		padding-top: 0.6em;
+		border-top: 1px dashed rgb(var(--gray-light));
+	}
+	.guide-sub img {
+		display: block;
+		box-sizing: border-box;
+		max-width: 100%;
+		margin-bottom: 0.4em;
+		border-radius: 6px;
+		border: 1px solid rgb(var(--gray-light));
+	}
+	.guide-sub p {
+		margin: 0;
+	}
+	.guide-sub h2 {
+		margin-bottom: 0.5em;
+	}
+	/* a step for the partner, not the host: "Partner:" at the start of its line */
+	.guide-panel .guide-role {
+		color: var(--teal-600);
+	}
 	.guide-text .phone {
 		font-size: 0.9em;
 		color: rgb(var(--gray));
@@ -129,7 +169,7 @@ const hasPicture = !!(picture || stand);
 		/* the picture on the left, the text beside it */
 		.guide-panel {
 			display: grid;
-			grid-template-columns: 50% minmax(0, 1fr);
+			grid-template-columns: 48% minmax(0, 1fr);
 			grid-template-rows: auto 1fr auto;
 			align-content: start;
 			gap: 0.04in 0.11in;
@@ -142,7 +182,24 @@ const hasPicture = !!(picture || stand);
 			grid-column: 1 / -1;
 			font-size: 10pt;
 		}
+		.guide-panel.wide {
+			grid-template-rows: auto auto auto 1fr;
+		}
+		.guide-sub {
+			margin-top: 0.02in;
+			padding-top: 0.06in;
+			border-top-color: #d6e2de;
+		}
+		.guide-sub img {
+			margin-bottom: 0.04in;
+			border-radius: 3px;
+		}
+		.guide-sub h2 {
+			margin-bottom: 0.05in;
+		}
 		.guide-panel.no-picture .guide-text,
+		.guide-panel.wide .guide-shot,
+		.guide-panel.wide .guide-text,
 		.guide-below {
 			grid-column: 1 / -1;
 		}

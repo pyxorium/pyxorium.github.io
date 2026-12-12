@@ -23,19 +23,29 @@ const site = 'thunderbird.cafe';
 	<body class="guide-body">
 		<div class="screen-only"><Header /></div>
 		<main class="guide">
-			<header class="guide-head">
-				<p class="guide-label">Quick start</p>
-				<h1>{g.title}</h1>
-				<p class="guide-pdf screen-only">
-					<a href={pdfHref(g)}>Download the one-page PDF</a> · <a href="/guides/">All guides</a>
-				</p>
-				<p class="guide-address print-only">{site}{pageHref(g)}</p>
+			<header class:list={['guide-head', { 'has-chip': !!g.chip }]}>
+				<div class="guide-head-words">
+					<p class="guide-label">Quick start</p>
+					<h1>{g.titleLines ? g.titleLines.map((line, i) => (i ? [<br />, line] : line)) : g.title}</h1>
+					<p class="guide-pdf screen-only">
+						<a href={pdfHref(g)}>Download the one-page PDF</a> · <a href="/guides/">All guides</a>
+					</p>
+				</div>
+				{
+					g.chip && (
+						<figure class="guide-chip">
+							<img src={g.chip.src} alt={g.chip.alt} />
+							{g.chip.caption && <figcaption>{g.chip.caption}</figcaption>}
+						</figure>
+					)
+				}
 			</header>
 			<ol class="guide-panels">
 				<slot />
 			</ol>
 			<slot name="tips" />
 			<footer class="guide-foot">
+				<span class="print-only">{site}{pageHref(g)} · </span>
 				<span>Checked with {g.checkedWith}</span>
 				{
 					g.why && (
@@ -64,6 +74,28 @@ const site = 'thunderbird.cafe';
 	}
 	.guide-head {
 		margin-bottom: 1.5em;
+	}
+	.guide-head.has-chip {
+		display: flex;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: 1.5em;
+	}
+	.guide-chip {
+		flex: none;
+		margin: 0;
+		text-align: center;
+	}
+	.guide-chip img {
+		display: block;
+		height: 84px;
+		width: auto;
+		border-radius: 6px;
+	}
+	.guide-chip figcaption {
+		margin-top: 0.3em;
+		font-size: 0.75em;
+		color: rgb(var(--gray));
 	}
 	.guide-label {
 		margin: 0 0 0.2em;
@@ -116,6 +148,16 @@ const site = 'thunderbird.cafe';
 		.guide-panels {
 			grid-template-columns: 1fr;
 		}
+		.guide-head.has-chip {
+			flex-direction: column;
+			align-items: flex-start;
+		}
+		.guide-chip {
+			text-align: left;
+		}
+		.guide-chip img {
+			height: 70px;
+		}
 		.guide-head h1 {
 			font-size: 1.8em;
 		}
@@ -124,12 +166,12 @@ const site = 'thunderbird.cafe';
 	/* ---- print: one US letter page (8.5 x 11 in), two columns of four panels ---- */
 	@page {
 		size: letter;
-		margin: 0.45in 0.5in;
+		margin: 0.38in 0.5in;
 	}
 	@media print {
 		.guide-body {
 			background: white;
-			font-size: 9.5pt;
+			font-size: 9pt;
 			line-height: 1.3;
 			-webkit-print-color-adjust: exact;
 			print-color-adjust: exact;
@@ -145,32 +187,32 @@ const site = 'thunderbird.cafe';
 			max-width: none;
 			margin: 0;
 			padding: 0;
-			font-size: 9.5pt;
+			font-size: 9pt;
 		}
 		.guide-head {
-			display: grid;
-			grid-template-columns: 1fr auto;
-			align-items: baseline;
 			margin-bottom: 0.12in;
 			padding-bottom: 0.06in;
 			border-bottom: 2px solid var(--teal-600);
 		}
+		.guide-head.has-chip {
+			gap: 0.3in;
+		}
 		.guide-label {
+			margin-bottom: 0.02in;
 			font-size: 8pt;
 		}
 		.guide-head h1 {
-			grid-column: 1 / -1;
-			grid-row: 2;
 			margin: 0;
 			font-size: 19pt;
+			line-height: 1.12;
 		}
-		.guide-address {
-			display: block !important;
-			grid-row: 1;
-			grid-column: 2;
-			margin: 0;
-			font-size: 8pt;
-			color: rgb(var(--gray));
+		.guide-chip img {
+			height: 0.62in;
+			border-radius: 5px;
+		}
+		.guide-chip figcaption {
+			margin-top: 0.02in;
+			font-size: 7pt;
 		}
 		.guide-panels {
 			gap: 0.1in 0.2in;

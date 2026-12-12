@@ -3,44 +3,101 @@
 // the tips and footer QS12; bold words checked against the code Dec 11: the patch and build/together.js in
 // pyxorium/blocks-tiles, rooms-lab v0.14.0's room-page.js, tile-strip.js and stage.js, Raku's app.js and room-blocks.js).
 // The game's own buttons end in three dots ("Build together..."), Raku's in one character ("Open a world…"), as on
-// screen. Pictures: grey stand-ins until the capture session (QS7, QS8).
+// screen. The partner's own steps start with a bold "Partner:" and speak to them (owner, Dec 11: both people read the
+// sheet); the rest speaks to the host. Pictures from the capture session (Dec 11; QS7, QS8, QS17: Raku's dark look), cropped with the room's
+// code and invite link blurred or left out; the header's chip and panels 1 and 2 as regrouped in QS16.
 import GuideLayout from '../../components/guides/GuideLayout.astro';
 import GuidePanel from '../../components/guides/GuidePanel.astro';
 import GuideTips from '../../components/guides/GuideTips.astro';
 ---
 
 <GuideLayout slug="build-with-a-partner">
-	<GuidePanel n={1} title="You need">
-		<p>Raku (<a href="https://raku.lexicographer.space/">raku.lexicographer.space</a>) on a computer or phone, and a partner.</p>
+	<GuidePanel
+		n={1}
+		title="Start a room"
+		picture="/guides/build-with-a-partner/01-start-a-room.png"
+		alt="Screenshot of Raku's room start screen: Join as @colorado.atprotocol.space, or type a name instead, and the New room button."
+	>
+		<p>You need Raku (<a href="https://raku.lexicographer.space/">raku.lexicographer.space</a>) on a computer or phone, and a partner. On Raku's first screen, open <b>Rooms</b>, sign in or type your name, and press <b>New room</b>.</p>
 	</GuidePanel>
 
-	<GuidePanel n={2} title="Start a room" stand="Raku's room, with Copy invite link">
-		<p>On Raku's first screen, open <b>Rooms</b>, sign in or type your name, and press <b>New room</b>. Press <b>Copy invite link</b> and send it to your partner.</p>
+	<GuidePanel
+		n="2a"
+		title="Invite your partner"
+		wide
+		picture="/guides/build-with-a-partner/02-copy-invite-link.png"
+		alt="Screenshot of the room's bar, with the room's code and invite link blurred, the Copy invite link button, and the line: You're the host. Send the invite link to the people you want here."
+	>
+		<p>Press <b>Copy invite link</b> and send it to your partner.</p>
+		<Fragment slot="below">
+			<div class="guide-sub">
+				<h2><span class="guide-n">2b</span> Your partner accepts the invite</h2>
+				<!-- the same scale as the bar above: 535 of its 855 pixels -->
+				<img
+					src="/guides/build-with-a-partner/02b-paste-invite.png"
+					style="width: 63%"
+					alt="Screenshot of Raku's Rooms screen: Have an invite? Paste it here, a box showing https://raku.lexicographer.space/#r=…, and the Join button."
+					loading="lazy"
+				/>
+				<p><b class="guide-role">Partner:</b> open the link, or paste it in <b>Have an invite? Paste it here</b> on Raku's Rooms screen and press <b>Join</b>.</p>
+			</div>
+		</Fragment>
 	</GuidePanel>
 
-	<GuidePanel n={3} title="Your partner joins the room" stand="The invite, with Your name and Join room">
-		<p>They open the link and press <b>Join room</b>. Signed in, their name shows white; with a name typed in <b>Your name</b>, it shows grey.</p>
+	<GuidePanel
+		n={3}
+		title="Your partner joins the room"
+		picture="/guides/build-with-a-partner/03-join-room.png"
+		alt="Screenshot of the invite in a second browser: Sign in to show your handle, or type a name; Sam typed in Your name, and the Join room button."
+	>
+		<p><b class="guide-role">Partner:</b> on the invite, press <b>Join room</b>. Signed in, your name shows white; with a name typed in <b>Your name</b>, it shows grey.</p>
 	</GuidePanel>
 
-	<GuidePanel n={4} title="Open the game for everyone" stand="Tiles opened for everyone, the address pasted, Preview">
+	<GuidePanel
+		n={4}
+		title="Open the game for everyone"
+		picture="/guides/build-with-a-partner/04-open-for-everyone.png"
+		alt="Screenshot of Thunderbird Blocks previewed in the room, with the Open for everyone and Cancel buttons above the game."
+	>
 		<p>Paste Thunderbird Blocks' address in <b>Tiles opened for everyone</b>, press <b>Preview</b>, then <b>Open for everyone</b>.</p>
 		<Fragment slot="below"><p class="guide-address-line">The address: <code>@thunderbird.cafe/3n3zem5m6qktq</code></p></Fragment>
 	</GuidePanel>
 
-	<GuidePanel n={5} title="Share it live" stand="The game's card, Share live with the room">
-		<p>On the game's card, press <b>Share live with the room</b>.</p>
+	<GuidePanel
+		n={5}
+		title="Share it live"
+		picture="/guides/build-with-a-partner/05-share-live.png"
+		alt="Screenshot of the game on the room's stage, with the Share live with the room button in the bar above it."
+	>
+		<p>Above the game, press <b>Share live with the room</b>.</p>
 	</GuidePanel>
 
-	<GuidePanel n={6} title="Start building together" stand="Build together: Your Builder, Start" inset={{ stand: 'Phone: the ... button' }}>
+	<GuidePanel
+		n={6}
+		title="Start a session"
+		picture="/guides/build-with-a-partner/06-build-together.png"
+		alt="Screenshot of the game's Build together in Soria Moria screen: Your Builder, a row of six Builders, and the Start and Cancel buttons."
+		inset={{ picture: '/guides/build-with-a-partner/06-phone-more-button.png', alt: "Screenshot of the game on a phone: the ... button at the top of the screen.", at: 'top-right' }}
+	>
 		<p>In the game, press <kbd>Esc</kbd>, then <b>Build together...</b>. Pick a Builder and press <b>Start</b>.</p>
 		<p class="phone">On a phone: the <b>...</b> button.</p>
 	</GuidePanel>
 
-	<GuidePanel n={7} title="Your partner joins the game" stand="Join colorado in Soria Moria, Join">
-		<p>They press <kbd>Esc</kbd>, then <b>Join colorado...</b> (with your name), then <b>Join</b>.</p>
+	<GuidePanel
+		n={7}
+		title="Your partner joins the game"
+		picture="/guides/build-with-a-partner/07-join.png"
+		alt="Screenshot of the partner's Join colorado in Soria Moria screen: 1 building: colorado, Your Builder, and the Join and Cancel buttons."
+	>
+		<p><b class="guide-role">Partner:</b> press <kbd>Esc</kbd>, then <b>Join colorado...</b> (with the host's name), then <b>Join</b>.</p>
 	</GuidePanel>
 
-	<GuidePanel n={8} title="Chat and save" stand="Raku's save sheet">
+	<GuidePanel
+		n={8}
+		title="Build, chat and save"
+		picture="/guides/build-with-a-partner/08-chat.png"
+		alt="Screenshot of the partner's view in the game: colorado's Builder with its name over its head, and the chat line colorado: Hi Sam!"
+	>
 		<p><kbd>T</kbd> to chat, <kbd>Tab</kbd> for who's here. <b>Save level...</b> saves through your own Raku, to your own account: the world's owner saves over the world, a partner saves a copy.</p>
 	</GuidePanel>
 
