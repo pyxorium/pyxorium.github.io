@@ -7,18 +7,24 @@ import BaseHead from '../BaseHead.astro';
 import Header from '../Header.astro';
 import Footer from '../Footer.astro';
 import { guide, pageHref, pdfHref } from '../../guides/guides.js';
+import type { ImageMetadata } from 'astro';
+
+// A guide's preview card (the picture Bluesky and others show for a shared link, 1200 x 630): its own cover in
+// src/assets/guides/<slug>-cover.png when there is one, else the site's default.
+const covers = import.meta.glob<{ default: ImageMetadata }>('../../assets/guides/*-cover.png', { eager: true });
 
 interface Props {
 	slug: string;
 }
 
 const g = guide(Astro.props.slug);
+const cover = covers[`../../assets/guides/${g.slug}-cover.png`]?.default;
 const site = 'thunderbird.cafe';
 ---
 
 <html lang="en">
 	<head>
-		<BaseHead title={`${g.title} | Quick start`} description={g.line} />
+		<BaseHead title={`${g.title} | Quick start`} description={g.line} image={cover} />
 	</head>
 	<body class="guide-body">
 		<div class="screen-only"><Header /></div>
