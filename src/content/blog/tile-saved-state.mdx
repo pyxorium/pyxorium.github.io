@@ -1,0 +1,136 @@
+---
+title: 'Saved state for web tiles: a demo for keeping, moving and sharing'
+description: 'A web tile that carries its progress: into a new tab in Raku, or inside a .tile file you can keep or send. A demo with a counter tile, and everything needed to try it.'
+pubDate: 'Dec 20 2026'
+heroImage: '../../assets/tile-saved-state-cover.jpg'
+---
+
+import Enlarge from '../../components/Enlarge.astro';
+
+A web tile forgets everything when it moves or closes. Play a game for ten minutes, open it in a new tab, and the new copy starts from nothing. Close the tab, and what you did is gone.
+
+This post is a trial: a small demo of one way a tile could keep its progress, with everything needed to try it. It's where things have landed for now, not a finished standard, and the parts most open to change are marked as such.
+
+The demo uses one tiny tile, State Counter: a big number and a plus button, on a glaze of cream, jade and terracotta. Each tap adds one to the count and a dot to the pattern. The count is the tile's progress, and the question is how it can survive.
+
+## Rung 1: moving a playing tile into a new tab
+
+The idea started with a host popping a tile out of a page into a window of its own. Today that loses everything, because the new window loads a fresh copy. Raku had the same problem with its tile posts: the arrow that opens a post's tile in a new tab gave you a fresh copy, too.
+
+Now, if the tile can hand over its progress, the arrow moves it. Play a State Counter post, tap a few times, and press the new-tab arrow: the new tab opens at the same count. The post's copy stops, since its progress has moved over, and the new tab says plainly that closing it won't save anything.
+
+![Screenshot of Raku with State Counter in a new tab, opened from a tile post. The address box shows at://pyxarium.com/ing.dasl.masl/3n4xmhhqp2cnx. The counter reads 3, with “picked up from the post” under it and three terracotta dots on the lattice. A note at the bottom reads “Your progress isn’t saved when you close this. To keep it, save the tile as a file.”](../../assets/tile-saved-state-newtab.png)
+
+Nothing leaves the browser here. The progress moves from one copy to the next, once, and then it's gone. The tile hands it over as plain JSON (for the counter, just the count), and Raku passes it along without looking inside.
+
+It works through four small messages between a tile and its host, in two message names, `tiles-protocol-up-state-payload` and `tiles-protocol-down-state-payload`:
+
+- **hello**: the tile says, on start, that it can save its state.
+- **start**: the host's reply to hello, with the progress to pick up, or nothing.
+- **save**: the host asks for the progress.
+- **state**: the tile answers with it.
+
+A tile that never says hello is moved the way it always was, as a fresh copy. The exact fields, and a stand-in host to try them in, are in [the counter's README](https://github.com/pyxorium/state-counter-tile).
+
+## Rung 2: a file with your progress inside
+
+Moving between tabs is useful, but the progress still vanishes when you close the tab. To keep it, it needs a home, and the simplest home is a file.
+
+Raku could already [save a tile as a file](/blog/tile-files/): one `.tile` holding the tile's list of contents and all its files. Now the save button asks first, when the tile can hand over its progress:
+
+![Screenshot of Raku with State Counter opened from a file and counted on to 43. A small box hangs under the save button: Save this tile as a file, with two buttons, Just the tile and With your progress, and under the second, “Includes what you did in this tile. Anyone you send the file to can see it.”](../../assets/tile-saved-state-box.png)
+
+**Just the tile** saves the tile as before. **With your progress** asks the tile for its progress and puts it inside the same file. The line under it is there because a file with your progress in it holds something you did, and anyone you send it to can see it.
+
+![Screenshot of Raku after saving with progress: a line under the address bar reads “Saved “state-counter.tile”. Your progress is inside.”, with a × to close it. The counter still reads 43, with “picked up where you left off” under it.](../../assets/tile-saved-state-saved.png)
+
+Open that file in Raku, and the tile picks up where you left off. The bar at the top says it came from a file, and the note at the bottom says it opened with the progress saved inside:
+
+![Screenshot of Raku with state-counter-42.tile opened from a file and tapped once. A bar at the top reads “Opened from a file (state-counter-42.tile) · author not verified”, with Save privately…. The counter reads 43, with “picked up where you left off” under it. A note at the bottom reads “Opened with the progress saved in this file. Your progress isn’t saved when you close this. To keep it, save the tile as a file.”](../../assets/tile-saved-state-file.png)
+
+You can play on from there and save again. The tile part of the file is written back exactly as it came, with the new progress in place of the old.
+
+### Why it's one CAR
+
+The idea we started from was a "sandwich": a `.tile` file with the tile in it, and the saved state of that copy of the tile after it. As first described, the file was two CARs, one after the other: the tile, then the state.
+
+We tried that with the two readers we needed to work with for this demo: Raku's own, and the `@dasl/tile-loader` package (version 5.3.0). Both refused the whole file, so it wouldn't even open as a plain tile. Other readers may behave differently, but these two were the ones that mattered for us at this time.
+
+So the file here is one CAR: the plain `.tile`, exactly as it is without progress, with the progress as one last block.
+
+<Enlarge>
+
+![The layout of a .tile file, three ways, side by side. First, A plain .tile, just the tile: one CAR holding a header, whose CID names the tile, and the tile's files: index.html, counter.js, state-core.js, style.css, card.jpg and icon.jpg. Raku and @dasl/tile-loader 5.3.0 both open it. Second, highlighted, With your progress, the same file plus one block at the end: one CAR, the header byte for byte the same, so the same tile CID, the same files, and a last block, Your progress, one last block, up to 1 MB, holding $type tile-state, version 1, tile, the header's CID, and data. Raku opens it where you left off; @dasl/tile-loader 5.3.0 opens it as a plain tile, with the same CID. Third, faded, Two CARs, the sandwich as first described, tried, not used: CAR 1 with a header and the tile's files, then CAR 2 with a header and your progress. Raku and @dasl/tile-loader 5.3.0 both refuse the whole file. Underneath: The progress block comes last, so a reader that knows nothing of progress skips it and still sees a plain tile. Its tile names the header's CID: progress goes back only into the tile it was saved from. Saving again replaces that one block; the tile's part stays byte for byte the same. tile-state is a placeholder name.](../../assets/tile-saved-state-diagram.png)
+
+</Enlarge>
+
+Both readers open that file. Raku hands the tile its progress; a reader that knows nothing about progress skips the last block and opens a plain tile, under the same tile CID, since the header is unchanged. The last block looks like this:
+
+```text
+{
+  $type: "tile-state",
+  version: 1,
+  tile: <the header's CID>,
+  data: <the tile's own JSON>
+}
+```
+
+`data` is exactly what the tile handed over in rung 1, so the tile doesn't change between rungs. `tile` names the header, so a host hands progress back only to the tile it came from; otherwise the tile starts over, and the host says why. The block can be up to 1 MB.
+
+The one-CAR layout is the main place we went a different way from the idea we started from, so it's a good place for feedback to start. `tile-state` is a placeholder name, waiting for a better one. One smaller change: the original idea had the host pass the state in through tp-data, the tiles' data protocol. Here the host hands it in with `start`, and tp-data is written into the format as a second route for later.
+
+## Three places a tile can go
+
+With a tile open in Raku, there are now three places it can go, and only one of them carries progress:
+
+- **A file.** The save button. It downloads to your computer, and nothing goes to your account. It's the only one that carries progress, as **Just the tile** or **With your progress**.
+- **Private.** **Save privately…**, in the bar of a tab opened from a file, saves the tile into a private space on your account. The tile only, no progress.
+- **Published.** A normal tile record that anyone can open, for example with Raku's Wheel, which can copy a tile to another account. Neither save button does this.
+
+Saved state is useful in more than one way: a host can pop a tile out into a new window or tab without losing your place, you can send someone a game exactly where you left off, and you can come back to a half-finished puzzle later.
+
+Further up the ladder, two rungs aren't built yet. **Rung 3** would sign a saved state, with a separate key named in your account's identity, the way [signed video](/blog/s2pa-signed-video/) does here. That shows who saved it, not that it was played honestly. **Rung 4** would make progress public: a small record in your account, tied to you, for a high score or a finished puzzle. That's where honest play starts to matter, so it comes later.
+
+## Where it could be used
+
+A few possibilities, none of them promised:
+
+- **Puzzles and games**, such as [Prism](/blog/prism-wasm-web-tile/) or [Contagion](/blog/contagion-web-tile-promises/): stop mid-game and pick it up later, or send it to someone exactly where you left off.
+- **Popouts**: a host moving a tile into its own window without losing your place.
+- **A daily word-guessing game**: keeping a half-finished puzzle. Streaks and shared results would be records, rung 4.
+- **Block worlds**: a world is too big for a 1 MB block, so a save would point at the world's record and carry its address instead.
+- **Moving a game between apps or hosts**: the file could be the bridge. Who may write which records would stay each host's own sign-in.
+
+## How to try it
+
+Everything here runs in [Raku](https://raku.lexicographer.space/). The file steps work on a computer or a phone.
+
+1. **Download** `state-counter-42.tile` from [the sample files](https://github.com/pyxorium/state-counter-tile/tree/main/samples): a tile file with a count of 42 inside.
+2. **Open it** with the first small button after Raku's address box (or drag it onto Raku). The counter opens at 42.
+3. **Tap** the plus button: 43.
+4. **Save it**: the second small button after the address box, then **With your progress**.
+5. **Open the download**: it picks up where you left off, at 43.
+6. From there, save again with **Just the tile**, and open that file: it starts fresh.
+
+The counter at its address works the same way: open [State Counter in Raku](https://raku.lexicographer.space/#t=at%3A%2F%2Fdid%3Aplc%3Afu65uxhacwbm75zdaop467wu%2Fing.dasl.masl%2F3n54oxerjqc7m&a=0), tap, and save with your progress. Tiles that don't hand over progress still save at one click, as before.
+
+To try rung 1, open [this State Counter post](https://raku.lexicographer.space/#t=at%3A%2F%2Fdid%3Aplc%3Afu65uxhacwbm75zdaop467wu%2Fcafe.thunderbird.tile.post%2F3n4xotjv4o2ya&a=0) in Raku, press **Play here**, tap a few times, and press the new-tab arrow. The count comes along. (That post plays the first version of the counter, so its line reads "picked up from the post".)
+
+To build a host or a tile that speaks this, the [state-counter-tile repo](https://github.com/pyxorium/state-counter-tile) has the format, a reference reader and writer, and a stand-in host.
+
+## Limits, for now
+
+- **Only Raku and State Counter speak this so far.** It's a demo, not a standard.
+- **Closing a tab still loses progress** unless you saved it to a file first.
+- **A file someone sends you may have been changed by hand**, so a tile should check the progress it's given. State Counter does.
+- **The saved progress isn't signed yet**, so a file can't show who saved it. Signing is a later rung, likely the way [the signed video](/blog/s2pa-signed-video/) works here.
+
+## Links
+
+- [State Counter in Raku](https://raku.lexicographer.space/#t=at%3A%2F%2Fdid%3Aplc%3Afu65uxhacwbm75zdaop467wu%2Fing.dasl.masl%2F3n54oxerjqc7m&a=0), the tile, `at://did:plc:fu65uxhacwbm75zdaop467wu/ing.dasl.masl/3n54oxerjqc7m`
+- [The sample files](https://github.com/pyxorium/state-counter-tile/tree/main/samples), plain and with 42 inside
+- [pyxorium/state-counter-tile](https://github.com/pyxorium/state-counter-tile): the format, the reference reader and writer, the stand-in host
+- [Raku](https://raku.lexicographer.space/), and its code at [pyxorium/raku](https://github.com/pyxorium/raku)
+- [Tile files: a web tile you can keep](/blog/tile-files/), on `.tile` files
+- [S2PA](/blog/s2pa-signed-video/), on signing with a separate key
+- [The tiles spec](https://tangled.org/robin.berjon.com/dasl-tiles), by Robin Berjon

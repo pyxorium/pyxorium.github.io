@@ -75,4 +75,11 @@ export const AT_ALTERNATES = {
 		'at://did:plc:ro563p5faldqu44apudq44k4/cafe.thunderbird.blocks.world/3n4bzovj742q6',
 		`at://${P}/cafe.thunderbird.blocks.world/3n4c7catrd2jx`,
 	],
+	// State Counter (the version the post's file steps use), the Dec 18 tile post it invites you to open for rung 1,
+	// and the Dec 18 counter that post plays (in the new-tab screenshot). All in pyxarium.com.
+	'tile-saved-state': [
+		'at://did:plc:fu65uxhacwbm75zdaop467wu/ing.dasl.masl/3n54oxerjqc7m',
+		'at://did:plc:fu65uxhacwbm75zdaop467wu/cafe.thunderbird.tile.post/3n4xotjv4o2ya',
+		'at://did:plc:fu65uxhacwbm75zdaop467wu/ing.dasl.masl/3n4xmhhqp2cnx',
+	],
 };
