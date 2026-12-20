@@ -18,6 +18,7 @@ const P = 'did:plc:rqbqpaaluty5v47jwciowpik'; // pyxorium.com
 const W = 'did:plc:joer5rzmwgec3dkr4srfmq45'; // thunderbirdwine.bsky.social
 const C = 'did:plc:ro563p5faldqu44apudq44k4'; // colorado.atprotocol.space
 const G = 'did:plc:hsqwcidfez66lwm3gxhfv5in'; // goose.art
+const X = 'did:plc:fu65uxhacwbm75zdaop467wu'; // pyxarium.com
 const tile = (did, rkey) => `at://${did}/ing.dasl.masl/${rkey}`;
 const doc = (rkey) => `at://${T}/site.standard.document/${rkey}`;
 const MAZE_PLACE = `at://${P}/cafe.thunderbird.way.place/maze`;
@@ -50,6 +51,7 @@ const EXPECTED = {
 	'thunderbird-blocks': [doc('3n43wtc7abb2j'), [tile(T, '3n3zem5m6qktq'), `at://${P}/cafe.thunderbird.blocks.world/3n43qygdbls6i`, `at://${P}/cafe.thunderbird.tile.post/3n43rh4gghckl`]],
 	'tile-files': [doc('3n2ridfza5h2s'), []],
 	'tile-posts': [doc('3n24zywptby2c'), [tile(W, '3n22c4q7vxsrg')]],
+	'tile-saved-state': [doc('3n552lob6dx2d'), [tile(X, '3n54oxerjqc7m'), `at://${X}/cafe.thunderbird.tile.post/3n4xotjv4o2ya`, tile(X, '3n4xmhhqp2cnx')]],
 	'ways-portal-loop': [doc('3myzcrzmmll2f'), [tile(P, '3myyjuyr2ja2s'), MAZE_PLACE, FOREST_PLACE, OBELISK, SLIDE]],
 	'web-tile-foundry': [doc('3mwwkptwny32r'), [tile(W, '3mwwhkjfvfq2o')]],
 	'web-tiles-gallery': [doc('3mwu6ozmlu324'), [tile(T, '3mwbkd6kudm2m')]],

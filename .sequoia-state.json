@@ -289,6 +289,16 @@
         "uri": "at://did:plc:6vxjigxrqizmbo56gojxico3/app.bsky.feed.post/3n4ccv4m3b22d",
         "cid": "bafyreib5gktxwipmoakokxppa5so2ifzlzw64kdae2g7pirgefsxigfwd4"
       }
+    },
+    "src\\content\\blog\\tile-saved-state.mdx": {
+      "contentHash": "a22c810c7e1fb7ce30b96bebfaddda5d8bd7b6b7ad04c012c564ed95fc8a2c70",
+      "atUri": "at://did:plc:6vxjigxrqizmbo56gojxico3/site.standard.document/3n552lob6dx2d",
+      "lastPublished": "2026-12-20T22:19:43.918Z",
+      "slug": "tile-saved-state",
+      "bskyPostRef": {
+        "uri": "at://did:plc:6vxjigxrqizmbo56gojxico3/app.bsky.feed.post/3n552losdu223",
+        "cid": "bafyreiccoekku4smlag5a65k2rhztrarjhufy7usrdxhyu7t7x2ctdvgzu"
+      }
     }
   },
   "publication": {
