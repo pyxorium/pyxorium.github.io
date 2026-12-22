@@ -82,4 +82,12 @@ export const AT_ALTERNATES = {
 		'at://did:plc:fu65uxhacwbm75zdaop467wu/cafe.thunderbird.tile.post/3n4xotjv4o2ya',
 		'at://did:plc:fu65uxhacwbm75zdaop467wu/ing.dasl.masl/3n4xmhhqp2cnx',
 	],
+	// Daisy's house and player tiles, the finished match and its checkpoint (the PDSls screenshot), both linked in the
+	// post, and The Poll Ladder tile it invites you to open (in pyxarium.com).
+	'daisy-saved-match': [
+		...DAISY,
+		`at://${T}/cafe.thunderbird.daisy.match/3n5bd6lmczoiz`,
+		`at://${T}/cafe.thunderbird.daisy.checkpoint/3n5bd6lmczoiz`,
+		'at://did:plc:fu65uxhacwbm75zdaop467wu/ing.dasl.masl/3n4umwrkojsu4',
+	],
 };

@@ -1,0 +1,118 @@
+---
+title: "Daisy's saved match: a web tile game you can put down and pick up again"
+description: 'A dice match against the bot, saved to a file and carried on later, with every roll replayed first. Three ladders meet in one small public record.'
+pubDate: 'Dec 22 2026'
+heroImage: '../../assets/daisy-saved-match-cover.png'
+---
+
+import Enlarge from '../../components/Enlarge.astro';
+
+You're playing Daisy against the bot, you're ahead 15 to 10, and it's time to go. Until now, that was the end of the match. Now you can save it to a file, open the file on your phone, and carry on from 15 to 10.
+
+[Daisy](/blog/daisy/) is a dice race made of web tiles: roll as often as you like, bank before you roll a 1, and the first to 25 wins. The [last post](/blog/tile-saved-state/) here put one tile's progress inside a `.tile` file, using a tile that only counts. This time the file holds a whole match, with two players, a score and dice that have to stay honest. That brings a new question: when a game comes back from a file, how does anyone know it's the same game?
+
+## Putting it down
+
+In [Raku](https://raku.lexicographer.space/), at the start of your turn against the bot, the save button at the top now offers to save the match:
+
+![Screenshot of a Daisy match against the bot in Raku, 15 to 10, at the start of your turn. A box under the save button reads “Save this match as a file”, with two buttons, Just the tile and With your progress, and under them: “The match moves into the file and ends here: pick it up once, in Raku, as you. Anyone you send the file to can read it. Raku also adds a public note to your account: that you saved a Daisy match, and when.”](../../assets/daisy-saved-match-box.png)
+
+**With your progress** moves the match into the file. It ends in that tab, so there's only ever one copy to carry on. If you're in the middle of a turn, Raku asks you to bank or bust first, so every save is made between turns.
+
+![Screenshot of Raku after saving. A line under the address bar reads “Saved “daisy-match.tile”. Your match is inside. It opens once, in Raku, signed in as you.” Below it, a card headed Match saved: “Your match has moved into the file. Open the file in Raku, on any device, to carry on.”, with two buttons, Start a new match and Download the file again.](../../assets/daisy-saved-match-saved.png)
+
+The file is one tile plus the match. The tile is Daisy's house, the one that referees. The match is a list: who's playing, every turn and every roll so far, and what's needed to check the dice. The layout is the one from the last post, a variation on an idea from the web tiles community, so anything that reads `.tile` files should still open it as a plain tile.
+
+**There's no secret in it.** Daisy's dice come from secret seeds that are locked in before the first roll. Those seeds stay out of the file, so nobody can open it up and read what the next rolls would have been.
+
+## Picking it up
+
+Open the file in Raku on any device, signed in as the account that saved it. Before anything else, the house replays the match from the first roll, checking each one. Then a card tells you where you were:
+
+![Screenshot of Raku on a phone, in its dark look, with the saved match opened. A card headed Welcome back reads “Picking up your match against the bot. You’re up 15 to 10, your turn. Checked: every roll and score matches the dice. Fresh dice from here. Carrying on uses this save up. To stop again later, save the match again.”, with a Carry on button.](../../assets/daisy-saved-match-welcome.png)
+
+**Fresh dice from here** means both seats lock in new seeds, since the old ones are gone. The match so far keeps its old dice, and everything after it uses the new ones.
+
+**One save, one resume.** Pressing Carry on uses the save up. Without that rule, you could open the same file again and again until the fresh dice went your way. Open it a second time, and Raku says no:
+
+![Screenshot of Raku on the computer after opening the same file again. The Welcome back card now reads “This save has already been picked up, so it won’t open again. If you saved the match after that, open your newest save.”, with one button, Start a new match.](../../assets/daisy-saved-match-refused.png)
+
+The match in these pictures was saved on a computer and picked up on a phone, where the first turn back was lost to a 1 and the bot got to 22 before two 5s won it, 25 to 22. [Its finished record](https://pdsls.dev/at://did:plc:6vxjigxrqizmbo56gojxico3/cafe.thunderbird.daisy.match/3n5bd6lmczoiz) shows where it was picked up: `resumed` is 1, and `rechains` has the fresh dice starting at roll 11.
+
+## The checkpoint
+
+Replaying the match isn't enough by itself. Suppose the last round went badly before you saved, and you cut it off the end of the file, your turn and the bot's. With a little care, every roll that's left still checks out. Nothing in the file says that anything is missing.
+
+So each save also leaves a **checkpoint**: a small public record in your own account.
+
+![Screenshot of the checkpoint record in PDSls, in thunderbird.cafe's account, taken before the match was picked up. The collection is cafe.thunderbird.daisy.checkpoint. The record has a type, file (a content address starting bafkreihd6), matchId 3n5bd6lmczoiz, and savedAt 2026-12-22T15:10:03.339Z.](../../assets/daisy-saved-match-checkpoint.png)
+
+That's all of it: which match, when it was saved, and the file's fingerprint. There are no scores and no rolls. Change anything in the file and its fingerprint changes too, so it no longer matches the checkpoint, and Raku won't pick it up. When you press Carry on, Raku adds the time to the checkpoint, and that's how it knows the save is used. (The screenshot was taken before that; [the live record](https://pdsls.dev/at://did:plc:6vxjigxrqizmbo56gojxico3/cafe.thunderbird.daisy.checkpoint/3n5bd6lmczoiz) has the extra line.)
+
+## Three ladders, one record
+
+The posts here have been climbing three ladders, each with its own question. Daisy's checkpoint is where they meet.
+
+<Enlarge>
+
+![Three ladders side by side, each read from the bottom up, with arrowheads pointing upward. Saved state, how long does your progress last, and how far does it travel: 1, moved to a new tab, State Counter; 2, kept in a file; 3, signed, not built yet; 4, published as a record, not built yet. Trust, how does anyone know the game was honest: 1, hands over its record, Cosmic Junkyard; 2, hands over its rules, Prism; 3, hands over its promises, Contagion; 4, replayed before play goes on; 5, the host's promises, in public, not built yet, next: Ship, Captain and Crew. The Poll Ladder, who knows it's you: 1, anonymous, a tally with no names; 2, counted but private, not built yet, a private checkpoint would sit here; 3, public. A green band labelled Daisy's checkpoint, one public record: a match was saved, and when, no scores, no rolls, runs across all three, through rung 2 of saved state (the checkpoint names the exact file), rung 4 of trust (the checkpoint catches a cut-off or used file) and rung 3 of The Poll Ladder (the checkpoint is in your account).](../../assets/daisy-saved-match-diagram.png)
+
+</Enlarge>
+
+**Saved state: how long does your progress last, and how far does it travel?** Rung 1 moved a tile's progress into a new tab, and rung 2 put it in a file. Daisy is still on rung 2, with a whole match in the file. The checkpoint reaches towards rung 4, progress published as a record, though it's only a note about the save, not the save itself.
+
+**Trust: how does anyone know the game was honest?** [Cosmic Junkyard](/blog/cosmic-junkyard-record/) handed Raku its record, [Prism](/blog/prism-wasm-web-tile/) its rules, and [Contagion](/blog/contagion-web-tile-promises/) its promises. Here the replay moves to the middle of the game: the match has to check out before you can go on playing it.
+
+**The Poll Ladder: who knows it's you?** This one comes from [a small poll tile](https://raku.lexicographer.space/#t=at%3A%2F%2Fdid%3Aplc%3Afu65uxhacwbm75zdaop467wu%2Fing.dasl.masl%2F3n4umwrkojsu4&a=0) that asks one yes or no question in three ways: anonymous, counted but private, and public. The checkpoint is on the public rung, since anyone can look at your account and see that you saved a match, and when.
+
+The last two ladders pull against each other. What makes the save harder to fake is also what gives a little of you away. For a dice match against a bot, that seems a fair trade, so the checkpoint is public by default. A private one, one rung down, could be an option later.
+
+## What "this match checks out" means
+
+**It shows three things.** Every roll matches the dice locked in before it was rolled. Every move follows Daisy's rules. The scores come out the same when the match is replayed from the start.
+
+**It can't show that the file is complete.** Cut off the last few turns, and what's left still replays perfectly. That's the checkpoint's job: it names the exact file you saved last, so a shortened one, an older one or one you've already used won't open.
+
+**The checkpoint has a limit too.** It's in your own account, and you can edit your own account. It stops mix-ups and easy do-overs, not someone determined to beat a bot by rewriting their own records.
+
+**And nobody else can check the dice.** In a match against the bot, both players' dice come from your own page. The finished record shows how the match went, but it can't prove to anyone else that the dice were fair. That takes a second person, each bringing their own dice.
+
+## Where it works
+
+A tile on its own can go almost anywhere, but a table is several tiles that need a page to pass messages between them. Today Daisy plays in two places: [its own page](https://thunderbird.cafe/webtiles/daisy/) and Raku. Saving a match and picking it up work only in Raku, and only against the bot.
+
+It could work elsewhere. The [Game Host Kit](https://tangled.org/colorado.atprotocol.space/game-host-kit) already describes how a page can host a single game tile, and something like it for tables would let other sites do the same. That's a possibility, not a plan.
+
+## For other game makers
+
+If you're wondering whether your own game could do this, there's one question to ask: **could I write my whole game down as a list of moves, and rebuild it from that?**
+
+- **A good fit:** games played in turns, with any luck locked in up front. Other dice games, card games (a shuffled deck is luck locked in up front), puzzles, and chess against a bot.
+- **A poor fit:** games where timing matters, like action games or anything with moving physics. There's no short list of moves to replay.
+
+If the answer is yes, the list of moves is your save file, and replaying it is your check.
+
+## Try it
+
+You'll need an atproto account, such as a Bluesky one, and Raku will ask you to approve saving to it.
+
+1. Open [Daisy in Raku](https://raku.lexicographer.space/#t=raku%3Atable%2Fdaisy%2Fbot&a=0) and play a few turns against the bot.
+2. At the start of your turn, press the save button, the second small one after the address box, then **With your progress**.
+3. Send the file to your phone, or keep it on the computer.
+4. In Raku, signed in as the same account, press the first small button after the address box and choose the file.
+5. Press **Carry on**. If you need to stop again, save again: the match lives only in that tab until you do.
+
+There's no sample file this time, because a saved match opens once, for the account that saved it. You'll have to make your own.
+
+## What's next
+
+Next is a new daily game, Ship, Captain and Crew. The Contagion post ended by saying that a game's promises are public while Raku's are still private, and that Raku's should become public too. That's the next rung on the trust ladder, and this game is meant to climb it.
+
+## Links
+
+- [Daisy in Raku](https://raku.lexicographer.space/#t=raku%3Atable%2Fdaisy%2Fbot&a=0), against the bot, and [Daisy's own page](https://thunderbird.cafe/webtiles/daisy/)
+- [The finished match](https://pdsls.dev/at://did:plc:6vxjigxrqizmbo56gojxico3/cafe.thunderbird.daisy.match/3n5bd6lmczoiz) and [its checkpoint](https://pdsls.dev/at://did:plc:6vxjigxrqizmbo56gojxico3/cafe.thunderbird.daisy.checkpoint/3n5bd6lmczoiz), in PDSls
+- [pyxorium/daisy-tiles](https://github.com/pyxorium/daisy-tiles): the house, the replay check and the record types
+- [pyxorium/raku](https://github.com/pyxorium/raku): saving and picking up, in `src/tables/daisy-save.js`
+- [Saved state for web tiles](/blog/tile-saved-state/), the post before this one
+- [The Poll Ladder in Raku](https://raku.lexicographer.space/#t=at%3A%2F%2Fdid%3Aplc%3Afu65uxhacwbm75zdaop467wu%2Fing.dasl.masl%2F3n4umwrkojsu4&a=0)
