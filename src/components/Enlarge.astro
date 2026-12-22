@@ -13,7 +13,7 @@ const { tall = false } = Astro.props;
 ---
 <div class="enlarge" data-enlarge data-tall={tall ? '' : undefined}>
 	<slot />
-	<p class="enlarge-hint" aria-hidden="true">Click to enlarge</p>
+	<p class="enlarge-hint" aria-hidden="true">Click the diagram to enlarge</p>
 	<dialog class="enlarge-dialog" aria-label="Enlarged picture">
 		<button type="button" class="enlarge-close" aria-label="Close">×</button>
 		<div class="enlarge-view"></div>
