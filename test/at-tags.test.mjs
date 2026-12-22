@@ -35,6 +35,7 @@ const EXPECTED = {
 	'cosmic-junkyard-tile': [doc('3mwvrzywwxc2d'), [tile(T, '3mwvoqidyqd24')]],
 	'cross-tile-intrazine': [doc('3mxtw5l6in62n'), [tile(P, '3mxsmot7wxa22')]],
 	daisy: [doc('3my75rsxjyu2n'), [tile(T, '3n5a5kjlttr2a'), tile(T, '3myfnywxt6v2r')]],
+	'daisy-saved-match': [doc('3n5bg6lsgrn27'), [tile(T, '3n5a5kjlttr2a'), tile(T, '3myfnywxt6v2r'), `at://${T}/cafe.thunderbird.daisy.match/3n5bd6lmczoiz`, `at://${T}/cafe.thunderbird.daisy.checkpoint/3n5bd6lmczoiz`, tile(X, '3n4umwrkojsu4')]],
 	'embedding-a-web-tile': [doc('3mwjap2qjij2v'), [tile(T, '3mw763im3qw2t')]],
 	'glass-lantern-and-coaster-carnival': [doc('3mxc5j2nfvu2w'), [tile(W, '3mwz4el5wug24'), tile(P, '3mx6h2wjtgq2h')]],
 	'live-pong': [doc('3mzlvloylkq2g'), [tile(T, '3mzl5yvfay72f')]],

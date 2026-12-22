@@ -299,6 +299,16 @@
         "uri": "at://did:plc:6vxjigxrqizmbo56gojxico3/app.bsky.feed.post/3n552losdu223",
         "cid": "bafyreiccoekku4smlag5a65k2rhztrarjhufy7usrdxhyu7t7x2ctdvgzu"
       }
+    },
+    "src\\content\\blog\\daisy-saved-match.mdx": {
+      "contentHash": "87bb03c54c9531dc31c6f5aad2d77b0f42061c049a3d09856e0bf1aff1085f54",
+      "atUri": "at://did:plc:6vxjigxrqizmbo56gojxico3/site.standard.document/3n5bg6lsgrn27",
+      "lastPublished": "2026-12-22T15:57:49.246Z",
+      "slug": "daisy-saved-match",
+      "bskyPostRef": {
+        "uri": "at://did:plc:6vxjigxrqizmbo56gojxico3/app.bsky.feed.post/3n5bg6mjet52o",
+        "cid": "bafyreibqn56h2547embvcbj24uc5l6oituks3zj22yt7rjk3nah33jmavm"
+      }
     }
   },
   "publication": {
