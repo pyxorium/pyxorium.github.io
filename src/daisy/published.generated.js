@@ -5,8 +5,8 @@
 export const PUBLISHED = {
   "account": "did:plc:6vxjigxrqizmbo56gojxico3",
   "house": {
-    "uri": "at://did:plc:6vxjigxrqizmbo56gojxico3/ing.dasl.masl/3myfnyphiuw2t",
-    "cid": "bafyreidwwralslcgks5hwet7adtcthwti74k7vo47bcuipbwcqmspqk5zu"
+    "uri": "at://did:plc:6vxjigxrqizmbo56gojxico3/ing.dasl.masl/3n5a5kjlttr2a",
+    "cid": "bafyreihusbztxkkmkcpgawrya4gyqir337r32frle3zb4cphrchcolqcta"
   },
   "player": {
     "uri": "at://did:plc:6vxjigxrqizmbo56gojxico3/ing.dasl.masl/3myfnywxt6v2r",

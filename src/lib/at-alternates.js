@@ -18,7 +18,7 @@ const FOREST_PLACE = `at://${T}/cafe.thunderbird.way.place/winter-forest`;
 const OBELISK = `at://${P}/cafe.thunderbird.way.signpost/maze.obelisk`;
 const SLIDE = `at://${T}/cafe.thunderbird.way.signpost/winter-forest.slide`;
 const SEVENUP = [tile(T, '3my27cwible2m'), tile(T, '3my27d43kry2d')]; // house, player
-const DAISY = [tile(T, '3myfnyphiuw2t'), tile(T, '3myfnywxt6v2r')]; // house, player
+const DAISY = [tile(T, '3n5a5kjlttr2a'), tile(T, '3myfnywxt6v2r')]; // house, player
 
 export const AT_ALTERNATES = {
 	// The demo runs the house and player tiles.

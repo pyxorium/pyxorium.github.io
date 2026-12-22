@@ -34,7 +34,7 @@ const EXPECTED = {
 	'cosmic-junkyard-record': [doc('3n2pfh3jknp2b'), [tile(T, '3mwvoqidyqd24'), `at://${T}/cafe.thunderbird.cosmicjunkyard.run/3n2ozrhmttkwk`]],
 	'cosmic-junkyard-tile': [doc('3mwvrzywwxc2d'), [tile(T, '3mwvoqidyqd24')]],
 	'cross-tile-intrazine': [doc('3mxtw5l6in62n'), [tile(P, '3mxsmot7wxa22')]],
-	daisy: [doc('3my75rsxjyu2n'), [tile(T, '3myfnyphiuw2t'), tile(T, '3myfnywxt6v2r')]],
+	daisy: [doc('3my75rsxjyu2n'), [tile(T, '3n5a5kjlttr2a'), tile(T, '3myfnywxt6v2r')]],
 	'embedding-a-web-tile': [doc('3mwjap2qjij2v'), [tile(T, '3mw763im3qw2t')]],
 	'glass-lantern-and-coaster-carnival': [doc('3mxc5j2nfvu2w'), [tile(W, '3mwz4el5wug24'), tile(P, '3mx6h2wjtgq2h')]],
 	'live-pong': [doc('3mzlvloylkq2g'), [tile(T, '3mzl5yvfay72f')]],
@@ -43,7 +43,7 @@ const EXPECTED = {
 	'muxl-mixed-sources': [doc('3n3wxonbgj223'), [`at://${P}/cafe.thunderbird.video.track/3n3l4rodhakw5`, `at://${P}/cafe.thunderbird.tile.post/3n3l5fd7d4csk`]],
 	'muxl-two-ways': [doc('3n3fvci6vt52s'), [tile(T, '3n3aakxwtwswp'), tile(T, '3n3hqsmajta2h'), `at://${P}/cafe.thunderbird.video.track/3n3dr2mezr2oa`, `at://${P}/cafe.thunderbird.tile.post/3n3fotmii2cxe`, `at://${P}/cafe.thunderbird.video.track/3n3falxkk4kp4`, `at://${P}/cafe.thunderbird.tile.post/3n3fmhptokc2y`]],
 	'prism-wasm-web-tile': [doc('3n2xjaqx5dj2a'), [tile(T, '3n2ww7ntilcx6'), `at://${T}/cafe.thunderbird.prism.game/3n2x6qcq6jkxq`]],
-	raku: [doc('3mykkt54p5t26'), [tile(G, '3mxgglpomrm2d'), tile(T, '3myfnyphiuw2t'), tile(T, '3myfnywxt6v2r')]],
+	raku: [doc('3mykkt54p5t26'), [tile(G, '3mxgglpomrm2d'), tile(T, '3n5a5kjlttr2a'), tile(T, '3myfnywxt6v2r')]],
 	'renderer-tiles': [doc('3mzqerccutl2k'), [MAZE_PLACE, SLIDE, tile(T, '3mzp2cmnlwa26'), tile(T, '3mzoty54cln2u')]],
 	rooms: [doc('3mzir2h5j5e2z'), [tile(T, '3myn75d2d222d')]],
 	's2pa-signed-video': [doc('3n3nnwdfs3h2h'), [`at://${P}/cafe.thunderbird.video.track/3n3l4rodhakw5`, `at://${P}/cafe.thunderbird.video.track/3n3dr2mezr2oa`, `at://${P}/cafe.thunderbird.video.track/3n3falxkk4kp4`, `at://${P}/cafe.thunderbird.tile.post/3n3l5fd7d4csk`]],
@@ -161,7 +161,7 @@ test('record addresses', () => {
 
 test('the Seven-Up, Daisy and Station pages', () => {
 	assert.deepEqual(pageAlternates([SEVENUP.house?.uri, SEVENUP.player?.uri]), [tile(T, '3my27cwible2m'), tile(T, '3my27d43kry2d')]);
-	assert.deepEqual(pageAlternates([DAISY.house?.uri, DAISY.player?.uri]), [tile(T, '3myfnyphiuw2t'), tile(T, '3myfnywxt6v2r')]);
+	assert.deepEqual(pageAlternates([DAISY.house?.uri, DAISY.player?.uri]), [tile(T, '3n5a5kjlttr2a'), tile(T, '3myfnywxt6v2r')]);
 	const station = pageAlternates([...STATION.map((t) => t.uri), LOOP.signpost]);
 	assert.equal(station.length, 12);   // eleven tiles (Prism since Nov 22, popcorn tea since Nov 23, Contagion since Nov 24) and the slide's signpost
 	assert.equal(station.at(-1), SLIDE);

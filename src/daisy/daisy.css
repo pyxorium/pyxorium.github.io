@@ -36,8 +36,8 @@
 #daisy .dz-foot { margin-top: 18px; font-size: 13px; color: var(--soft); max-width: 46em; }
 @media (max-width: 760px) {
   #daisy .dz-table { grid-template-columns: 1fr; }
-  #daisy .dz-mine { order: 2; }                          /* yours at the bottom, near the thumb */
-  #daisy .dz-theirs { order: 1; }
+  #daisy .dz-mine { order: 1; }                          /* yours on top (owner, Dec 21 2026; it was at the bottom) */
+  #daisy .dz-theirs { order: 2; }
   #daisy .dz-theirs .dz-mount iframe { height: 420px; }
 }
 
