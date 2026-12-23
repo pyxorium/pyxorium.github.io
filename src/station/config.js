@@ -65,12 +65,12 @@ export const TILES = [
   },
   {
     // Ship, Captain, and Crew (claude/ship-captain-crew-plan.md): the banner is the tile's own /banner.jpg. LIVE, though
-    // its sea is WebGL (owner, Dec 22 2026): one light shader, with a 2D sea behind it. `post` waits for its blog post.
+    // its sea is WebGL (owner, Dec 22 2026): one light shader, with a 2D sea behind it. "read the post" since its blog post (Dec 23 2026).
     id: 'shipcaptaincrew', name: 'Ship, Captain, and Crew',
     uri: tile('thunderbird', '3n5c6eujlsc5y'), cid: 'bafyreiftbwt4frkvqo5fk4w4p2qp5tifwelitnpd5bhv6fzrb7kbloq5qq',
     picture: blob('thunderbird', 'bafkreih72b5kfezqpz5i2sttmc2hanah5bmmxr4cle5ivebkiyylc2k5mi'), pictureAlt: 'The Ship, Captain, and Crew dice game: a paper sailboat with a gull captain at sunset, and cream dice on a dark sea',
     caption: 'Find your ship, captain, and crew, then bring the cargo home or gamble it on another roll. The harbor has a new order every day.',
-    post: null,
+    post: { href: '/blog/ship-captain-crew/', label: 'read the post' },
   },
   {
     // Atmochi (atmochi.pet, Ari Gonzalez): a pet minted from @thunderbird.cafe Nov 23 2026; the link credits the app

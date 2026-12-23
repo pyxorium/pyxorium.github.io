@@ -309,6 +309,16 @@
         "uri": "at://did:plc:6vxjigxrqizmbo56gojxico3/app.bsky.feed.post/3n5bg6mjet52o",
         "cid": "bafyreibqn56h2547embvcbj24uc5l6oituks3zj22yt7rjk3nah33jmavm"
       }
+    },
+    "src\\content\\blog\\ship-captain-crew.mdx": {
+      "contentHash": "ca113da2f9815e8cd80fdb10a001048252d896aabedc9d6891475ef52af4524b",
+      "atUri": "at://did:plc:6vxjigxrqizmbo56gojxico3/site.standard.document/3n5drdde4j526",
+      "lastPublished": "2026-12-23T14:22:38.745Z",
+      "slug": "ship-captain-crew",
+      "bskyPostRef": {
+        "uri": "at://did:plc:6vxjigxrqizmbo56gojxico3/app.bsky.feed.post/3n5drddxfmr2r",
+        "cid": "bafyreiamncldmd4pe5qc3g4ftk64ktmeqberrvlli6eq7imjtjwj6t62zy"
+      }
     }
   },
   "publication": {
