@@ -1,7 +1,7 @@
 // config.js: Thunderbird Café Station (/webtiles/station/), a stop on the Smallweb Subway's Creatives Club line.
 // Plan: claude/smallweb-subway-station-plan.md in the Foundry project (ST1 to ST14).
 //
-// The tiles, in the order agreed with the owner (ST4, ST9, ST11; Prism added after Cosmic Junkyard Nov 22 2026; popcorn tea, an Atmochi pet, after Prism Nov 23; Contagion right after Prism Nov 24; eleven now). `run` tiles (heavy WebGL) show their banner
+// The tiles, in the order agreed with the owner (ST4, ST9, ST11; Prism added after Cosmic Junkyard Nov 22 2026; popcorn tea, an Atmochi pet, after Prism Nov 23; Contagion right after Prism Nov 24; Ship, Captain, and Crew right after Contagion Dec 22; twelve now). `run` tiles (heavy WebGL) show their banner
 // with ▶ RUN and load only when clicked; the others load as they come near (ST5). The maze's card carries the loop
 // to Winter Forest and back (ST6, ST13). Pictures come straight from each account's server, as the Live Gallery
 // does (src/lib/tile-gallery/render.js), except Pong's, a screenshot kept with this page (ST16; it replaced the
@@ -62,6 +62,15 @@ export const TILES = [
     picture: blob('thunderbird', 'bafkreib6cbmbxvrfj7rnncuss4rqlk235c6iswr3mmdg74gd3nnaivmaxq'), pictureAlt: 'The Contagion dice game: emoji dice on a black four by four board, with keep buttons below',
     caption: 'Push your luck: protect your resources, but keep the 🦠 contained. Today’s dice are the same for everyone.',
     post: { href: '/blog/contagion-web-tile-promises/', label: 'read the post' },
+  },
+  {
+    // Ship, Captain, and Crew (claude/ship-captain-crew-plan.md): the banner is the tile's own /banner.jpg. LIVE, though
+    // its sea is WebGL (owner, Dec 22 2026): one light shader, with a 2D sea behind it. `post` waits for its blog post.
+    id: 'shipcaptaincrew', name: 'Ship, Captain, and Crew',
+    uri: tile('thunderbird', '3n5c6eujlsc5y'), cid: 'bafyreiftbwt4frkvqo5fk4w4p2qp5tifwelitnpd5bhv6fzrb7kbloq5qq',
+    picture: blob('thunderbird', 'bafkreih72b5kfezqpz5i2sttmc2hanah5bmmxr4cle5ivebkiyylc2k5mi'), pictureAlt: 'The Ship, Captain, and Crew dice game: a paper sailboat with a gull captain at sunset, and cream dice on a dark sea',
+    caption: 'Find your ship, captain, and crew, then bring the cargo home or gamble it on another roll. The harbor has a new order every day.',
+    post: null,
   },
   {
     // Atmochi (atmochi.pet, Ari Gonzalez): a pet minted from @thunderbird.cafe Nov 23 2026; the link credits the app
