@@ -90,4 +90,9 @@ export const AT_ALTERNATES = {
 		`at://${T}/cafe.thunderbird.daisy.checkpoint/3n5bd6lmczoiz`,
 		'at://did:plc:fu65uxhacwbm75zdaop467wu/ing.dasl.masl/3n4umwrkojsu4',
 	],
+	// The saved game and Raku's approval record, in its PDSls screenshots and links (the tile comes from its embed).
+	'ship-captain-crew': [
+		`at://${T}/cafe.thunderbird.shipcaptaincrew.game/3n5dnrfm462hh`,
+		`at://${T}/cafe.thunderbird.game.approval/shipcaptaincrew`,
+	],
 };

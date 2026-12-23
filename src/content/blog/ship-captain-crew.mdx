@@ -1,0 +1,97 @@
+---
+title: "Ship, Captain, and Crew: a daily dice game with its promises in public"
+description: 'Find your ship, captain, and crew, then bring the cargo home or chance it. The game makes promises, and now the app it runs in does too, where anyone can look them up.'
+pubDate: 'Dec 23 2026'
+heroImage: '../../assets/ship-captain-crew-cover.png'
+---
+
+import Enlarge from '../../components/Enlarge.astro';
+import WebTile from '../../components/WebTile.astro';
+
+You have five dice and four rolls. First you need a 6, your ship. Then a 5, your captain, and a 4, your crew, in that order. The two dice left over are your cargo. If you have a roll to spare, you can sail home with what you've got, or throw one or both of the cargo dice again and hope for better. The captain is a gull.
+
+That's Ship, Captain, and Crew, our own version of an old dice game, made as a web tile with one new game every day. New dice count even when they're worse than your previous roll. Throw both, get two 1s, and the cargo sinks.
+
+<WebTile uri="at://did:plc:6vxjigxrqizmbo56gojxico3/ing.dasl.masl/3n5c6eujlsc5y" height={640} />
+
+You can play it right here. To save your game and keep a streak, [open it in Raku](https://raku.lexicographer.space/#t=at%3A%2F%2Fdid%3Aplc%3A6vxjigxrqizmbo56gojxico3%2Fing.dasl.masl%2F3n5c6eujlsc5y&a=0). The dice are the same in both places, so if you want today's game to count, play it there first.
+
+Every day the harbor has a new order, and it changes what the cargo is worth. Here's December 23, with everyone aboard and one roll left:
+
+![Screenshot of Ship, Captain, and Crew in Raku: a paper boat on a sunset sea, with a gull captain, two gull crew and two crates aboard. A paper slip reads “Harbor's order: Each roll you don't use adds 2.” Below, three rows of dice: the ship and the captain found on the first roll, and the crew on the third, beside two cargo dice in wooden crates, a 6 and a 4. The message reads “Worth 12 (1 roll left). Tap a die to hold it.”, with two buttons, Roll both and Stop with 12.](../../assets/ship-captain-crew-choice.png)
+
+The cargo is a 6 and a 4, and the unused roll adds 2, so stop here and your cargo is worth 12. The 6 was kept, the 4 was thrown again, and the map on the finished card shows the result:
+
+![Screenshot of the finished card: a score of 8, “Home with a 6 and a 2”, the order, and “2-day streak. Your longest is 2.” Under them is a map of the path taken: the first cargo, 6 and 4, then a dashed blue line to the second cargo, 6 and 2, marked “rolled the 4”, with two faint branches ending in question marks. Below: “Saved to @thunderbird.cafe.” and four buttons, See it saved, Copy result, See the dice and Free play.](../../assets/ship-captain-crew-card.png)
+
+The 4 came back as a 2, and 12 became 8. The question marks are the paths not taken. There are ten harbor orders, dealt like a shuffled deck: one day a pair pays double, another day anything under eight is worth nothing. Your strategy changes each day.
+
+## Raku's promises, in Raku's words
+
+This game asks for no network, and it can't touch your account. If it wants anything saved, it has to ask the app it's running in. **The app is the only door.** So the game's own promises are half the story, and the other half is what the app does.
+
+[Contagion's post](/blog/contagion-web-tile-promises/) ended on that gap. The game's promises were public, in a small file called a declaration, and Raku's weren't. It listed three ideas for closing the gap, and this game has all three.
+
+**The first: Raku speaks for itself.** Above the game is a line that belongs to Raku, "Saves one game a day." Press **Promises**, and Raku says the rest:
+
+![Screenshot of Raku on a phone. Above the game, a line reads “Saves one game a day.”, with Promises and Fold beside it. Under it an open list, “While this game is open:”. Raku isn't telling this game who you are. Raku blocks this game from the network. Raku can save one game a day to your account, and asks you first. Raku replays each game with the game's own engine before saving it. Raku reads your past dailies of this game to work out your streak; the game only sees the two numbers. Raku remembers your game in this browser, so a reload picks up where you were. A link reads “The fine print, on Raku's About page”.](../../assets/ship-captain-crew-promises.png)
+
+The game can't write that line, change it or cover it. And if the game's declaration asks for something Raku doesn't recognize, Raku turns the whole file down, so it never seems to agree to something it doesn't keep.
+
+The streak shows how the two halves fit. To count it, someone has to read your past games. Raku does that, and hands the game two numbers: your streak now, and your longest. The game never gets the dates, because dates could be matched to public records, and so to you.
+
+**A different app makes different promises.** The same tile plays inside a post on [mu](https://mu.social/). As of December 23, 2026, it has the same dice there, but mu doesn't offer to save the game or count a streak.
+
+## Promises you can look up
+
+**The second idea: every saved game names the promises it was saved under.** This is the record of the game above:
+
+![Screenshot of the saved game's record in PDSls, in thunderbird.cafe's account. The collection is cafe.thunderbird.shipcaptaincrew.game. The record holds the cargo, 6 and 2; the day, 2026-12-23; the moves, roll, roll, roll, right; the order, spare; and the score, 8. It also holds the declaration, a content address starting bafkreihp6rlk, and the engine, one starting bafkreiav43lz.](../../assets/ship-captain-crew-record.png)
+
+`engine` points to the exact rules, and `declaration` to the exact promises, each by its fingerprint. Change one word in either file and its fingerprint changes too.
+
+**The third: Raku's approvals are public records.** There's one for each of the four games whose results Raku can save. This is the one for Ship, Captain, and Crew:
+
+![Screenshot of Raku's approval record for the game in PDSls, in thunderbird.cafe's account. The collection is cafe.thunderbird.game.approval. It names the game and the host, https://raku.lexicographer.space/, and lists nine promises: no-network, asks-before-saving, replayed-by-engine, one-daily-a-day, not-told-who-you-are, declaration-approved, declaration-in-record, streak-as-two-numbers and remembered-in-this-browser. Under versions is one approved version, with the same declaration and engine addresses as the saved game.](../../assets/ship-captain-crew-approval.png)
+
+The `declaration` here is the same one the saved game names, so you can go from any saved game to what Raku promised about it. The record type isn't only for Raku, either: any app that runs games could publish its own approvals, in its own account.
+
+Side by side, the records show the trust ladder from [the last post](/blog/daisy-saved-match/) as something you can look up:
+
+<Enlarge>
+
+![The trust ladder, read from the bottom up, asking how anyone knows the game was honest, with what Raku promises about each game in its public approval record beside each rung. 1, hands over its record, Cosmic Junkyard: blocked from the network; asks before saving. 2, hands over its rules, Prism: each game is replayed before it's saved; saves one daily a day; plus both promises made for Cosmic Junkyard. 3, hands over its promises, Contagion: the game isn't told who you are; its declaration is checked and approved; plus all 4 promises made for Prism. 4, replayed before play goes on, Daisy: no approval record, because Daisy is a table of several tiles; her check is replaying the saved match. 5, the host's promises, in public, Ship, Captain, and Crew: each saved game names its promises; the game sees your streak as two numbers; a reload picks up where you were; plus all 6 promises made for Contagion.](../../assets/ship-captain-crew-diagram.png)
+
+</Enlarge>
+
+## What day is it?
+
+Nobody sends the game its dice. It asks your device for the date, works out what day that is in Denver (Colorado, US), and turns the day into a set of dice and an order. The same day gives the same game everywhere, with no server involved. That's why a copy inside an old post still shows today's game.
+
+The engine does skip some dice. If a day's first set wouldn't bring the crew aboard by the third roll, the engine moves on to the next set, to ensure that the player will always have a dice roll choice to make. The declaration says so.
+
+There's a catch. The game asks your device what day it is, and so does Raku. Change the clock, and you can play tomorrow today. **The daily runs on honor.**
+
+Shared dice are also why you can't save a daily to a file halfway through, as you can with a Daisy match. Daisy comes back with fresh dice. Here the dice have to stay the same for everyone, so a file saved just before a throw would let you try every path and keep the best one.
+
+## What this doesn't prove
+
+- **The approvals are Raku's own word.** They say what Raku promises, not that it keeps its promises. Now they're written down where anyone can hold Raku to them.
+- **Your records are yours to edit.** A saved game says which promises it was saved under, but its owner could change that.
+- **Replaying checks the score, not the day.** Raku replays every game before saving it, so the score has to be one the dice allow. It can't tell whether you practiced first, or when you really played.
+- **The network block has some fine print.** In Firefox and Safari, one way out, WebRTC, isn't fully closed yet. This game doesn't use WebRTC, so the gap makes no difference here. It would only matter with a tile that tried to use it.
+
+## Try it, and what's next
+
+[Open the game in Raku](https://raku.lexicographer.space/#t=at%3A%2F%2Fdid%3Aplc%3A6vxjigxrqizmbo56gojxico3%2Fing.dasl.masl%2F3n5c6eujlsc5y&a=0). You can play without signing in. Saving takes an atproto account, such as a Bluesky one, and Raku asks you first. A missed day takes 3 off your streak, rather than all of it.
+
+Next is comparing with other people: scores, streaks, maybe a streak shared by a group. So far, changing the clock only fools yourself. Once people compare, it starts to matter, and that's a question for the next round.
+
+## Links
+
+- [Ship, Captain, and Crew in Raku](https://raku.lexicographer.space/#t=at%3A%2F%2Fdid%3Aplc%3A6vxjigxrqizmbo56gojxico3%2Fing.dasl.masl%2F3n5c6eujlsc5y&a=0), and at the [Thunderbird Café Station](https://thunderbird.cafe/webtiles/station/)
+- [The saved game](https://pdsls.dev/at://did:plc:6vxjigxrqizmbo56gojxico3/cafe.thunderbird.shipcaptaincrew.game/3n5dnrfm462hh) and [Raku's approval of the game](https://pdsls.dev/at://did:plc:6vxjigxrqizmbo56gojxico3/cafe.thunderbird.game.approval/shipcaptaincrew), in PDSls
+- [pyxorium/shipcaptaincrew-tile](https://github.com/pyxorium/shipcaptaincrew-tile): the game, its engine and its declaration
+- The trust ladder so far: [Cosmic Junkyard](/blog/cosmic-junkyard-record/), [Prism](/blog/prism-wasm-web-tile/), [Contagion](/blog/contagion-web-tile-promises/) and [Daisy's saved match](/blog/daisy-saved-match/)
+- [Web Tiles, by Robin Berjon](https://berjon.com/web-tiles/)
+- [DASL: Web Tiles specification](https://dasl.ing/tiles.html)
