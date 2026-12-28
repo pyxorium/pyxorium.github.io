@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' https:; frame-src https://load.webtil.es; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Bat, a tiny host for web tiles</title>
+<meta name="description" content="Open a web tile, play with it, and save it as a file with what you did inside. Then open it here again, or in another host.">
+<link rel="canonical" href="https://thunderbird.cafe/webtiles/bat/">
+<meta name="at:me" content="at://did:plc:6vxjigxrqizmbo56gojxico3">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bat, a tiny host for web tiles">
+<meta property="og:description" content="Lift it off, set it down anywhere.">
+<meta property="og:url" content="https://thunderbird.cafe/webtiles/bat/">
+<meta property="og:image" content="https://thunderbird.cafe/webtiles/bat/card.png">
+<meta property="og:image:alt" content="Screenshot of Bat: a clay disc with a web tile, a counter at 42, sitting on it.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="stylesheet" href="./page.css">
+<script type="module" src="./page.js"></script>
+</head>
+<body>
+<header><h1>Bat</h1><p>Lift it off, set it down anywhere.</p></header>
+
+<main>
+  <form id="open" novalidate>
+    <input id="address" type="text" aria-label="A tile’s address" placeholder="Paste a tile’s address" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <button>Open</button>
+    <button type="button" id="choose">Open a file</button>
+    <input id="file" type="file" accept=".tile" aria-label="A .tile file" hidden>
+  </form>
+
+  <div class="stage">
+    <svg class="disc" viewBox="0 0 590 590" aria-hidden="true">
+      <circle cx="295" cy="299" r="284" fill="#8f6d5b"/><circle class="clay" cx="295" cy="293" r="284"/>
+      <g id="rings" fill="none" opacity=".5"><path stroke="#a98571" stroke-width="1.6"/><path stroke="#dabfae" stroke-width="1.3"/></g>
+    </svg>
+    <div id="tile"></div>
+    <div class="empty">
+      <b class="wide">Drop a .tile file here</b><b class="narrow">Open a .tile file</b>
+      If it was saved with progress, you’ll carry on from there.<br>
+      <button type="button" id="sample">Try one saved at 42</button>
+    </div>
+  </div>
+
+  <div class="foot">
+    <button type="button" id="save" disabled>Save</button>
+    <p id="words" role="status"></p>
+  </div>
+
+  <section>
+    <h2>This is all it took</h2>
+    <p>To put a tile on a web page of your own, with a save button:</p>
+    <ol>
+      <li>Download <a href="./bat.js" download>bat.js</a> and put it in the same folder as your web page.</li>
+      <li>Paste these lines into your web page (index.html, or whatever yours is called), where you want the tile to go.</li>
+    </ol>
+    <pre tabindex="0" aria-label="The code"><code id="code">&lt;div id="tile"&gt;&lt;/div&gt;
+&lt;button id="save"&gt;Save&lt;/button&gt;
+&lt;span id="words"&gt;&lt;/span&gt;
+&lt;script type="module"&gt;
+  import { bat } from './bat.js';
+  const $ = (id) =&gt; document.getElementById(id);
+  bat({ tile: 'at://did:plc:fu65uxhacwbm75zdaop467wu/ing.dasl.masl/3n54oxerjqc7m', spot: $('tile'), save: $('save'), say: $('words') });
+&lt;/script&gt;</code></pre>
+    <button type="button" id="copy">Copy</button>
+    <p>Any public tile plays here. Saving works for tiles that can hand over their progress, such as State Counter, the one in the example.</p>
+    <p>On a potter’s wheel, a bat is the disc you throw on, so the work can be lifted away without touching it.</p>
+  </section>
+</main>
+
+<footer>Part of <a href="https://thunderbird.cafe/">thunderbird.cafe</a>. MIT licence, with <a href="./THIRD-PARTY.txt">other people’s code inside</a>. Tiles run through <a href="https://webtil.es/">Robin Berjon’s loading server</a>.</footer>
+</body>
+</html>
