@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Put a Bat on your wheel</title>
+<meta name="description" content="How to put a web tile on your own page, with a button that saves it and what people did in it. Two files, and no server of your own.">
+<link rel="canonical" href="https://thunderbird.cafe/webtiles/bat/guide.html">
+<meta name="at:me" content="at://did:plc:6vxjigxrqizmbo56gojxico3">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Put a Bat on your wheel">
+<meta property="og:description" content="A web tile on your own page, with a save button, in two files.">
+<meta property="og:url" content="https://thunderbird.cafe/webtiles/bat/guide.html">
+<meta property="og:image" content="https://thunderbird.cafe/webtiles/bat/card.png">
+<meta property="og:image:alt" content="Screenshot of Bat: a clay disc with a web tile, a counter at 42, sitting on it.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="stylesheet" href="./page.css?v=cbc65885">
+<script type="module" src="./guide.js?v=cbc65885"></script>
+</head>
+<body>
+<header><h1><a href="./">Bat</a></h1><p>Lift it off, set it down anywhere.</p></header>
+
+<main>
+<section>
+  <h2>Put a Bat on your wheel</h2>
+  <p>This puts a web tile on a page of your own, with a button that saves the tile as a file, with whatever someone did in it. They can open the file on your page again later, or in another host that reads these files, such as <a href="https://raku.lexicographer.space/">Raku</a>.</p>
+  <p>You need two files in one folder: your web page, and bat.js. There’s nothing to install and no account.</p>
+</section>
+
+<section>
+  <h2>Three steps</h2>
+  <h3>1. Put bat.js beside your page</h3>
+  <p>Download <a href="./bat.js" download>bat.js</a> into the same folder as your web page (index.html, or whatever yours is called).</p>
+  <h3>2. Paste these lines into your page</h3>
+  <p>Put them where you want the tile to go.</p>
+  <pre tabindex="0" aria-label="The lines for your page"><code id="basic">&lt;div id="tile"&gt;&lt;/div&gt;
+&lt;button id="save"&gt;Save&lt;/button&gt;
+&lt;span id="words"&gt;&lt;/span&gt;
+&lt;script type="module"&gt;
+  import { bat } from './bat.js';
+  const $ = (id) =&gt; document.getElementById(id);
+  const b = bat({ tile: 'at://did:plc:fu65uxhacwbm75zdaop467wu/ing.dasl.masl/3n54oxerjqc7m', spot: $('tile'), save: $('save'), say: $('words') });
+  addEventListener('dragover', (ev) =&gt; { ev.preventDefault(); $('tile').inert = true; });
+  addEventListener('dragleave', (ev) =&gt; { if (!ev.relatedTarget) $('tile').inert = false; });
+  addEventListener('drop', (ev) =&gt; { ev.preventDefault(); $('tile').inert = false; if (ev.dataTransfer.files[0]) b.open(ev.dataTransfer.files[0]); });
+&lt;/script&gt;</code></pre>
+  <h3>3. Open your page</h3>
+  <p>Put both files (from steps 1 and 2) on your website. Then go to your page’s web address in your browser, something like yoursite.com/index.html. Double-clicking the copy on your computer won’t work, because browsers don’t let a page opened that way load bat.js.</p>
+  <p>If you have Node.js, you can try it at home first, before you put it online, by running <code>npx serve</code> in the folder and opening the address it gives you.</p>
+  <p>You should see a counter at 0, with a Save button under it:</p>
+  <img src="./guide-result.png" width="640" height="712" alt="Screenshot of a plain web page with a counter tile at 0, a Save button under it, and the words: You can save this tile as a file. It includes what you did in the tile.">
+  <p>Now try the whole trip. Count up a little, press Save, and reload the page: the counter is back at 0. Drop the file you saved on the page, and it’s where you left it.</p>
+</section>
+
+<h2 class="divider">Going further</h2>
+
+<section>
+  <h2>Make it yours</h2>
+  <p><b>Another tile.</b> The part that starts with at:// is the tile your page opens with. Any public tile’s address works there. Every tile plays, but only a tile that can hand over its progress can be saved. For the others, the button stays off and Bat says so.</p>
+  <p><b>Only your tile.</b> The last three lines before &lt;/script&gt; let people drop a file on the page. If you leave them out, people can still save, but your page won’t open what they saved.</p>
+  <p><b>Your own look.</b> The three pieces at the top are ordinary parts of your page: style them, move them, and change the word on the button. A tile sets its own height, up to 800 pixels. To change that limit, add <code>maxHeight: 500</code>, or another number, after <code>say: $('words')</code>, with a comma between them.</p>
+  <p><b>Phones.</b> Nobody can drop a file on a phone. <a href="./full.html">The fuller Bat</a> has seven more lines, with a button for opening files and a box for addresses.</p>
+  <p><b>Links as well as addresses.</b> The box in those lines takes only addresses that start with at://. To have it read links from Raku, appmosphe.re, PDSls and Taproot too, put <a href="./address.js" download>address.js</a> beside bat.js, and replace the line that starts with <code>$('go')</code> with these:</p>
+  <pre tabindex="0" aria-label="The lines that read links"><code id="links">import { readPasted } from './address.js';
+$('go').addEventListener('submit', (ev) =&gt; {
+  ev.preventDefault();
+  const read = readPasted($('address').value);
+  if (read.ok) b.open(read.uri); else $('words').textContent = read.reason;
+});</code></pre>
+</section>
+
+<section>
+  <h2>If you already show tiles</h2>
+  <p>This part is for people whose site or app already shows tiles with Robin Berjon’s loader, <code>@dasl/tile-loader</code>. Your code probably has something like this in it:</p>
+  <pre tabindex="0" aria-label="Before: a plain tile embed"><code id="before">import { TileMothership } from '@dasl/tile-loader';
+import { ATTileLoader } from '@dasl/tile-loader/at';
+
+const $ = (id) =&gt; document.getElementById(id);
+const loader = new TileMothership({ loadDomain: 'load.webtil.es' });
+loader.init();
+loader.addLoader(new ATTileLoader());
+
+const tile = await loader.loadTile('at://did:plc:fu65uxhacwbm75zdaop467wu/ing.dasl.masl/3n54oxerjqc7m');
+$('tile').replaceChildren(tile.renderContent());</code></pre>
+  <p>There are two ways to add saving. Both need a Save button on your page, with the id <code>save</code>.</p>
+  <h3>Let Bat show the tile</h3>
+  <p>Bat has the loader inside, so these lines take the place of all of the above:</p>
+  <pre tabindex="0" aria-label="After: Bat shows the tile"><code id="swap">import { bat } from './bat.js';
+const $ = (id) =&gt; document.getElementById(id);
+bat({ tile: 'at://did:plc:fu65uxhacwbm75zdaop467wu/ing.dasl.masl/3n54oxerjqc7m', spot: $('tile'), save: $('save') });</code></pre>
+  <h3>Or keep your own loader</h3>
+  <p>Then you add three things: an answer to the tile’s hello, the save, and a way to open a saved file. Bat’s part is reading and writing the files. This also needs <code>&lt;input id="file" type="file"&gt;</code> on your page.</p>
+  <pre tabindex="0" aria-label="After: your own loader, with saving"><code id="after">import { TileMothership } from '@dasl/tile-loader';
+import { ATTileLoader } from '@dasl/tile-loader/at';
+import { CARTileLoader } from '@dasl/tile-loader/car';
+import { readTileFile, addState, makeTileFile } from './bat.js';
+
+const $ = (id) =&gt; document.getElementById(id);
+const loader = new TileMothership({ loadDomain: 'load.webtil.es' });
+loader.init();
+loader.addLoader(new ATTileLoader());
+
+// 1. Answer the hello, with the progress from a file, or null to start fresh.
+function show(tile, file = null, progress = null) {
+  $('save').disabled = true;
+  tile.addEventListener('protocol', ({ protocol, kind, payload }) =&gt; {
+    if (protocol !== 'state' || kind !== 'payload' || !payload) return;
+    if (payload.type === 'hello' &amp;&amp; payload.version === 1) {
+      tile.sendProtocol('state', 'payload', { type: 'start', data: progress });
+      progress = null;
+      $('save').disabled = false;
+      $('save').onclick = () =&gt; tile.sendProtocol('state', 'payload', { type: 'save', id: crypto.randomUUID() });
+    }
+    if (payload.type === 'state') keep(tile, file, payload.data);
+  });
+  $('tile').replaceChildren(tile.renderContent());
+}
+
+// 2. Save: the tile's own files, then its progress, in one .tile file.
+async function keep(tile, file, progress) {
+  const getFile = async (path) =&gt; new Uint8Array(await new Response((await tile.resolvePath(path)).body).arrayBuffer());
+  const plain = file ? { ok: true, file } : await makeTileFile(tile.manifest, getFile, { uri: tile.url });
+  const made = plain.ok ? await addState(plain.file, progress) : plain;
+  if (!made.ok) return alert(made.reason);
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([made.file]));
+  a.download = 'saved.tile';
+  a.click();
+}
+
+// 3. Open a saved file.
+$('file').addEventListener('change', async (ev) =&gt; {
+  const file = new Uint8Array(await ev.target.files[0].arrayBuffer());
+  const read = await readTileFile(file);
+  if (!read.ok) return alert(read.reason);
+  show(await new CARTileLoader().processContent(file.buffer, 'file:', 'a .tile file', loader, { cid: read.cid }), file, read.state.data);
+});
+
+show(await loader.loadTile('at://did:plc:fu65uxhacwbm75zdaop467wu/ing.dasl.masl/3n54oxerjqc7m'));</code></pre>
+  <p>There are only four messages, and a tile that can’t save never sends the first:</p>
+  <table>
+    <tr><th>From</th><th>Message</th><th>Meaning</th></tr>
+    <tr><td>Tile</td><td><code>{ type: "hello", version: 1 }</code></td><td>I can save my progress.</td></tr>
+    <tr><td>Page</td><td><code>{ type: "start", data }</code></td><td>Here is your progress, or null to start fresh.</td></tr>
+    <tr><td>Page</td><td><code>{ type: "save", id }</code></td><td>Give me your progress.</td></tr>
+    <tr><td>Tile</td><td><code>{ type: "state", id, data }</code></td><td>Here it is, as plain JSON.</td></tr>
+  </table>
+  <p>The progress is one extra block at the end of an ordinary .tile file, so a host that knows nothing about it still opens the tile, starting fresh. The block’s name, <code>tile-state</code>, is a placeholder until hosts settle on one.</p>
+</section>
+
+<section>
+  <h2>Good to know</h2>
+  <p><b>Saved files show what someone did.</b> Anyone who gets the file can see it. Bat says so when it saves; if your page uses its own words, say it there too.</p>
+  <p><b>The tile runs through someone else’s server.</b> A tile needs a web address of its own, walled off from your page, and a loading server gives it one. Bat uses <a href="https://webtil.es/llms.txt">Robin Berjon’s public one</a>, load.webtil.es. It changes as his tile packages do, so if tiles stop opening, come back for a newer bat.js. For something you want to last, run your own with <code>@dasl/tile-server</code>, and name it with <code>server: 'load.example.com'</code>.</p>
+  <p><b>If your site has a content security policy,</b> it has to allow <code>frame-src https://load.webtil.es</code> and <code>connect-src https:</code>, because a tile’s files can come from any server.</p>
+  <p><b>Public tiles only.</b> Bat has no sign-in, so tiles in private spaces don’t open.</p>
+</section>
+</main>
+
+<footer>Part of <a href="https://thunderbird.cafe/">thunderbird.cafe</a>. MIT licence, with <a href="./THIRD-PARTY.txt">other people’s code inside</a>. Tiles run through <a href="https://webtil.es/">Robin Berjon’s loading server</a>.</footer>
+</body>
+</html>

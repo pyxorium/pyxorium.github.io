@@ -17,8 +17,8 @@
 <meta property="og:image:alt" content="Screenshot of Bat: a clay disc with a web tile, a counter at 42, sitting on it.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="stylesheet" href="./page.css">
-<script type="module" src="./full.js"></script>
+<link rel="stylesheet" href="./page.css?v=cbc65885">
+<script type="module" src="./full.js?v=cbc65885"></script>
 </head>
 <body>
 <header><h1><a href="./">Bat</a></h1><p>Lift it off, set it down anywhere.</p></header>
@@ -75,6 +75,7 @@
   addEventListener('drop', (ev) =&gt; { ev.preventDefault(); $('tile').inert = false; if (ev.dataTransfer.files[0]) b.open(ev.dataTransfer.files[0]); });
 &lt;/script&gt;</code></pre>
     <button type="button" id="copy">Copy</button>
+<p>Step by step, with what to change and what to know: <a href="./guide.html">Put a Bat on your wheel</a>.</p>
     <p>These lines take a tile’s plain address, the kind that starts with at://. The box on this page also reads links from Raku, appmosphe.re, PDSls and Taproot, with one more file: <a href="./address.js" download>address.js</a>.</p>
     <p>Any public tile plays. Saving works for tiles that can hand over their progress, such as the counter saved at 42.</p>
   </section>

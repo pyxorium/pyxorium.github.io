@@ -47,6 +47,15 @@ section p, ol { margin: 8px 0; }
 ol { padding-left: 1.4em; }
 pre { margin: 12px 0 8px; padding: 14px 16px; overflow-x: auto; font: 13.5px/1.55 ui-monospace, Consolas, monospace; background: #fff; border: 1px solid var(--line); border-radius: 6px; }
 section button { margin-bottom: 8px; padding: 6px 12px; }
+/* The guide. */
+h3 { margin: 22px 0 0; font-size: 16px; }
+section + section { margin-top: 40px; }
+.divider { width: min(640px, 100% - 32px); margin: 48px auto 32px; padding: 12px 0; text-align: center; border: solid var(--soft); border-width: 1px 0; }
+section img { display: block; width: 100%; height: auto; margin: 12px 0; border: 1px solid var(--line); border-radius: 6px; }
+section code { font: .9em ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
+pre code { font: inherit; overflow-wrap: normal; }
+table { width: 100%; margin: 12px 0; border-collapse: collapse; font-size: 15px; }
+th, td { padding: 7px 10px 7px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
 footer { width: min(640px, 100% - 32px); margin: 32px auto; font-size: 14px; color: var(--soft); }
 
 @media (max-width: 600px) {
