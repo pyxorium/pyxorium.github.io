@@ -24,12 +24,8 @@
 <header><h1>Bat</h1><p>Lift it off, set it down anywhere.</p></header>
 
 <main>
-  <form id="open" novalidate>
-    <input id="address" type="text" aria-label="A tile’s address" placeholder="Paste a tile’s address" autocomplete="off" autocapitalize="off" spellcheck="false">
-    <button>Open</button>
-    <button type="button" id="choose">Open a file</button>
-    <input id="file" type="file" accept=".tile" aria-label="A .tile file" hidden>
-  </form>
+  <p class="top wide">Drop any .tile file on the disc and it opens here. No file handy? Download <a href="./state-counter-42.tile" download>a counter saved at 42</a>, then drop it on.</p>
+  <p class="top narrow">On a phone, open your own tiles with <a href="./full.html">the fuller Bat</a>.</p>
 
   <div class="stage">
     <svg class="disc" viewBox="0 0 590 590" aria-hidden="true">
@@ -37,11 +33,6 @@
       <g id="rings" fill="none" opacity=".5"><path stroke="#a98571" stroke-width="1.6"/><path stroke="#dabfae" stroke-width="1.3"/></g>
     </svg>
     <div id="tile"></div>
-    <div class="empty">
-      <b class="wide">Drop a .tile file here</b><b class="narrow">Open a .tile file</b>
-      If it was saved with progress, you’ll carry on from there.<br>
-      <button type="button" id="sample">Try one saved at 42</button>
-    </div>
   </div>
 
   <div class="foot">
@@ -51,7 +42,7 @@
 
   <section>
     <h2>This is all it took</h2>
-    <p>To put a tile on a web page of your own, with a save button:</p>
+    <p>To put a tile on a web page of your own, with a save button, and a place to drop another tile:</p>
     <ol>
       <li>Download <a href="./bat.js" download>bat.js</a> and put it in the same folder as your web page.</li>
       <li>Paste these lines into your web page (index.html, or whatever yours is called), where you want the tile to go.</li>
@@ -62,10 +53,15 @@
 &lt;script type="module"&gt;
   import { bat } from './bat.js';
   const $ = (id) =&gt; document.getElementById(id);
-  bat({ tile: 'at://did:plc:fu65uxhacwbm75zdaop467wu/ing.dasl.masl/3n54oxerjqc7m', spot: $('tile'), save: $('save'), say: $('words') });
+  const b = bat({ tile: 'at://did:plc:fu65uxhacwbm75zdaop467wu/ing.dasl.masl/3n54oxerjqc7m', spot: $('tile'), save: $('save'), say: $('words') });
+  addEventListener('dragover', (ev) =&gt; { ev.preventDefault(); $('tile').inert = true; });
+  addEventListener('dragleave', (ev) =&gt; { if (!ev.relatedTarget) $('tile').inert = false; });
+  addEventListener('drop', (ev) =&gt; { ev.preventDefault(); $('tile').inert = false; if (ev.dataTransfer.files[0]) b.open(ev.dataTransfer.files[0]); });
 &lt;/script&gt;</code></pre>
     <button type="button" id="copy">Copy</button>
-    <p>Any public tile plays here. Saving works for tiles that can hand over their progress, such as State Counter, the one in the example.</p>
+    <p>The address in the lines, the part that starts with at://, is the tile your page opens with. Any public tile’s address works there.</p>
+    <p>Any public tile plays. Saving works for tiles that can hand over their progress, such as this counter.</p>
+    <p class="next"><a href="./full.html">Want an address box and a button for opening files too? See the fuller Bat.</a></p>
     <p>On a potter’s wheel, a bat is the disc you throw on, so the work can be lifted away without touching it.</p>
   </section>
 </main>
