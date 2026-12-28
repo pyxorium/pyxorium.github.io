@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
 <title>Put a Bat on your wheel</title>
 <meta name="description" content="How to put a web tile on your own page, with a button that saves it and what people did in it. Two files, and no server of your own.">
 <link rel="canonical" href="https://thunderbird.cafe/webtiles/bat/guide.html">
@@ -148,7 +147,7 @@ show(await loader.loadTile('at://did:plc:fu65uxhacwbm75zdaop467wu/ing.dasl.masl/
     <tr><td>Page</td><td><code>{ type: "save", id }</code></td><td>Give me your progress.</td></tr>
     <tr><td>Tile</td><td><code>{ type: "state", id, data }</code></td><td>Here it is, as plain JSON.</td></tr>
   </table>
-  <p>The progress is one extra block at the end of an ordinary .tile file, so a host that knows nothing about it still opens the tile, starting fresh. The block’s name, <code>tile-state</code>, is a placeholder until hosts settle on one.</p>
+  <p>The progress is one extra block at the end of an ordinary .tile file, so a host that knows nothing about it still opens the tile, starting fresh. The block’s name, <code>tile-state</code>, is a placeholder until hosts settle on one. The messages and the file are written down in full in <a href="https://tangled.org/colorado.atprotocol.space/bat/blob/main/SPEC.md">a draft to try</a>.</p>
 </section>
 
 <section>
@@ -157,6 +156,7 @@ show(await loader.loadTile('at://did:plc:fu65uxhacwbm75zdaop467wu/ing.dasl.masl/
   <p><b>The tile runs through someone else’s server.</b> A tile needs a web address of its own, walled off from your page, and a loading server gives it one. Bat uses <a href="https://webtil.es/llms.txt">Robin Berjon’s public one</a>, load.webtil.es. It changes as his tile packages do, so if tiles stop opening, come back for a newer bat.js. For something you want to last, run your own with <code>@dasl/tile-server</code>, and name it with <code>server: 'load.example.com'</code>.</p>
   <p><b>If your site has a content security policy,</b> it has to allow <code>frame-src https://load.webtil.es</code> and <code>connect-src https:</code>, because a tile’s files can come from any server.</p>
   <p><b>Public tiles only.</b> Bat has no sign-in, so tiles in private spaces don’t open.</p>
+  <p><b>The code is open.</b> All of Bat, with its tests and this guide, is <a href="https://tangled.org/colorado.atprotocol.space/bat">on Tangled</a>.</p>
 </section>
 </main>
 
