@@ -1,0 +1,7 @@
+cd C:\thunderbird-cafe\pyxorium.github.io
+git add public/webtiles/cone-7/index.html
+git add public/webtiles/cone-7/card.png
+git add commit-cone-7.txt
+git status
+git commit -m "Cone 7: can your host run a tile from Bluesky and Eurosky today?"
+git push

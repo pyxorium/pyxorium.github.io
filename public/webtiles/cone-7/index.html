@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self'; connect-src 'self' https:; frame-src https://load.webtil.es; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Remove the next line when the page is announced, so search engines may list it. -->
+<meta name="robots" content="noindex">
+<title>Cone 7: can your host run this web tile?</title>
+<meta name="description" content="Open the same web tile from Bluesky and Eurosky in your own host, and share what you saw.">
+<link rel="canonical" href="https://thunderbird.cafe/webtiles/cone-7/">
+<meta name="at:me" content="at://did:plc:6vxjigxrqizmbo56gojxico3">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cone 7">
+<meta property="og:description" content="Can your host run a tile from Bluesky and Eurosky today?">
+<meta property="og:url" content="https://thunderbird.cafe/webtiles/cone-7/">
+<meta property="og:image" content="https://thunderbird.cafe/webtiles/cone-7/card.png">
+<meta property="og:image:alt" content="Two clay cones, one on a blue base marked Bluesky and one on a charcoal base marked Eurosky. Both have bent over.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<style>
+:root { --page: #F3ECE0; --ink: #3B2A20; --muted: #6B5443; --cone: #C9663D; --main: #4A3B31; --line: #CDBFAE; --paper: #FFFCF6; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 17px/1.5 system-ui, "Segoe UI", sans-serif; }
+main, footer { width: min(760px, 100% - 32px); margin: 0 auto; }
+h1 { margin: 36px 0 0; font-size: 44px; line-height: 1.1; letter-spacing: -.03em; }
+h2 { margin: 0; font-size: 24px; letter-spacing: -.01em; }
+p { margin: 8px 0; }
+a { color: inherit; }
+.ask { margin-top: 10px; font-size: 22px; line-height: 1.35; }
+.quiet { color: var(--muted); }
+section { margin-top: 40px; }
+button, input { font: inherit; color: inherit; }
+button, .answers span { min-height: 44px; padding: 9px 14px; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
+button:hover:enabled, .answers label:hover span { border-color: var(--main); }
+.main { padding: 11px 22px; font-weight: 600; color: #fff; background: var(--main); border-color: var(--main); }
+.main:disabled { color: var(--muted); background: none; border: 1px dashed var(--muted); cursor: not-allowed; }
+:focus-visible, .answers input:focus-visible + span { outline: 3px solid #0B62C4; outline-offset: 2px; }
+
+.servers { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 20px 0 14px; }
+fieldset { display: flex; flex-direction: column; align-items: center; min-width: 0; margin: 0; padding: 18px 16px; border: 1px solid var(--line); border-radius: 14px; }
+.bluesky { --server: #0B62C4; }
+.eurosky { --server: #2F343A; }
+.cone { display: block; width: 132px; height: 125px; }
+.tag { display: block; margin: 8px 0 12px; padding: 3px 14px; font-weight: 600; color: #fff; background: var(--server); border-radius: 99px; }
+.address { width: 100%; margin: 10px 0 0; font: 13px/1.4 ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
+.answers { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; margin-top: 14px; }
+.answers label { position: relative; display: grid; }
+.answers input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.answers span { display: grid; place-items: center; }
+.answers input:checked + span { font-weight: 600; color: #fff; background: var(--main); border-color: var(--main); }
+.field { display: block; width: 100%; margin-top: 14px; }
+.field input { display: block; width: 100%; min-height: 44px; margin-top: 4px; padding: 9px 12px; background: var(--paper); border: 1px solid var(--muted); border-radius: 8px; }
+.name { max-width: 380px; margin-bottom: 16px; }
+pre { margin: 14px 0; padding: 14px 16px; font: 15px/1.5 ui-monospace, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; }
+
+#results { margin: 16px 0; padding: 0; list-style: none; }
+#results li { margin: 8px 0; padding-left: 14px; border-left: 5px solid var(--server); }
+#tile { max-width: 420px; margin-top: 16px; }
+#tile iframe { display: block; width: 100%; border: 0; border-radius: 6px; background: #fff; }
+#tile.busy { min-height: 420px; }
+
+footer { margin-top: 56px; padding: 18px 0 40px; font-size: 15px; color: var(--muted); border-top: 1px solid var(--line); }
+
+@media (max-width: 600px) {
+  h1 { margin-top: 24px; font-size: 38px; }
+  .ask { font-size: 20px; }
+  .servers { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<main>
+  <h1>Cone 7</h1>
+  <p class="ask">Can your host run a tile from Bluesky and Eurosky today?</p>
+  <p>The same State Counter tile is stored on both. Copy its two addresses, open each in your own host, tap once, and paste what you saw.</p>
+
+  <section>
+    <h2>Test your host</h2>
+    <div class="servers" id="servers"></div>
+    <p>“Ran” means the number went up when you tapped.</p>
+    <p>Reload your host before the second one, so it starts fresh.</p>
+
+    <label class="field name">Your host’s name<input id="host" type="text" maxlength="80" autocomplete="off"></label>
+    <button type="button" class="main" id="copy" disabled>Copy my report</button>
+    <p class="quiet" id="copied" role="status"></p>
+    <pre id="report" tabindex="0" aria-label="Your report" hidden></pre>
+    <p>Paste it into the Cone 7 thread in tile hosts, where you can see what others found.</p>
+  </section>
+
+  <section id="compare">
+    <h2>Didn’t run? Compare it here.</h2>
+    <p>This page can try both with <a href="/webtiles/bat/">Bat</a>, a tiny host. It checks the two servers, not your own host.</p>
+    <button type="button" id="try">Try it here with Bat</button>
+    <ul id="results" role="status"></ul>
+    <p id="meaning" hidden></p>
+    <div id="tile"></div>
+  </section>
+</main>
+
+<footer>
+  <p>For now this only asks whether the tile ran. Later it could ask how, and include more servers.</p>
+  <p>Why “Cone 7”? Potters put small cones in the kiln that bend when it’s hot enough.</p>
+  <p>Part of <a href="https://thunderbird.cafe/">thunderbird.cafe</a>. Your answers stay in this tab until you paste them somewhere. The check with Bat runs tiles through <a href="https://webtil.es/">Robin Berjon’s loading server</a>.</p>
+</footer>
+
+<script type="module">
+const $ = (id) => document.getElementById(id);
+
+const SERVERS = [
+  { id: 'bluesky', name: 'Bluesky', tile: 'at://did:plc:ro563p5faldqu44apudq44k4/ing.dasl.masl/3n5stonpj5f27' },
+  { id: 'eurosky', name: 'Eurosky', tile: 'at://did:plc:fu65uxhacwbm75zdaop467wu/ing.dasl.masl/3n54oxerjqc7m' },
+];
+const ANSWERS = ['Ran', 'Partly', 'Didn’t run', 'Not sure'];
+const WAIT = 30_000;        // how long the check with Bat waits for a tile's hello
+
+// ---- What the visitor has said, kept in this tab only, so a reload doesn't lose it. ----
+const KEY = 'cone-7';
+let state = { host: '', answers: {}, notes: {}, results: {}, next: null };
+try { state = { ...state, ...JSON.parse(sessionStorage.getItem(KEY)) }; } catch { /* start empty */ }
+const keep = () => { try { sessionStorage.setItem(KEY, JSON.stringify(state)); return true; } catch { return false; } };
+
+// ---- The cones: standing at 0, bent over at 1. ----
+const STANDING = [34, 91, 42, 54, 50, 14, 58, 54, 66, 91];
+const BENT = [34, 91, 40, 8, 96, 72, 66, 42, 66, 91];
+const conePath = (bend) => {
+  const [a, b, c, d, e, f, g, h, i, j] = STANDING.map((from, n) => +(from + (BENT[n] - from) * bend).toFixed(2));
+  return `M${a} ${b}Q${c} ${d} ${e} ${f}Q${g} ${h} ${i} ${j}Z`;
+};
+const bends = {};
+function bendTo(id, to, atOnce) {
+  const path = $(`cone-${id}`), from = bends[id]?.now ?? 0, start = performance.now(), mine = bends[id] = { now: from };
+  if (atOnce || matchMedia('(prefers-reduced-motion: reduce)').matches) { mine.now = to; path.setAttribute('d', conePath(to)); return; }
+  requestAnimationFrame(function step(time) {
+    if (bends[id] !== mine) return;                   // another answer was picked meanwhile
+    const t = Math.min(Math.max((time - start) / 700, 0), 1);
+    mine.now = from + (to - from) * (1 - (1 - t) ** 3);
+    path.setAttribute('d', conePath(mine.now));
+    if (t < 1) requestAnimationFrame(step);
+  });
+}
+
+// ---- Test your host. ----
+async function copyText(text, fallback) {
+  try { await navigator.clipboard.writeText(text); return true; }
+  catch { fallback.hidden = false; getSelection().selectAllChildren(fallback); return false; }
+}
+
+for (const { id, name, tile } of SERVERS) {
+  const box = document.createElement('fieldset');
+  box.className = id;
+  box.innerHTML = `
+    <svg class="cone" viewBox="0 0 110 104" aria-hidden="true"><path id="cone-${id}" fill="var(--cone)" d="${conePath(0)}"/><rect x="16" y="90" width="78" height="13" rx="4" fill="var(--server)"/></svg>
+    <span class="tag" id="tag-${id}">${name}</span>
+    <button type="button" id="address-${id}" aria-label="Copy the ${name} address">Copy address</button>
+    <p class="address" id="shown-${id}" hidden>${tile}</p>
+    <div class="answers">${ANSWERS.map((a) => `<label><input type="radio" name="${id}" value="${a}"><span>${a}</span></label>`).join('')}</div>
+    <label class="field" id="partly-${id}" hidden>What did you see?<input id="note-${id}" type="text" maxlength="200" autocomplete="off"></label>`;
+  box.setAttribute('aria-labelledby', `tag-${id}`);
+  $('servers').append(box);
+
+  const show = (atOnce) => {
+    const answer = state.answers[id];
+    bendTo(id, { Ran: 1, Partly: 0.5 }[answer] ?? 0, atOnce);
+    $(`partly-${id}`).hidden = answer !== 'Partly';
+  };
+  let back;
+  $(`address-${id}`).addEventListener('click', async (ev) => {
+    const button = ev.currentTarget;
+    button.textContent = await copyText(tile, $(`shown-${id}`)) ? 'Copied' : 'Selected below: copy it';
+    clearTimeout(back);
+    back = setTimeout(() => { button.textContent = 'Copy address'; }, 2500);
+  });
+  for (const radio of box.querySelectorAll('input[type=radio]')) {
+    radio.checked = radio.value === state.answers[id];
+    radio.addEventListener('change', () => { state.answers[id] = radio.value; show(false); changed(); });
+  }
+  $(`note-${id}`).value = state.notes[id] ?? '';
+  $(`note-${id}`).addEventListener('input', (ev) => { state.notes[id] = ev.target.value; changed(); });
+  show(true);
+}
+
+const oneLine = (text) => (text ?? '').replace(/\s+/g, ' ').trim();
+function report() {
+  const day = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+  const lines = SERVERS.map(({ id, name }) => {
+    const note = state.answers[id] === 'Partly' ? oneLine(state.notes[id]) : '';
+    return `${name}: ${state.answers[id]}${note && ` (${note})`}`;
+  });
+  return [`Cone 7, ${day}`, `Host: ${oneLine(state.host)}`, ...lines].join('\n');
+}
+function ready() {
+  const missing = [...SERVERS.filter(({ id }) => !ANSWERS.includes(state.answers[id])).map(({ name }) => `an answer for ${name}`), ...oneLine(state.host) ? [] : ['your host’s name']];
+  $('copy').disabled = missing.length > 0;
+  $('copied').textContent = missing.length ? `Still needed: ${missing.join(', ')}.` : '';
+}
+function changed() { keep(); $('report').hidden = true; ready(); }
+
+$('host').value = state.host;
+$('host').addEventListener('input', () => { state.host = $('host').value; changed(); });
+$('copy').addEventListener('click', async () => {
+  $('report').textContent = report();
+  $('report').hidden = false;
+  $('copied').textContent = await copyText($('report').textContent, $('report')) ? 'Copied:' : 'Selected below: copy it.';
+});
+ready();
+
+// ---- Compare it here: one tile at a time, the page reloaded before each, so the second gets no help from the first. ----
+function showResults(trying) {
+  $('results').replaceChildren(...SERVERS.filter(({ id }) => state.results[id] || trying === id).map(({ id, name }) => {
+    const line = document.createElement('li'), who = document.createElement('b');
+    line.className = id;
+    who.textContent = `${name}: `;
+    line.append(who, trying === id ? 'trying…' : state.results[id].words);
+    return line;
+  }));
+  const all = SERVERS.map(({ id }) => state.results[id]);
+  $('meaning').hidden = !!trying || !all.every(Boolean);
+  $('meaning').textContent = all.every((r) => r?.ran) ? 'Both started here. If one doesn’t run in your host, look at the host first.'
+    : all.some((r) => r?.ran) ? 'Only one started here. Try again in a few minutes before deciding it’s the server.'
+    : 'Neither started here. That points to this browser, your connection or the loading server more than to either server.';
+  $('try').disabled = !!trying;
+  $('try').textContent = trying ? 'Trying…' : all.every(Boolean) ? 'Try it again' : 'Try it here with Bat';
+}
+
+async function tryTile({ tile }) {
+  const failed = (words) => ({ ran: false, words });
+  // Fresh copies, not ones this browser kept from an earlier try.
+  const plain = globalThis.fetch;
+  globalThis.fetch = (url, options) => plain(url, { ...options, cache: 'no-store' });
+  let b, over = null;
+  const end = performance.now() + WAIT;
+  try {
+    const { bat } = await import('/webtiles/bat/bat.js');
+    b = bat({ spot: $('tile'), maxHeight: 420 });
+    b.open(tile).then((r) => { if (!r.ok) over = r.reason; }, () => { over = 'That tile couldn’t be opened.'; });
+  } catch { return failed('Bat itself didn’t load. Reload this page and try again.'); }
+  finally { setTimeout(() => { globalThis.fetch = plain; }, WAIT); }
+  // `canSave` turns true when the tile says hello. (`open` also answers "ok" for a tile that never does.)
+  while (performance.now() < end) {
+    if (b.canSave) return { ran: true, words: 'started here.' };
+    if (over) return failed(/fetched just now/.test(over) ? `${over} This could be the server, the address lookup or your connection.` : over);
+    await new Promise((next) => setTimeout(next, 100));
+  }
+  b.close();
+  return failed(`It didn’t start within ${WAIT / 1000} seconds.`);
+}
+
+function go(id) {
+  state.next = id;
+  if (keep()) location.reload();
+  else run(id);                                       // no storage here: carry on without the reload
+}
+async function run(id) {
+  const n = SERVERS.findIndex((s) => s.id === id);
+  state.next = null;                                  // so reloading by hand stops the check
+  keep();
+  $('tile').className = 'busy';
+  showResults(id);
+  $('compare').scrollIntoView({ block: 'start' });
+  state.results[id] = await tryTile(SERVERS[n]);
+  keep();
+  const after = SERVERS[n + 1];
+  if (!after) { $('tile').className = ''; showResults(); return; }
+  showResults(after.id);
+  await new Promise((next) => setTimeout(next, 1500)); // long enough to see the first one
+  go(after.id);
+}
+$('try').addEventListener('click', () => { state.results = {}; showResults(SERVERS[0].id); go(SERVERS[0].id); });
+showResults();
+if (SERVERS.some(({ id }) => id === state.next)) run(state.next);
+</script>
+</body>
+</html>
