@@ -1,0 +1,6 @@
+cd C:\thunderbird-cafe\pyxorium.github.io
+git add public/webtiles/cone-7/index.html
+git add commit-cone-7-2.txt
+git status
+git commit -m "Cone 7: kiln shelves and bricks, a look for each answer, and open to search engines"
+git push

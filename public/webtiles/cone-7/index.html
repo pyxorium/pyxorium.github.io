@@ -4,8 +4,6 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self'; connect-src 'self' https:; frame-src https://load.webtil.es; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- Remove the next line when the page is announced, so search engines may list it. -->
-<meta name="robots" content="noindex">
 <title>Cone 7: can your host run this web tile?</title>
 <meta name="description" content="Open the same web tile from Bluesky and Eurosky in your own host, and share what you saw.">
 <link rel="canonical" href="https://thunderbird.cafe/webtiles/cone-7/">
@@ -42,7 +40,7 @@ button:hover:enabled, .answers label:hover span { border-color: var(--main); }
 fieldset { display: flex; flex-direction: column; align-items: center; min-width: 0; margin: 0; padding: 18px 16px; border: 1px solid var(--line); border-radius: 14px; }
 .bluesky { --server: #0B62C4; }
 .eurosky { --server: #2F343A; }
-.cone { display: block; width: 132px; height: 125px; }
+.cone { display: block; width: 132px; height: 142px; }
 .tag { display: block; margin: 8px 0 12px; padding: 3px 14px; font-weight: 600; color: #fff; background: var(--server); border-radius: 99px; }
 .address { width: 100%; margin: 10px 0 0; font: 13px/1.4 ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
 .answers { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; margin-top: 14px; }
@@ -61,7 +59,23 @@ pre { margin: 14px 0; padding: 14px 16px; font: 15px/1.5 ui-monospace, Consolas,
 #tile iframe { display: block; width: 100%; border: 0; border-radius: 6px; background: #fff; }
 #tile.busy { min-height: 420px; }
 
-footer { margin-top: 56px; padding: 18px 0 40px; font-size: 15px; color: var(--muted); border-top: 1px solid var(--line); }
+footer { padding: 6px 0 40px; font-size: 15px; color: var(--muted); }
+.kiln { container-type: inline-size; display: flow-root; position: relative; width: min(840px, 100%); margin: 0 auto; }
+.wall { display: none; position: absolute; top: 0; width: 80px; height: 100%; opacity: .72; }
+.left { right: 100%; } .right { left: 100%; }
+.shelf { height: 13px; margin: 40px calc((100cqw - 100%) / -2) 0; background: linear-gradient(#FFFDF8 0 4px, #D9BE98 4px, #C9A87C); box-shadow: 0 9px 12px -6px #3B2A2055; }
+.shelf + section { margin-top: 34px; }
+.shelf.last { margin-bottom: 22px; }
+@media (min-width: 1020px) { .wall { display: block; } }
+.cone path { transition: fill .7s; }
+.shine { opacity: 0; transition: opacity .5s; }
+.cone[data-answer="Ran"] .shine { opacity: .6; transition-delay: .4s; }
+.cone[data-answer="Ran"] { --cone: #92371F; }
+.cone[data-answer="Partly"] { --cone: #B34E28; }
+.cone[data-answer="Didn’t run"] { --cone: #DDB398; }
+.huh { opacity: 0; font: 700 22px system-ui, "Segoe UI", sans-serif; fill: var(--muted); }
+.cone[data-answer="Not sure"] .huh { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .cone path, .shine { transition: none; } }
 
 @media (max-width: 600px) {
   h1 { margin-top: 24px; font-size: 38px; }
@@ -71,6 +85,8 @@ footer { margin-top: 56px; padding: 18px 0 40px; font-size: 15px; color: var(--m
 </style>
 </head>
 <body>
+<div class="kiln">
+<svg class="wall left" aria-hidden="true"><defs><pattern id="bricks-left" width="80" height="240" patternUnits="userSpaceOnUse"><rect width="80" height="240" fill="#D3BFA3"/><rect x="-28" y="1" width="50" height="22" rx="1.5" fill="#EEE2CF"/><rect x="25" y="1" width="54" height="22" rx="1.5" fill="#E6D3B8"/><rect x="0" y="25" width="50" height="22" rx="1.5" fill="#E3CDB0"/><rect x="53" y="25" width="50" height="22" rx="1.5" fill="#E8D2B4"/><rect x="-28" y="49" width="50" height="22" rx="1.5" fill="#EADBC4"/><rect x="25" y="49" width="54" height="22" rx="1.5" fill="#EADBC4"/><rect x="0" y="73" width="50" height="22" rx="1.5" fill="#EBDDC8"/><rect x="53" y="73" width="50" height="22" rx="1.5" fill="#EADBC4"/><rect x="-28" y="97" width="50" height="22" rx="1.5" fill="#EEE2CF"/><rect x="25" y="97" width="54" height="22" rx="1.5" fill="#EBDDC8"/><rect x="0" y="121" width="50" height="22" rx="1.5" fill="#EADBC4"/><rect x="53" y="121" width="50" height="22" rx="1.5" fill="#EBDDC8"/><rect x="-28" y="145" width="50" height="22" rx="1.5" fill="#E6D3B8"/><rect x="25" y="145" width="54" height="22" rx="1.5" fill="#EADBC4"/><rect x="0" y="169" width="50" height="22" rx="1.5" fill="#EADBC4"/><rect x="53" y="169" width="50" height="22" rx="1.5" fill="#E3CDB0"/><rect x="-28" y="193" width="50" height="22" rx="1.5" fill="#E3CDB0"/><rect x="25" y="193" width="54" height="22" rx="1.5" fill="#EADBC4"/><rect x="0" y="217" width="50" height="22" rx="1.5" fill="#E6D3B8"/><rect x="53" y="217" width="50" height="22" rx="1.5" fill="#EADBC4"/></pattern><linearGradient id="scorch-left" x1="0" x2="1"><stop offset=".35" stop-color="#A65A2A" stop-opacity="0"/><stop offset="1" stop-color="#A65A2A" stop-opacity=".34"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#bricks-left)"/><rect width="100%" height="100%" fill="url(#scorch-left)"/></svg><svg class="wall right" aria-hidden="true"><defs><pattern id="bricks-right" width="80" height="240" patternUnits="userSpaceOnUse"><rect width="80" height="240" fill="#D3BFA3"/><rect x="-28" y="1" width="50" height="22" rx="1.5" fill="#EEE2CF"/><rect x="25" y="1" width="54" height="22" rx="1.5" fill="#E6D3B8"/><rect x="0" y="25" width="50" height="22" rx="1.5" fill="#E3CDB0"/><rect x="53" y="25" width="50" height="22" rx="1.5" fill="#E8D2B4"/><rect x="-28" y="49" width="50" height="22" rx="1.5" fill="#EADBC4"/><rect x="25" y="49" width="54" height="22" rx="1.5" fill="#EADBC4"/><rect x="0" y="73" width="50" height="22" rx="1.5" fill="#EBDDC8"/><rect x="53" y="73" width="50" height="22" rx="1.5" fill="#EADBC4"/><rect x="-28" y="97" width="50" height="22" rx="1.5" fill="#EEE2CF"/><rect x="25" y="97" width="54" height="22" rx="1.5" fill="#EBDDC8"/><rect x="0" y="121" width="50" height="22" rx="1.5" fill="#EADBC4"/><rect x="53" y="121" width="50" height="22" rx="1.5" fill="#EBDDC8"/><rect x="-28" y="145" width="50" height="22" rx="1.5" fill="#E6D3B8"/><rect x="25" y="145" width="54" height="22" rx="1.5" fill="#EADBC4"/><rect x="0" y="169" width="50" height="22" rx="1.5" fill="#EADBC4"/><rect x="53" y="169" width="50" height="22" rx="1.5" fill="#E3CDB0"/><rect x="-28" y="193" width="50" height="22" rx="1.5" fill="#E3CDB0"/><rect x="25" y="193" width="54" height="22" rx="1.5" fill="#EADBC4"/><rect x="0" y="217" width="50" height="22" rx="1.5" fill="#E6D3B8"/><rect x="53" y="217" width="50" height="22" rx="1.5" fill="#EADBC4"/></pattern><linearGradient id="scorch-right" x1="1" x2="0"><stop offset=".35" stop-color="#A65A2A" stop-opacity="0"/><stop offset="1" stop-color="#A65A2A" stop-opacity=".34"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#bricks-right)"/><rect width="100%" height="100%" fill="url(#scorch-right)"/></svg>
 <main>
   <h1>Cone 7</h1>
   <p class="ask">Can your host run a tile from Bluesky and Eurosky today?</p>
@@ -89,6 +105,8 @@ footer { margin-top: 56px; padding: 18px 0 40px; font-size: 15px; color: var(--m
     <p>Paste it into the Cone 7 thread in tile hosts, where you can see what others found.</p>
   </section>
 
+  <div class="shelf" aria-hidden="true"></div>
+
   <section id="compare">
     <h2>Didn’t run? Compare it here.</h2>
     <p>This page can try both with <a href="/webtiles/bat/">Bat</a>, a tiny host. It checks the two servers, not your own host.</p>
@@ -97,6 +115,7 @@ footer { margin-top: 56px; padding: 18px 0 40px; font-size: 15px; color: var(--m
     <p id="meaning" hidden></p>
     <div id="tile"></div>
   </section>
+  <div class="shelf last" aria-hidden="true"></div>
 </main>
 
 <footer>
@@ -104,6 +123,7 @@ footer { margin-top: 56px; padding: 18px 0 40px; font-size: 15px; color: var(--m
   <p>Why “Cone 7”? Potters put small cones in the kiln that bend when it’s hot enough.</p>
   <p>Part of <a href="https://thunderbird.cafe/">thunderbird.cafe</a>. Your answers stay in this tab until you paste them somewhere. The check with Bat runs tiles through <a href="https://webtil.es/">Robin Berjon’s loading server</a>.</p>
 </footer>
+</div>
 
 <script type="module">
 const $ = (id) => document.getElementById(id);
@@ -151,7 +171,7 @@ for (const { id, name, tile } of SERVERS) {
   const box = document.createElement('fieldset');
   box.className = id;
   box.innerHTML = `
-    <svg class="cone" viewBox="0 0 110 104" aria-hidden="true"><path id="cone-${id}" fill="var(--cone)" d="${conePath(0)}"/><rect x="16" y="90" width="78" height="13" rx="4" fill="var(--server)"/></svg>
+    <svg class="cone" id="svg-${id}" viewBox="0 -14 110 118" aria-hidden="true"><text class="huh" x="50" y="7" text-anchor="middle">?</text><path id="cone-${id}" fill="var(--cone)" d="${conePath(0)}"/><path class="shine" d="M44 82Q47 50 59 49" fill="none" stroke="#FFE3CF" stroke-width="3.5" stroke-linecap="round"/><rect x="16" y="90" width="78" height="13" rx="4" fill="var(--server)"/></svg>
     <span class="tag" id="tag-${id}">${name}</span>
     <button type="button" id="address-${id}" aria-label="Copy the ${name} address">Copy address</button>
     <p class="address" id="shown-${id}" hidden>${tile}</p>
@@ -162,6 +182,7 @@ for (const { id, name, tile } of SERVERS) {
 
   const show = (atOnce) => {
     const answer = state.answers[id];
+    $(`svg-${id}`).dataset.answer = answer ?? '';
     bendTo(id, { Ran: 1, Partly: 0.5 }[answer] ?? 0, atOnce);
     $(`partly-${id}`).hidden = answer !== 'Partly';
   };
