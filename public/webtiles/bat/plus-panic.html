@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self' https:; frame-src https://load.webtil.es; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Plus Panic</title>
+<meta name="description" content="One button. One rule. The number goes up. An example page for Bat, with a web tile in an arcade cabinet.">
+<link rel="canonical" href="https://thunderbird.cafe/webtiles/bat/plus-panic.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Plus Panic">
+<meta property="og:description" content="One button. One rule. The number goes up. An example page for Bat, with a web tile in an arcade cabinet.">
+<meta property="og:url" content="https://thunderbird.cafe/webtiles/bat/plus-panic.html">
+<meta property="og:image" content="https://thunderbird.cafe/webtiles/bat/plus-panic-card.jpg">
+<meta property="og:image:alt" content="Screenshot of Plus Panic, with a counter on it.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#153f47">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<script type="module" src="./three-pages.js?v=29959360"></script>
+<style>
+@font-face { font-family: Bungee; src: url("./bungee.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Familjen Grotesk"; font-weight: 600; src: url("./familjen-600.woff2") format("woff2"); font-display: swap; }
+* { box-sizing: border-box; }
+p, h1, h2, ul { margin: 0; }
+#tile iframe { display: block; width: 100%; border: 0; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+
+body { margin: 0; min-height: 100vh; overflow-x: hidden; color: #f6e7c4; background: #153f47; font: 600 18px/1.35 "Familjen Grotesk", system-ui, sans-serif; }
+a { color: inherit; text-underline-offset: 3px; }
+:focus-visible { outline: 4px solid #fff; outline-offset: 3px; }
+.room { position: relative; padding-top: 20px; background: radial-gradient(circle, #e8b44c 0 3px, transparent 4px) 10px 0 / 74px 46px, radial-gradient(circle, #c0674c 0 4px, transparent 5px) 48px 22px / 92px 58px, #0f2f36; }
+.room::before { content: ""; position: absolute; inset: 0 0 170px; background: #153f47; }
+.cabinet { position: relative; z-index: 1; width: 700px; max-width: 100%; margin: auto; }
+.top, .screen { width: calc(100% - 116px); margin: auto; }
+.top { position: relative; padding: 12px 14px; background: #4fa58e; }
+.top::before, .top::after { content: ""; position: absolute; top: 0; width: 24px; height: 100%; background: #2f7463; }
+.top::before { right: 100%; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 76%); }
+.top::after { left: 100%; clip-path: polygon(0 0, 100% 0, 100% 76%, 0 100%); }
+h1 { padding: 14px 6px 16px; text-align: center; font: 400 62px/1 Bungee, Impact, sans-serif; color: #b93c26; background: #f5c95c; border: 6px solid #8c2c1c; border-radius: 10px; }
+.screen { padding: 0 24px 10px; background: #4fa58e; }
+.glass { display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; min-height: 400px; padding: 20px 14px; background: #0b2026; }
+#tile { width: 400px; max-width: 100%; }
+#tile iframe { border-radius: 22px; box-shadow: 0 0 0 16px #06161a, 0 0 56px 14px #efe9dc44; }
+#tile[inert] iframe { box-shadow: 0 0 0 16px #06161a, 0 0 60px 26px #f5c95c; }
+.panel { display: flex; justify-content: space-evenly; align-items: center; height: 156px; padding: 0 74px 6px; background: #f5c95c; clip-path: polygon(58px 0, calc(100% - 58px) 0, 100% 100%, 0 100%); }
+.stick { flex: none; width: 96px; overflow: visible; }
+button { flex: none; width: 156px; height: 88px; margin-bottom: 13px; padding: 0 12px; font: 400 26px/1.05 Bungee, Impact, sans-serif; color: #fff6e0; background: #c9432a; border: 0; border-radius: 50%; box-shadow: 0 13px 0 #7d2516; }
+#choose { font-size: 20px; background: #24708f; box-shadow: 0 13px 0 #184c61; }
+button:active:enabled { transform: translateY(8px); box-shadow: 0 5px 0 #7d2516; }
+#choose:active { box-shadow: 0 5px 0 #184c61; }
+button:disabled { color: #5d4a1f; background: #d9ad48; box-shadow: 0 13px 0 #a9822c; }
+.base { min-height: 170px; padding: 18px 40px 22px; text-align: center; color: #153f47; background: #e9efd9; border-top: 8px solid #8c2c1c; }
+#words { min-height: 2.7em; margin-top: 8px; font-size: 17px; }
+.side { position: absolute; bottom: 0; width: 322px; color: #4a2a16; text-decoration: none; }
+.side svg { display: block; width: 100%; height: 700px; }
+.side svg { object-fit: cover; }
+.side span { position: absolute; left: 0; right: 0; top: 31px; text-align: center; font: 400 21px/1.15 Bungee, Impact, sans-serif; }
+.side:hover span { text-decoration: underline; }
+.one { left: calc(50% - 716px); }
+.two { right: calc(50% - 716px); }
+footer { position: relative; z-index: 1; padding: 18px 20px 24px; text-align: center; background: #0b2429; }
+footer p + p { margin-top: 4px; }
+@media (max-width: 1340px) { .side { display: none; } }
+@media (max-width: 720px) {
+  .room { padding-top: 8px; }
+  .top, .screen { width: calc(100% - 32px); }
+  .top { padding: 8px; }
+  .top::before, .top::after { width: 10px; }
+  h1 { padding: 10px 4px 12px; font-size: clamp(30px, 9.6vw, 56px); border-width: 4px; }
+  .screen { padding: 0 8px 8px; }
+  .glass { min-height: 0; padding: 16px; }
+  #tile iframe { border-radius: 14px; box-shadow: 0 0 0 8px #06161a, 0 0 30px 8px #efe9dc33; }
+  .panel { height: 132px; padding: 0 20px 4px; clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 100%, 0 100%); }
+  .base { padding: 16px 18px 20px; }
+}
+@media (max-width: 520px) { .stick { display: none; } button { width: 138px; height: 80px; } #choose { font-size: 18px; } }
+@media (prefers-reduced-motion: no-preference) { button { transition: transform 70ms, box-shadow 70ms; } }
+</style>
+</head>
+<body>
+<div class="room">
+  <a class="side one" href="./marge.html">
+    <svg viewBox="-16 0 362 800" aria-hidden="true"><path d="M0 0H330V800H0Z" fill="#54394c"/><rect x="22" y="20" width="286" height="84" rx="8" fill="#f1dfb4"/><rect x="34" y="140" width="262" height="300" rx="18" fill="#0b2026"/><rect x="56" y="162" width="218" height="256" rx="26" fill="#2f6d62"/><path d="M0 480H330L346 580H-16Z" fill="#382b3a"/><circle cx="90" cy="530" r="17" fill="#e8b44c"/><circle cx="210" cy="530" r="14" fill="#c0674c"/><circle cx="255" cy="530" r="14" fill="#efe9dc"/></svg>
+    <span>Marge’s<br>Pottery</span>
+  </a>
+  <a class="side two" href="./morning-tally.html">
+    <svg viewBox="-16 0 362 800" aria-hidden="true"><path d="M0 0H330V800H0Z" fill="#2d597a"/><rect x="22" y="20" width="286" height="84" rx="8" fill="#f1dfb4"/><rect x="34" y="140" width="262" height="300" rx="18" fill="#0b2026"/><rect x="56" y="162" width="218" height="256" rx="26" fill="#866e40"/><path d="M0 480H330L346 580H-16Z" fill="#1f415a"/><circle cx="90" cy="530" r="17" fill="#e8b44c"/><circle cx="210" cy="530" r="14" fill="#c0674c"/><circle cx="255" cy="530" r="14" fill="#efe9dc"/></svg>
+    <span>Morning<br>Tally</span>
+  </a>
+  <main class="cabinet">
+    <div class="top"><h1>Plus Panic</h1></div>
+    <div class="screen"><div class="glass"><div id="tile"></div></div></div>
+    <div class="panel">
+      <svg class="stick" viewBox="0 0 100 112" aria-hidden="true"><ellipse cx="54" cy="92" rx="46" ry="18" fill="#2a2a2f"/><path d="M54 90L47 34" stroke="#555a60" stroke-width="14" stroke-linecap="round"/><circle cx="46" cy="28" r="28" fill="#2f6f9f"/><circle cx="37" cy="18" r="8" fill="#fff" opacity=".5"/></svg>
+      <button type="button" id="choose">Open a file</button><input type="file" id="file" hidden>
+      <button type="button" id="save" disabled>Save</button>
+    </div>
+    <div class="base">
+      <p>Press the plus to score. Save takes your score home in a file; open the file, or drop it on the screen, to play on.</p>
+      <p id="words" role="status"></p>
+    </div>
+  </main>
+</div>
+<footer>
+  <p>Your score works on <a href="./marge.html">Marge’s Pottery Page</a> and in <a href="./morning-tally.html">The Morning Tally</a> too.</p>
+  <p>This is an example page for <a href="./">Bat</a>, one JS file that adds web tiles to any page.</p>
+</footer>
+</body>
+</html>

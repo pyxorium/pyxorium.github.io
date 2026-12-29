@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self' https:; frame-src https://load.webtil.es; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The Morning Tally</title>
+<meta name="description" content="All the numbers, in order. An example page for Bat, with a web tile on the front page.">
+<link rel="canonical" href="https://thunderbird.cafe/webtiles/bat/morning-tally.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Morning Tally">
+<meta property="og:description" content="All the numbers, in order. An example page for Bat, with a web tile on the front page.">
+<meta property="og:url" content="https://thunderbird.cafe/webtiles/bat/morning-tally.html">
+<meta property="og:image" content="https://thunderbird.cafe/webtiles/bat/morning-tally-card.jpg">
+<meta property="og:image:alt" content="Screenshot of The Morning Tally, with a counter on it.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#dfe0d8">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<script type="module" src="./three-pages.js?v=29959360"></script>
+<style>
+@font-face { font-family: UnifrakturCook; font-weight: 700; src: url("./unifraktur.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Old Standard TT"; src: url("./old-standard-400-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Old Standard TT"; font-style: italic; src: url("./old-standard-400-italic.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Old Standard TT"; font-weight: 700; src: url("./old-standard-700-normal.woff2") format("woff2"); font-display: swap; }
+* { box-sizing: border-box; }
+p, h1, h2, ul { margin: 0; }
+#tile iframe { display: block; width: 100%; border: 0; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+
+body { margin: 0; color: #1c211f; background: #dfe0d8; font: 20px/1.36 "Old Standard TT", Georgia, serif; }
+.paper { max-width: 1440px; margin: auto; padding: 26px 56px 30px; }
+a { color: inherit; text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid #1c211f; outline-offset: 3px; }
+.name { text-align: center; font: 700 clamp(44px, 7.4vw, 104px)/1 UnifrakturCook, "Old Standard TT", serif; }
+.dateline { display: flex; justify-content: space-between; gap: 16px; margin-top: 12px; padding: 5px 2px; font-size: 17px; border: solid #1c211f; border-width: 3px 0 1px; }
+.columns { display: grid; grid-template-columns: minmax(0, 2fr) 429px minmax(0, 1fr); margin-top: 18px; }
+.columns > * { padding: 0 25px; }
+.columns > * + * { border-left: 1px solid #1c211f88; }
+.columns > :first-child { padding-left: 0; }
+.columns > :last-child { padding-right: 0; }
+h2 { font-size: clamp(36px, 3.8vw, 55px); line-height: 1.02; letter-spacing: -.015em; }
+h3 { margin: 0 0 8px; font-size: 27px; line-height: 1.1; }
+.deck { margin: 12px 0 14px; padding-bottom: 12px; font-size: 22px; font-style: italic; line-height: 1.25; border-bottom: 1px solid #1c211f; }
+.story { columns: 2; column-gap: 25px; }
+.story, .briefs { text-align: justify; hyphens: auto; }
+.briefs h3 { text-align: left; }
+.story p + p { text-indent: 1.2em; }
+.briefs section + section { margin-top: 16px; padding-top: 14px; border-top: 1px solid #1c211f; }
+.signed { text-align: right; font-style: italic; }
+#tile { min-height: 200px; padding: 5px; background: #eceade; border: 1px solid #1c211f; }
+#tile[inert] { outline: 3px solid #1c211f; }
+.caption { margin: 8px 0 18px; font-size: 17px; font-style: italic; line-height: 1.25; }
+.notice { padding: 14px 14px 12px; font-size: 18px; line-height: 1.3; text-align: center; border: 3px double #1c211f; }
+.buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 10px; }
+button { padding: 7px 24px 9px; font: 700 21px "Old Standard TT", Georgia, serif; color: #eceade; background: #1c211f; border: 2px solid #1c211f; }
+button:disabled { color: #5a605d; background: none; border: 2px dashed #5a605d; }
+#choose { color: #1c211f; background: none; }
+button:hover:enabled { text-decoration: underline; }
+#words { min-height: 2.6em; margin-top: 8px; font-style: italic; }
+footer { margin-top: 24px; padding-top: 10px; font-size: 17px; text-align: center; border-top: 1px solid #1c211f; }
+@media (max-width: 1220px) {
+  .columns { grid-template-columns: minmax(0, 1fr) 429px; }
+  .columns > :nth-child(2) { padding-right: 0; }
+  .story { columns: 1; }
+  .columns > .briefs { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 18px 30px; margin-top: 22px; padding: 16px 0 0; border: 0; border-top: 1px solid #1c211f; }
+  .briefs section + section { margin: 0; padding: 0; border: 0; }
+}
+@media (max-width: 860px) {
+  .paper { padding: 16px 16px 24px; }
+  .dateline span:nth-child(2) { display: none; }
+  .columns { grid-template-columns: minmax(0, 1fr); }
+  .columns > * { padding: 0; }
+  .columns > * + * { border: 0; }
+  .lead { display: contents; }
+  .lead header { order: 1; }
+  .front { order: 2; width: 100%; max-width: 410px; margin: 0 auto; }
+  .story { order: 3; margin-top: 22px; }
+  .columns > .briefs { order: 4; }
+}
+@media (max-width: 560px) { .columns > .briefs { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<div class="paper">
+  <header>
+    <h1 class="name">The Morning Tally</h1>
+    <div class="dateline"><span>Morning edition</span><span>All the numbers, in order</span><span>Price: one tap</span></div>
+  </header>
+  <main class="columns">
+    <article class="lead">
+      <header>
+        <h2>Count goes up again; clerk asks for a chair</h2>
+        <p class="deck">Officials expect one more at any moment, provided somebody presses the button</p>
+      </header>
+      <div class="story">
+        <p>The count was under way again this morning, the clerk of the tally confirmed from behind a very small desk.</p>
+        <p>“We began at nought, as is customary,” he said. “Then it was one. You could feel the room change.”</p>
+        <p>Residents arriving for the early tram stopped to watch the terracotta dots go up. Several stayed all morning, which was described as steady.</p>
+        <p>The count was carried across town last week in an ordinary file and set down in a second building without losing a single dot. It was then carried back.</p>
+        <p>“People ask who minds it on the way,” said the clerk. “Nobody does. It is all in the file.”</p>
+        <p>A proposal to count backwards on Sundays was heard politely and set aside. The committee meets again at fifty, when there will be cake.</p>
+        <p>Readers may add to the count from this page. No appointment is needed, and children are welcome to press the button twice.</p>
+      </div>
+    </article>
+    <section class="front" aria-label="The tally">
+      <div id="tile"></div>
+      <p class="caption">The tally as it stands. Press the plus to add one.</p>
+      <div class="notice">
+        <div class="buttons"><button type="button" id="save" disabled>Save</button><button type="button" id="choose">Open a file</button><input type="file" id="file" hidden></div>
+        <p>Take the count home in a file. To carry on, open the file here, or drop it on the page.</p>
+        <p id="words" role="status"></p>
+      </div>
+    </section>
+    <div class="briefs">
+      <section><h3>Tomorrow’s weather: countable</h3><p>Light cloud, eleven or twelve of them, clearing by noon. Rain is possible in drops too numerous to list.</p></section>
+      <section><h3>Lost and found</h3><p>Found near the bridge: one number seven, slightly bent. The owner may claim it by describing what comes after.</p></section>
+      <section><h3>Letters</h3><p>Sir, I have read your paper for years and have yet to see the number twelve given its due.</p><p class="signed">A dozen readers</p></section>
+      <section><h3>Out and about</h3><p>Readers are taking their files to <a href="./marge.html">Marge’s Pottery Page</a> and to the <a href="./plus-panic.html">Plus Panic</a> machine, and counting on from there.</p></section>
+    </div>
+  </main>
+  <footer>All of this news is made up. This is an example page for <a href="./">Bat</a>, one JS file that adds web tiles to any page.</footer>
+</div>
+</body>
+</html>

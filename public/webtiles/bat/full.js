@@ -1,7 +1,7 @@
 // The fuller Bat page: an address box that reads links too, a button for files, and dropping.
-import { tallest } from './disc.js?v=cbc65885';
-import { bat } from './bat.js?v=cbc65885';
-import { readPasted } from './address.js?v=cbc65885';
+import { tallest } from './disc.js?v=29959360';
+import { bat } from './bat.js?v=29959360';
+import { readPasted } from './address.js?v=29959360';
 
 const $ = (id) => document.getElementById(id);
 const say = (words) => { $('words').textContent = words; };

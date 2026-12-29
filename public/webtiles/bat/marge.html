@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self' https:; frame-src https://load.webtil.es; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Marge’s Pottery Page</title>
+<meta name="description" content="Pots, glazes and one very good kiln. An example page for Bat, with a web tile for a visitor counter.">
+<link rel="canonical" href="https://thunderbird.cafe/webtiles/bat/marge.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Marge’s Pottery Page">
+<meta property="og:description" content="Pots, glazes and one very good kiln. An example page for Bat, with a web tile for a visitor counter.">
+<meta property="og:url" content="https://thunderbird.cafe/webtiles/bat/marge.html">
+<meta property="og:image" content="https://thunderbird.cafe/webtiles/bat/marge-card.jpg">
+<meta property="og:image:alt" content="Screenshot of Marge’s Pottery Page, with a counter on it.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2f7567">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<script type="module" src="./three-pages.js?v=29959360"></script>
+<style>
+* { box-sizing: border-box; }
+p, h1, h2, ul { margin: 0; }
+#tile iframe { display: block; width: 100%; border: 0; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+
+body { margin: 0; padding: 48px 16px; font: 18px/1.35 "Times New Roman", Tinos, "Liberation Serif", serif; color: #000; background: #2f7567; background-image: radial-gradient(circle at 24px 24px, #4f9a86 0 5px, transparent 6px), linear-gradient(45deg, transparent 47%, #3f8a77 47% 53%, transparent 53%), linear-gradient(-45deg, transparent 47%, #3f8a77 47% 53%, transparent 53%); background-size: 48px 48px; }
+.sheet { max-width: 1080px; margin: auto; padding: 18px 26px 22px; background: #efe9dc; border: 6px outset #d8cfbb; }
+h1 { font: italic bold 58px/1.05 "Times New Roman", Tinos, "Liberation Serif", serif; text-align: center; color: #a4553d; text-shadow: 3px 3px 0 #e2c9a0; }
+.sub { margin: 8px 0 10px; text-align: center; }
+.bar { height: 10px; margin: 8px 0 18px; background: repeating-linear-gradient(90deg, #c0674c 0 24px, #e8b44c 24px 48px, #4f9a86 48px 72px, #33557a 72px 96px); }
+.columns { display: grid; grid-template-columns: 200px minmax(0, 1fr) 260px; gap: 22px; }
+a { color: #00c; }
+a:visited { color: #639; }
+:focus-visible { outline: 3px solid #33557a; outline-offset: 2px; }
+nav { background: #c9c9c4; border: 4px outset #ddd; }
+nav b { display: block; padding: 5px 8px; color: #fff; background: #33557a; }
+nav a { display: block; padding: 8px 10px; border-bottom: 1px solid #999; }
+.pot { display: block; width: 100%; max-width: 200px; margin: 20px auto 0; }
+.middle { text-align: center; }
+.middle h2 { font-size: 25px; color: #000; }
+#tile { width: 408px; max-width: 100%; min-height: 200px; margin: 8px auto 10px; background: #fff; border: 4px inset #ddd; }
+#tile[inert] { border-color: #c0674c; }
+button { padding: 7px 24px; font: bold 18px Arial, "Liberation Sans", sans-serif; color: #000; background: #c9c9c4; border: 4px outset #eee; }
+button:active:enabled { border-style: inset; }
+button:disabled { color: #666; }
+.buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 10px 0 8px; }
+#words { min-height: 2.7em; max-width: 430px; margin: 8px auto 0; font-style: italic; }
+h2 { margin-bottom: 6px; font-size: 25px; line-height: 1.15; color: #33557a; }
+ul { margin: 4px 0 16px; padding-left: 20px; }
+li { margin: 4px 0; }
+.new { display: inline-block; padding: 1px 5px; font: bold 13px Arial, "Liberation Sans", sans-serif; color: #900; background: #e8b44c; transform: rotate(-6deg); }
+.ring { margin: 0 0 16px; padding: 9px; text-align: center; background: #e4dac5; border: 4px outset #ddd; }
+.side p { margin-bottom: 16px; }
+footer { margin-top: 16px; padding-top: 12px; text-align: center; border-top: 2px groove #ddd; }
+@media (max-width: 1000px) {
+  .columns { grid-template-columns: minmax(0, 1fr) 260px; }
+  .left { grid-column: 1 / -1; order: 3; display: grid; grid-template-columns: 1fr 200px; gap: 22px; align-items: center; }
+  .pot { margin: 0 auto; }
+}
+@media (max-width: 720px) {
+  body { padding: 12px 8px; }
+  .sheet { padding: 14px 12px 18px; }
+  h1 { font-size: 40px; }
+  .columns, .left { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <header>
+    <h1>Marge’s Pottery Page</h1>
+    <p class="sub">Pots, glazes and one very good kiln, since 1996. Best viewed with the kettle on.</p>
+    <div class="bar"></div>
+  </header>
+  <div class="columns">
+    <div class="left">
+      <nav><b>Places I like</b><a href="./plus-panic.html">The arcade</a><a href="./morning-tally.html">The newspaper</a><a href="./">Where I got my counter</a><a href="./guide.html">How to get one too</a></nav>
+      <div>
+        <svg class="pot" viewBox="0 0 200 230" role="img" aria-label="Drawing of a green pot with two cream stripes"><ellipse cx="100" cy="205" rx="88" ry="16" fill="#a98a72"/><ellipse cx="100" cy="198" rx="88" ry="16" fill="#c7a48e"/><path d="M58 60C20 100 30 170 70 196H130C170 170 180 100 142 60Z" fill="#4f9a86" stroke="#2f6558" stroke-width="4"/><path d="M37 112Q100 134 163 112M34 138Q100 162 166 138" fill="none" stroke="#efe9dc" stroke-width="6"/><ellipse cx="100" cy="60" rx="44" ry="12" fill="#24483f" stroke="#2f6558" stroke-width="4"/></svg>
+        <p class="sub"><i>Mostly round!</i></p>
+      </div>
+    </div>
+    <main class="middle">
+      <h2>You are visitor number</h2>
+      <div id="tile"></div>
+      <p>(Press the plus if you came more than once.)</p>
+      <div class="buttons"><button type="button" id="save" disabled>Save</button><button type="button" id="choose">Open a file</button><input type="file" id="file" hidden></div>
+      <p>Keep your number in a file, and open it here next time! On a computer you can drop it anywhere on my page.</p>
+      <p id="words" role="status"></p>
+    </main>
+    <div class="side">
+      <h2>What’s new <span class="new">NEW!</span></h2>
+      <ul><li><b>Dec 28:</b> The big blue bowl survived.</li><li><b>Dec 14:</b> The other big blue bowl did not.</li><li><b>Nov 30:</b> Biscuit walked on six wet mugs. They are now a set.</li></ul>
+      <h2>This week’s glaze</h2>
+      <p>Jade over cream. Two thin coats, not one thick one. I will not be taking questions.</p>
+      <h2>Counter ring</h2>
+      <div class="ring">This page is on the<br><b>Counter Web Ring</b><br><a href="./morning-tally.html">Previous</a> | <a href="./plus-panic.html">Next</a><br>Take your file along!</div>
+    </div>
+  </div>
+  <footer>Marge, Biscuit and the bowls are made up. This is an example page for <a href="./">Bat</a>, one JS file that adds web tiles to any page.</footer>
+</div>
+</body>
+</html>
