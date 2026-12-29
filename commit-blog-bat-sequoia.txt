@@ -1,0 +1,12 @@
+Bookkeeping after Sequoia published the Bat post (record 3n5rzjd6akg2r).
+Run directly in C:\thunderbird-cafe\pyxorium.github.io, in a PowerShell window.
+
+cd C:\thunderbird-cafe\pyxorium.github.io
+node --test test/*.test.mjs test/gallery/*.test.mjs
+git add .sequoia-state.json
+git add src\content\blog\bat.mdx
+git add test\at-tags.test.mjs
+git add commit-blog-bat-sequoia.txt
+git status
+git commit -m "Bat: published through Sequoia (its record address, the state file, the at-tags test)"
+git push
