@@ -1,0 +1,107 @@
+---
+title: 'Bat: one JS file that adds web tiles to any page'
+description: 'Paste 11 lines into a web page, and it can play web tiles, save them with your progress inside, and open the file again there or on someone else’s page. No account needed.'
+pubDate: 'Dec 28 2026'
+heroImage: '../../assets/bat-cover.jpg'
+---
+
+import BatDemo from '../../components/BatDemo.astro';
+import Enlarge from '../../components/Enlarge.astro';
+
+Bat is one JavaScript file. Put it beside a web page, paste in 11 lines, and the page can show a [web tile](https://berjon.com/web-tiles/), a small app or game that runs in its own sealed frame. People can save the tile as a file with their progress inside, and open that file again on your page or on someone else's.
+
+Here it is, running in this post.
+
+<BatDemo />
+
+Count up a little and press **Save**. Reload this page and the counter is back at 0. Now drop the file you saved anywhere on the page, and you're back where you were. On a phone, use **Open a file** instead.
+
+If you don't see a counter here, [try it on Bat's own page](https://thunderbird.cafe/webtiles/bat/).
+
+## Passing it around
+
+The file isn't tied to the page it came from. Say Ana has Bat on her web page. She counts to 3, saves, and sends the file to Lee.
+
+Lee doesn't have a web page. He opens the file in [Raku](https://raku.lexicographer.space/), a browser for web tiles, and it opens at 3. He counts on to 7, saves, and sends it to Max.
+
+![Screenshot of Raku with the file from Bat open. A bar at the top reads “Opened from a file (state-counter (7).tile) · author not verified”. The counter reads 7, with “picked up where you left off” under it and seven terracotta dots on the lattice. A note at the bottom reads “Opened with the progress saved in this file. Your progress isn’t saved when you close this. To keep it, save the tile as a file.”](../../assets/bat-raku.png)
+
+Max has Bat on his page too. He drops the file there, and it opens at 7, right where Lee left it.
+
+<Enlarge>
+
+![Three people pass one count along in a file, and none of them needs an account. Ana, on her web page with Bat, counts to 3, saves, and sends Lee the file. Lee, in Raku, a tile browser, carries on to 7, saves, and sends Max the file. Max, on his web page with Bat, opens it, still at 7, right where Lee left it. Below, the same file opens on anyone's page if Bat is on it: Marge's Pottery Page, Plus Panic and The Morning Tally, all at 7. Underneath: The file is the only link between them. It holds the tile and the count, and nobody needs an account.](../../assets/bat-diagram.png)
+
+</Enlarge>
+
+None of them needed an account, and their pages know nothing about each other. The file holds the tile and the count, and that's all it takes. [An earlier post](/blog/tile-saved-state/) shows how the progress fits inside.
+
+## The 11 lines
+
+Download bat.js from [Bat's page](https://thunderbird.cafe/webtiles/bat/), put it in the same folder as your own page, and paste this where you want the tile to go.
+
+```html
+<div id="tile"></div>
+<button id="save">Save</button>
+<span id="words"></span>
+<script type="module">
+  import { bat } from './bat.js';
+  const $ = (id) => document.getElementById(id);
+  const b = bat({ tile: 'at://did:plc:fu65uxhacwbm75zdaop467wu/ing.dasl.masl/3n54oxerjqc7m', spot: $('tile'), save: $('save'), say: $('words') });
+  addEventListener('dragover', (ev) => { ev.preventDefault(); $('tile').inert = true; });
+  addEventListener('dragleave', (ev) => { if (!ev.relatedTarget) $('tile').inert = false; });
+  addEventListener('drop', (ev) => { ev.preventDefault(); $('tile').inert = false; if (ev.dataTransfer.files[0]) b.open(ev.dataTransfer.files[0]); });
+</script>
+```
+
+The part that starts with `at://` is the tile your page opens with. Swap in the address of any public tile. The three lines that start with `addEventListener` let people drop a file on the page. The Bat in this post has a few more, for the **Open a file** button.
+
+There's nothing to install, and no extra server to set up. To keep a tile walled off from your page, it has to run at a separate web address. Robin Berjon, who wrote the web tiles spec, runs [a public loading server](https://webtil.es/) that hands out those addresses. Bat uses his server, and has his loader inside. He keeps improving both, so if tiles ever stop opening, pick up a newer copy of Bat.
+
+[Put a Bat on your wheel](https://thunderbird.cafe/webtiles/bat/guide.html) goes through it step by step, and says how to use a loading server of your own if you'd like one.
+
+The name comes from pottery. A bat is the disc a potter throws on, so a wet pot can be lifted off the wheel without anyone touching it. Lift it off, set it down anywhere.
+
+## Three very different pages
+
+Bat brings the tile and the saving. Everything around it is up to you. Here are three pages with the same file, the same lines and the same counter.
+
+[![Screenshot of Marge’s Pottery Page, made like a home page from the 1990s: a green patterned background, a striped bar, beveled boxes and a drawing of a pot. In the middle, under “You are visitor number”, is the counter at 7, with Save and Open a file below it.](../../assets/bat-marge.png)](https://thunderbird.cafe/webtiles/bat/marge.html)
+
+[Marge's Pottery Page](https://thunderbird.cafe/webtiles/bat/marge.html) has it as a visitor counter.
+
+[![Screenshot of Plus Panic: an arcade cabinet with the counter on its screen, at 7. On the control panel are a joystick, a blue button, Open a file, and a red one, Save. Two darker machines stand on either side, labeled Marge’s Pottery and Morning Tally.](../../assets/bat-plus-panic.png)](https://thunderbird.cafe/webtiles/bat/plus-panic.html)
+
+In [Plus Panic](https://thunderbird.cafe/webtiles/bat/plus-panic.html) it's your score, and Save is a big red button.
+
+[![Screenshot of The Morning Tally, an old-fashioned newspaper. The headline reads “Count goes up again; clerk asks for a chair”. The counter, at 7, is the picture on the front page, with Save and Open a file in a boxed notice under it.](../../assets/bat-morning-tally.png)](https://thunderbird.cafe/webtiles/bat/morning-tally.html)
+
+[The Morning Tally](https://thunderbird.cafe/webtiles/bat/morning-tally.html) put it on the front page.
+
+Save on one of them and open the file on the next. Your count comes along.
+
+## What it can't do yet
+
+- **Most tiles can't be saved.** Any public tile plays in Bat, but a tile has to know how to hand over its progress, and today that's mostly this counter.
+- **Files aren't private or signed.** Anyone who gets your file can see what you did in the tile, and nothing in it shows who saved it or whether it was changed.
+- **It's lightly tested.** Bat works in Edge on Windows and on an Android phone. Firefox, Safari and iPhones haven't been tried.
+
+If you make tiles, or a place to show them, [the draft spec](https://tangled.org/colorado.atprotocol.space/bat/blob/main/SPEC.md) describes how a tile and a page pass progress along: four small messages, and one extra block at the end of the file. Keeping a tile and its progress together in one file was Nick Gerakines's idea. The spec is a draft to try, not a standard, and so far the only tile and the only two hosts using it are ours. It needs other people's.
+
+## Lots of small hosts
+
+Some places that show tiles are big. [mu](https://mu.social/), for example, plays them right inside posts. But a place for tiles can also be one person's web page.
+
+As more people make small hosts of their own, something else can grow up beside the big apps. You could pass a tile back and forth with a friend, from your page to theirs. One day, maybe, two pages could play together live. Bat can't do that, but it's a place to start.
+
+## Links
+
+- [Bat](https://thunderbird.cafe/webtiles/bat/), and [the fuller Bat](https://thunderbird.cafe/webtiles/bat/full.html) with an address box
+- [Put a Bat on your wheel](https://thunderbird.cafe/webtiles/bat/guide.html), the guide
+- [The code](https://tangled.org/colorado.atprotocol.space/bat) and [the draft spec](https://tangled.org/colorado.atprotocol.space/bat/blob/main/SPEC.md)
+- [State Counter](https://github.com/pyxorium/state-counter-tile), the tile
+- [Saved state for web tiles](/blog/tile-saved-state/), the earlier post
+- [Web Tiles, by Robin Berjon](https://berjon.com/web-tiles/)
+- [DASL: Web Tiles specification](https://dasl.ing/tiles.html)
+
+Thanks to Boris Mann for the suggestion behind the title.

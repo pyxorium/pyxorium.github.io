@@ -1,0 +1,105 @@
+---
+// Bat running in a post: the lines the post shows, plus a button for opening a file (nobody can drop one on a phone).
+// It runs the published bat.js as it is, so it isn't part of this site's own tile loader: keep <WebTile> out of a post
+// that has it (two loaders on one page is untried). One per post. The atproto copy of a post drops this tag, so a
+// sentence beside it has to link to Bat's own page.
+---
+<div class="bat-demo">
+	<div class="bat-stage"><div id="bat-tile"></div></div>
+	<div class="bat-buttons">
+		<button type="button" id="bat-save" disabled>Save</button>
+		<button type="button" id="bat-choose">Open a file</button>
+		<input type="file" id="bat-file" hidden />
+	</div>
+	<p id="bat-words" role="status"></p>
+</div>
+
+<script is:inline type="module">
+	import { bat } from '/webtiles/bat/bat.js';
+	const $ = (id) => document.getElementById(`bat-${id}`);
+	const b = bat({ tile: 'at://did:plc:fu65uxhacwbm75zdaop467wu/ing.dasl.masl/3n54oxerjqc7m', spot: $('tile'), save: $('save'), say: $('words'), maxHeight: 420 });
+	addEventListener('dragover', (ev) => { ev.preventDefault(); $('tile').inert = true; });
+	addEventListener('dragleave', (ev) => { if (!ev.relatedTarget) $('tile').inert = false; });
+	addEventListener('drop', (ev) => { ev.preventDefault(); $('tile').inert = false; if (ev.dataTransfer.files[0]) b.open(ev.dataTransfer.files[0]); });
+	$('choose').addEventListener('click', () => $('file').click());
+	$('file').addEventListener('change', () => {
+		const [file] = $('file').files;
+		$('file').value = ''; // so the same file can be picked again
+		if (file) b.open(file);
+	});
+</script>
+
+<style>
+	.bat-demo {
+		margin: 0 0 2em;
+		text-align: center;
+	}
+	/* The clay disc from Bat's own page, with the tile sitting on it. */
+	.bat-stage {
+		position: relative;
+		display: grid;
+		grid-template-columns: minmax(0, min(340px, 90%));
+		place-content: center;
+		min-height: 580px;
+		overflow: hidden;
+	}
+	.bat-stage::before {
+		content: '';
+		position: absolute;
+		top: calc(50% - 285px);
+		left: calc(50% - 285px);
+		width: 570px;
+		height: 570px;
+		border-radius: 50%;
+		background: repeating-radial-gradient(circle, transparent 0 14px, #a9857155 15px 16px) #c7a48e;
+	}
+	#bat-tile {
+		position: relative;
+	}
+	#bat-tile :global(iframe) {
+		display: block;
+		width: 100%;
+		border: 0;
+		border-radius: 4px;
+		box-shadow: 0 2px 2px #4a2f2140, 0 14px 26px #4a2f2155;
+	}
+	#bat-tile[inert] :global(iframe) {
+		outline: 4px solid #34705f;
+	}
+	.bat-buttons {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 10px;
+		margin-top: 14px;
+	}
+	.bat-buttons button {
+		padding: 10px 26px;
+		font: inherit;
+		font-weight: 700;
+		color: #fff;
+		background: #33261f;
+		border: 2px solid #33261f;
+		border-radius: 6px;
+		cursor: pointer;
+	}
+	.bat-buttons #bat-choose {
+		color: #33261f;
+		background: none;
+	}
+	.bat-buttons button:disabled {
+		color: #6a5a50;
+		background: none;
+		border-style: dashed;
+		cursor: not-allowed;
+	}
+	.bat-buttons button:focus-visible {
+		outline: 3px solid #34705f;
+		outline-offset: 2px;
+	}
+	#bat-words {
+		min-height: 3.4em;
+		margin: 10px 0 0;
+		font-size: 0.9em;
+	}
+</style>

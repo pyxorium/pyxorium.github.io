@@ -1,0 +1,38 @@
+Bat blog post: unpack the pictures, preview, then commit and push.
+Every command runs directly in C:\thunderbird-cafe\pyxorium.github.io, in a PowerShell window.
+
+1. Unpack the six pictures into src\assets, then remove the zip:
+
+cd C:\thunderbird-cafe\pyxorium.github.io
+Expand-Archive -Force bat-pictures.zip src\assets
+Remove-Item bat-pictures.zip
+
+2. Preview (stop it with Ctrl+C when done):
+
+npm run dev
+
+Open http://127.0.0.1:4321/blog/bat/
+
+3. After review, build, then commit and push:
+
+npm run build
+git add src\content\blog\bat.mdx
+git add src\components\BatDemo.astro
+git add src\lib\at-alternates.js
+git add src\assets\bat-cover.jpg
+git add src\assets\bat-diagram.png
+git add src\assets\bat-marge.png
+git add src\assets\bat-morning-tally.png
+git add src\assets\bat-plus-panic.png
+git add src\assets\bat-raku.png
+git add commit-blog-bat.txt
+git status
+git commit -m "Blog: Bat, one JS file that adds web tiles to any page (the post, Bat running in it, its pictures and diagram, the cover, and its record in at-alternates)"
+git push
+
+4. Wait for the deploy to go green, open the live page, then go back to the chat for the Sequoia steps:
+
+https://thunderbird.cafe/blog/bat/
+
+Note: node --test test/*.test.mjs test/gallery/*.test.mjs shows 2 failures in at-tags.test.mjs until the bookkeeping
+commit after Sequoia adds the post's entry (its record) to test\at-tags.test.mjs. That is expected.

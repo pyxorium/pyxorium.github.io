@@ -95,4 +95,6 @@ export const AT_ALTERNATES = {
 		`at://${T}/cafe.thunderbird.shipcaptaincrew.game/3n5dnrfm462hh`,
 		`at://${T}/cafe.thunderbird.game.approval/shipcaptaincrew`,
 	],
+	// State Counter, running in the post (Bat's own loader, so it isn't read from an embed) and in its pictures.
+	bat: [tile('did:plc:fu65uxhacwbm75zdaop467wu', '3n54oxerjqc7m')],
 };
