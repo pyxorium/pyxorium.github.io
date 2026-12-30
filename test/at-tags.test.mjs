@@ -55,6 +55,7 @@ const EXPECTED = {
 	'tile-files': [doc('3n2ridfza5h2s'), []],
 	'tile-posts': [doc('3n24zywptby2c'), [tile(W, '3n22c4q7vxsrg')]],
 	'tile-saved-state': [doc('3n552lob6dx2d'), [tile(X, '3n54oxerjqc7m'), `at://${X}/cafe.thunderbird.tile.post/3n4xotjv4o2ya`, tile(X, '3n4xmhhqp2cnx')]],
+	'tile-watch': [doc('3n5vixjnwph2t'), []],
 	'ways-portal-loop': [doc('3myzcrzmmll2f'), [tile(P, '3myyjuyr2ja2s'), MAZE_PLACE, FOREST_PLACE, OBELISK, SLIDE]],
 	'web-tile-foundry': [doc('3mwwkptwny32r'), [tile(W, '3mwwhkjfvfq2o')]],
 	'web-tiles-gallery': [doc('3mwu6ozmlu324'), [tile(T, '3mwbkd6kudm2m')]],

@@ -1,0 +1,12 @@
+Bookkeeping after Sequoia published the tile watch post (record 3n5vixjnwph2t).
+Run directly in C:\thunderbird-cafe\pyxorium.github.io, in a PowerShell window.
+
+cd C:\thunderbird-cafe\pyxorium.github.io
+node --test test/*.test.mjs test/gallery/*.test.mjs
+git add .sequoia-state.json
+git add src\content\blog\tile-watch.mdx
+git add test\at-tags.test.mjs
+git add commit-blog-tile-watch-sequoia.txt
+git status
+git commit -m "Tile watch: published through Sequoia (its record address, the state file, the at-tags test)"
+git push

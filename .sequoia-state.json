@@ -329,6 +329,16 @@
         "uri": "at://did:plc:6vxjigxrqizmbo56gojxico3/app.bsky.feed.post/3n5rzjdrnn22y",
         "cid": "bafyreig3fd4tcforqqtwghlq5n44jlamb23ltwp7xbdouvyvyfknappege"
       }
+    },
+    "src\\content\\blog\\tile-watch.mdx": {
+      "contentHash": "72c6dd68c6f775a1338f58c171a54282135b2e750ec5509074380779dde2c0fb",
+      "atUri": "at://did:plc:6vxjigxrqizmbo56gojxico3/site.standard.document/3n5vixjnwph2t",
+      "lastPublished": "2026-12-30T15:40:47.291Z",
+      "slug": "tile-watch",
+      "bskyPostRef": {
+        "uri": "at://did:plc:6vxjigxrqizmbo56gojxico3/app.bsky.feed.post/3n5vixkenjq2a",
+        "cid": "bafyreihexyrmmp5xjkkdcvmhk2t3szbwxunz2biuju5zel4n2qdyyl2bti"
+      }
     }
   },
   "publication": {
