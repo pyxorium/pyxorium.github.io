@@ -1,0 +1,37 @@
+Tile watch blog post: unpack the pictures, preview, then commit and push.
+Every command runs directly in C:\thunderbird-cafe\pyxorium.github.io, in a PowerShell window.
+
+1. Unpack the four pictures into src\assets, then remove the zip:
+
+cd C:\thunderbird-cafe\pyxorium.github.io
+Expand-Archive -Force tile-watch-pictures.zip src\assets
+Remove-Item tile-watch-pictures.zip
+
+2. Preview (stop it with Ctrl+C when done):
+
+npm run dev
+
+Open http://127.0.0.1:4321/blog/tile-watch/
+
+STOP HERE until Robin and himmel have had their heads-up.
+
+3. On the day it goes out: check that pubDate, near the top of src\content\blog\tile-watch.mdx, is that day's date.
+   Then build, commit and push:
+
+npm run build
+git add src\content\blog\tile-watch.mdx
+git add src\assets\tile-watch-containment-firefox.png
+git add src\assets\tile-watch-himmel-both.png
+git add src\assets\tile-watch-diagram.png
+git add src\assets\tile-watch-cover.png
+git add commit-blog-tile-watch.txt
+git status
+git commit -m "Blog: One way out of a web tile, and watching for it from outside (the post, its pictures and diagram, the cover)"
+git push
+
+4. Wait for the deploy to go green, open the live page, then go back to the chat for the Sequoia steps:
+
+https://thunderbird.cafe/blog/tile-watch/
+
+Note: node --test test/*.test.mjs test/gallery/*.test.mjs shows failures in at-tags.test.mjs until the bookkeeping
+commit after Sequoia adds the post's entry (its record) to test\at-tags.test.mjs. That is expected.

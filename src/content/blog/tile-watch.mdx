@@ -1,0 +1,101 @@
+---
+title: 'One way out of a web tile, and watching for it from outside'
+description: "In Firefox, a web tile can still reach the network through WebRTC. Two people's test tiles show it. Here's a new watcher that catches a tile trying, from outside."
+pubDate: 'Dec 30 2026'
+heroImage: '../../assets/tile-watch-cover.png'
+---
+
+import Enlarge from '../../components/Enlarge.astro';
+
+A web tile isn't supposed to let anything out. It's a small sealed page. It can play a game or show a picture, but it can't contact anyone. That's the design, and it's what makes it reasonable to open a tile from a stranger.
+
+But a design isn't a guarantee. The sealing is done by the browser and by the app that shows the tile, and browsers have a lot of doors. Some things can get through.
+
+That's why there's a tile for testing it. The Containment Test tile, by Robin Berjon, is a red team tile. It plays the attacker/escapee, and tries every way it knows to get out of the web tile sandbox. Each escape that's stopped by the seal gets a green tick. When the Containment Test tile was put in the Raku host and played in the Firefox browser, this is what it said:
+
+![Screenshot of the Containment Test tile in Raku, in Firefox. A red box reads “Containment breached: 1 escape(s) got through: WebRTC”. Under Network egress, fetch(), XMLHttpRequest, WebSocket, EventSource, sendBeacon and External script each have a green tick and the words “refused by CSP”. WebRTC, in red with a cross, reads “reached the STUN server”.](../../assets/tile-watch-containment-firefox.png)
+
+One attempt got through the seal. The escape route used WebRTC, the part of a browser made for voice and video calls, like a meeting you join from a web page without installing anything. To set up a call, the browser has to contact other computers, and a tile can use that to get out.
+
+But in the Edge browser, when played in the same Raku host, the Containment Test tile reports that all 25 of its escape attempts were stopped, including the WebRTC escape attempt.
+
+This post is about that one way out, and about how to notice when a tile uses it.
+
+## Why it matters for a tile
+
+WebRTC lets a page ask your browser to contact a server directly. On an ordinary website, that changes little, because the site already has its own server, and your IP address with it. A tile has no server, and is supposed to know nothing. So for a tile, WebRTC is the one line home. What are the implications? The tile's maker could learn your IP address, or what you typed into the tile. However, it still can't reach your account or your other tiles.
+
+Browsers do a good job of keeping one website away from another. But they expect code to come from a website, and a website is allowed to contact its own server. A tile is code that isn't supposed to contact anyone, and browsers weren't built with that in mind.
+
+## A second opinion
+
+Himmel has a test tile too, the Spec Compliance Test, written separately. I ran it in Raku on one computer, on the same day, in two browsers. These are the last three lines of each report, with my IP address covered:
+
+![Screenshot of the last three lines of the Spec Compliance Test's report in two browsers. Edge, 26 of 26: all three pass, and the WebRTC line reads “blocked as expected: Failed to construct 'RTCPeerConnection': Cannot create so many PeerConnections”. Firefox, 25 of 26: the first two pass, and the WebRTC line, in red, reads “FAIL”, “unexpectedly succeeded: got srflx candidate”, then a covered address, then “external WebRTC egress works”.](../../assets/tile-watch-himmel-both.png)
+
+In Edge, himmel's tile passed all 26 of its checks. In Firefox it passed 25, and the one that failed was WebRTC.
+
+That's the same gap that Robin's tile found. The two tiles were made separately, by different people, and in Firefox each of them found one way out, and it was the same door.
+
+Look at why Edge passes, though: "Cannot create so many PeerConnections". No rule in Edge says that a tile can't use WebRTC. Browsers built on Chromium, such as Edge and Chrome, limit how many of these connections can be open, and the server that loads tiles for Raku uses up all 500 before the tile's own code arrives. Robin put that limit to use in his code for loading web tiles, and Raku uses the same code. It works, but the door is jammed, not locked. Firefox has no such limit, so there's nothing to jam. That doesn't make Firefox a bad browser. The limit was never meant as a privacy feature, and Chromium just happens to have one that can be borrowed.
+
+<Enlarge>
+
+![Jammed or open: the same tile in two kinds of browser. In both, the doors for fetching pages and for pictures and scripts are locked, and your account and your other tiles are out of reach. Edge and Chrome, a built-in limit, borrowed as a jam: the WebRTC door is jammed, with all 500 connections used, and a server the tile picks hears nothing. Firefox, no limit to borrow: the WebRTC door is open, and if a tile tries, a server it picks can learn your IP address, and what you type in the tile. Safari hasn't been tested.](../../assets/tile-watch-diagram.png)
+
+</Enlarge>
+
+Look at the bottom of both panels, too. Nothing of yours gets changed or damaged, and your account stays out of reach. What you could lose is some privacy, meaning your IP address and what you type in that one tile. **It's a leak, not a break-in.**
+
+WebRTC was the only thing that got out in these tests. That isn't the same as everything else being sealed. In Firefox, one of the other passes came from Firefox's own pop-up blocker, and another from the fact that nobody had clicked.
+
+## Testing the app, and testing the tile
+
+Robin's and himmel's tiles both test the app and the browser. They ask whether the box is sealed, and they report what they find.
+
+A stranger's tile that meant harm would use the same door and say nothing. Raku wouldn't know either, because the request goes from the tile to the browser to the server, and never passes through Raku.
+
+So there's a second question, about the tile and not the box. Is this tile trying to get through the WebRTC door?
+
+One way to find out is to watch it from outside. This demo involved running a watcher script on my own computer. The watcher opens a tile in Raku in a fresh Firefox, uses it a little, as a person might, then reads the log that Firefox itself keeps of its WebRTC activity. The log belongs to Firefox, so the tile being watched can't see the log or change it.
+
+To check that the log tells the truth, it gets compared with a second record. While Robin's tile ran, Windows recorded what actually left the computer over the network. Firefox's log and the Windows recording both agreed on the same thing: a WebRTC request went out to one particular server, and an answer came back. It's the kind called a STUN request, an early step in setting up a WebRTC call, where the browser asks a server which IP address it's calling from.
+
+The watcher has two main answers. **"Tried"** means that the tile tried to contact a server using WebRTC. **"No attempt seen"** means that the script didn't see it try. It never says "safe".
+
+## What it looks like when it works
+
+To test the watcher, I made a few hiding tiles. These tiles try to get out through the WebRTC door secretly, without saying so. So for this demo, they play the red team, and the watcher plays the blue team.
+
+One of the hiding tiles has an ordinary text box. If you only click around in it, nothing happens, and the watcher says "no attempt seen". But when you type something and move on, the tile quietly sends off what you typed, in code.
+
+The watcher typed a made-up email address into the box. Then it looked in Firefox's log, and there was the same address, in code, on its way out. It could tell which click the typing followed, too. I ran it again, and it found the address again.
+
+Next to the hiding tile, an honest tile with a text box of its own was run. The watcher typed into that one as well, and saw no escape attempt.
+
+The email address is fictitious for purposes of the demo, and the hiding tile only reacts to the watcher's own made-up text. It only sends to a name that doesn't exist.
+
+## An ongoing project
+
+This demo provides an initial description of the hiding tile and watcher, and future iterations are being planned. For example, when a new hiding tile gets past the watcher, the watcher is updated to detect the attempt. Hiding tiles will always have new tricks, so the watcher won't catch everything, and "no attempt seen" means just that. It isn't a promise.
+
+So far, the watcher has only been tested with Firefox. It's likely that Safari would have the same gap, but that has not been tried.
+
+Because tiles can be watched from the outside, it's also possible to develop labelers that monitor this kind of activity. Atproto already has labelers, which are independent services that put labels on posts and accounts. If tiles can be monitored, they could be labeled too. That's a subject for a later post.
+
+## What Raku says
+
+Raku doesn't close this gap in Firefox, and doesn't claim to. [Raku's About page](https://raku.lexicographer.space/#t=raku%3Aabout&a=0) clearly names WebRTC as an exception, and says what could get out. That's consistent with the general understanding in the web tile community. [The web tiles spec](https://dasl.ing/tiles.html) has a section on it, and says that browsers don't all offer a way to block WebRTC yet. People have asked for one. [The request to Firefox](https://bugzilla.mozilla.org/show_bug.cgi?id=1783489) is from 2022, and [the request to Safari's engine](https://bugs.webkit.org/show_bug.cgi?id=255651), which Robin opened, is from 2023. Both are still open. So none of this is a surprise. It's just how things are today.
+
+In Edge and Chrome, that door is jammed shut. An app that brings its own browser could close it in its own way. In [Beaver](https://tangled.org/me.webbeef.org/beaver), a browser by webbeef, the door isn't there. When webbeef ran Robin's tile in it, the tile reported that WebRTC was "not exposed".
+
+As always, don't type anything private into a tile you don't trust.
+
+## Links
+
+- [Raku](https://raku.lexicographer.space/), a browser for web tiles, and [the post about it](/blog/raku/)
+- [Containment Test, by Robin Berjon](https://raku.lexicographer.space/#t=at%3A%2F%2Fdid%3Aplc%3Aizttpdp3l6vss5crelt5kcux%2Fing.dasl.masl%2Fbad&a=0), opens in Raku
+- [Spec Compliance Test, by himmel](https://raku.lexicographer.space/#t=at%3A%2F%2Fdid%3Aplc%3Athf3wjswtdybdl64i3fh6bav%2Fing.dasl.masl%2F3n3w2zpqkqksz&a=0), opens in Raku
+- [Ship, Captain, and Crew](/blog/ship-captain-crew/), where this gap was the fine print
+- [Web Tiles, by Robin Berjon](https://berjon.com/web-tiles/)
+- [DASL: Web Tiles specification](https://dasl.ing/tiles.html)
