@@ -1,0 +1,92 @@
+---
+title: "Who's in port today? Comparing scores in a daily web tile game"
+description: "See how people on a list you pick did today, once you've saved your own game. Raku, the host, checks every score and shows them to you. The game, a web tile, is never told."
+pubDate: 'Dec 31 2026'
+heroImage: '../../assets/in-port-cover.png'
+---
+
+import Enlarge from '../../components/Enlarge.astro';
+
+You open today's game of [Ship, Captain, and Crew](/blog/ship-captain-crew/). Above it, beside the words **In port**, is a small number. That's how many people on your list have already played today. You press it to see how they did, and it won't say. Not yet:
+
+![Screenshot of Ship, Captain, and Crew in Raku, before the first roll. The line above the game reads “Saves one game a day.”, Promises, and In port with a 2 beside it. An open panel, “In port today”, says “2 people on your list have played. Save your game to see their scores.” It names the list, port, and a note at the bottom says the daily runs on honor, and that saved games are public, so anyone can put you on a list and see your scores.](../../assets/in-port-before.png)
+
+*These are all my own accounts, on a list I made for testing.*
+
+So you play. You find your ship, your captain and your crew, you bring the cargo home or chance it, and you save your game. Now you can see who's in port:
+
+![Screenshot of the same panel after saving. Three rows, each with a score and a streak: @colorado.atprotocol.space, 6, 1 day; @thunderbirdwine.bsky.social, 10, 2 days; and @thunderbird.cafe, marked “you”, 9, 3 days. Under them: “1 still at sea” and “Raku replayed each game here, and they all check out.” Behind the panel, the game reads “Home with 9.”](../../assets/in-port-after.png)
+
+All three players started with the same cargo, a 1 and a 5. Each player made a different choice. One kept the first roll, so their score was 6. One threw the 1 again, got another 5, and went home with 10. The third threw both dice and ended up with 9.
+
+The dice are the same for everyone, so the scores come down to what each person did with them. It's a small thing, and it makes a daily game feel like a place other people go.
+
+The game itself doesn't know about any of this. It doesn't know who's on your list, how they did, or even that there's a list at all.
+
+## The game isn't told
+
+Two words help here. The game is a **web tile**, a small sealed page. Raku is the **host**, the app the tile runs in. Usually a game that shows you your friends' scores has to know who you are and who your friends are. Here the host does that part, outside the game:
+
+<Enlarge>
+
+![How In port works. The list you picked, and the saved games of the people on it, which are public records in each player's own account, go to Raku, the host. Raku reads the list, replays every game with the game's own engine, counts each streak and draws the scores itself. You see the scores once you've saved your own game. Below a dashed line marked “Nothing about the list crosses this line” is the game, a web tile. Raku tells it your own streak, and your own game after a reload. It's never told who you are, the list, their names or their scores.](../../assets/in-port-diagram.png)
+
+</Enlarge>
+
+Raku reads the list you picked, fetches those people's saved games, and draws the panel itself. The game gets no names and no scores.
+
+The game tile gets no hints, either. **In port** sits in a host line that's there for everyone, list or no list. In our tests, the game got exactly the same messages, in a frame of exactly the same size, with a list and without one.
+
+That makes a seventh promise in the list Raku shows above the game:
+
+> Raku can show you scores from a list you pick. The game never sees the list or the scores.
+
+It's in Raku's [public approval record](https://pdsls.dev/at://did:plc:6vxjigxrqizmbo56gojxico3/cafe.thunderbird.game.approval/shipcaptaincrew) for this game too, as `list-scores-not-told-to-game`.
+
+## Showing up, not ranking
+
+There's no first place in port, and there are no medals. The order is shuffled every day by the date, and it's the same shuffle for everyone with that list. Ending up on the top row is a matter of luck.
+
+That's on purpose. Comparing scores is fun, but just kind of showing up and seeing who's there is also a big part of it. So beside each score is a streak, which counts coming back rather than doing well. A sunk cargo scores 0 and still counts as a day.
+
+People on your list who have played before but haven't yet today are a single line at the bottom, such as "1 still at sea". It never says who.
+
+Today's scores wait until after you have played and saved your game for the day, so that nobody else's result can sway your choices. Yesterday's scores are always open.
+
+## What the scores prove, and what they don't
+
+Before Raku shows you a score, it replays that person's game with the game's own engine, the same check it makes before saving yours. It replays the past games behind their streak as well. If a game doesn't come out the same, Raku leaves it out and tells you that one didn't check out, without saying whose.
+
+So every score you see is one the day's dice allow. Some things are still taken on trust, or are simply public:
+
+- **The day comes from each player's own device.** Change the clock, and you can play tomorrow today. [The post about the game](/blog/ship-captain-crew/) said the daily runs on honor, and that this would start to matter once people compare. It does, and it still runs on honor. The panel says so, under the scores.
+- **Saved games are public.** Raku holds today's scores back until you've saved, but they're public records, and anyone who goes looking can read them.
+- **The game isn't told, but servers are asked.** To build the panel, your browser reads the list from public servers (e.g. Bluesky), and the saved games from the servers where those people's accounts live.
+
+## Being on a list
+
+Lists aren't new, but here a list does a little more. What was only a set of names can now bring up scores: how you did today, and how long you've kept coming back.
+
+A saved game is **public, but it isn't announced**. Saving one isn't a post, and it doesn't land in anyone's feed. It's simply a record in your own account.
+
+Being public has a good side. Another app could show your streak, or build its own leaderboard from the same records, without asking Raku first. And because your games are in your account and not in Raku, they'd still be yours if Raku went away.
+
+Some people would still rather their scores weren't public. There are other ways to do this on atproto, such as permissioned spaces and Atmosphere Groups, and they're for a future post.
+
+## Try it, and what's next
+
+[Open the game in Raku](https://raku.lexicographer.space/#t=at%3A%2F%2Fdid%3Aplc%3A6vxjigxrqizmbo56gojxico3%2Fing.dasl.masl%2F3n5c6eujlsc5y&a=0), sign in with an atproto account, such as a Bluesky one, and press **In port**. If the line above the game is folded away, press Raku's little pot at the top right instead.
+
+![Screenshot of the panel for an account that hasn't picked a list yet, “See who else is in port”. It says “Pick a list, and Raku shows you how the people on it did.” Below is one list, port, with 5 people, then a box to paste a link to anyone's list, with a Use it button, and the line “Raku remembers your choice in this browser, for this account.”](../../assets/in-port-list.png)
+
+Pick one of your own lists, or paste a link to anyone else's. Raku checks the first 100 people on it, and remembers your choice in that browser, for that account.
+
+Next we want to look at playing with a private group. For now, saved games are public, and what you do with yours is up to you. Play without saving, and nothing goes into your account. Save, and your games are yours to keep, take with you, or delete. Show up every day, or just when you feel like it.
+
+## Links
+
+- [Ship, Captain, and Crew in Raku](https://raku.lexicographer.space/#t=at%3A%2F%2Fdid%3Aplc%3A6vxjigxrqizmbo56gojxico3%2Fing.dasl.masl%2F3n5c6eujlsc5y&a=0)
+- [Ship, Captain, and Crew: a daily dice game with its promises in public](/blog/ship-captain-crew/)
+- [Raku's approval of the game](https://pdsls.dev/at://did:plc:6vxjigxrqizmbo56gojxico3/cafe.thunderbird.game.approval/shipcaptaincrew), in PDSls
+- [Web Tiles, by Robin Berjon](https://berjon.com/web-tiles/)
+- [DASL: Web Tiles specification](https://dasl.ing/tiles.html)

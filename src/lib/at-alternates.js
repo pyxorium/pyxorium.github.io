@@ -97,4 +97,9 @@ export const AT_ALTERNATES = {
 	],
 	// State Counter, running in the post (Bat's own loader, so it isn't read from an embed) and in its pictures.
 	bat: [tile('did:plc:fu65uxhacwbm75zdaop467wu', '3n54oxerjqc7m')],
+	// The game (linked, not embedded) and Raku's approval record, which now lists the In port promise.
+	'in-port': [
+		tile(T, '3n5c6eujlsc5y'),
+		`at://${T}/cafe.thunderbird.game.approval/shipcaptaincrew`,
+	],
 };

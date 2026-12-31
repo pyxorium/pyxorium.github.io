@@ -1,0 +1,39 @@
+In port blog post: unpack the pictures, preview, then commit and push.
+Every command runs directly in C:\thunderbird-cafe\pyxorium.github.io, in a PowerShell window.
+
+1. Unpack the five pictures into src\assets, then remove the zip:
+
+cd C:\thunderbird-cafe\pyxorium.github.io
+Expand-Archive -Force in-port-pictures.zip src\assets
+Remove-Item in-port-pictures.zip
+
+2. Preview (stop it with Ctrl+C when done):
+
+npm run dev
+
+Open http://127.0.0.1:4321/blog/in-port/
+
+STOP HERE until the post reads the way you want it.
+
+3. On the day it goes out: check that pubDate, near the top of src\content\blog\in-port.mdx, is that day's date.
+   Then build, commit and push:
+
+npm run build
+git add src\content\blog\in-port.mdx
+git add src\assets\in-port-before.png
+git add src\assets\in-port-after.png
+git add src\assets\in-port-list.png
+git add src\assets\in-port-diagram.png
+git add src\assets\in-port-cover.png
+git add src\lib\at-alternates.js
+git add commit-blog-in-port.txt
+git status
+git commit -m "Blog: Who's in port today? Comparing scores in a daily web tile game (the post, its pictures and diagram, the cover, and its records in at-alternates)"
+git push
+
+4. Wait for the deploy to go green, open the live page, then go back to the chat for the Sequoia steps:
+
+https://thunderbird.cafe/blog/in-port/
+
+Note: node --test test/*.test.mjs test/gallery/*.test.mjs shows two failures in at-tags.test.mjs until the bookkeeping
+commit after Sequoia adds the post's entry (its record) to test\at-tags.test.mjs. That is expected.
