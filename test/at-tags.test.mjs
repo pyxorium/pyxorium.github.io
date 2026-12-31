@@ -39,6 +39,7 @@ const EXPECTED = {
 	'daisy-saved-match': [doc('3n5bg6lsgrn27'), [tile(T, '3n5a5kjlttr2a'), tile(T, '3myfnywxt6v2r'), `at://${T}/cafe.thunderbird.daisy.match/3n5bd6lmczoiz`, `at://${T}/cafe.thunderbird.daisy.checkpoint/3n5bd6lmczoiz`, tile(X, '3n4umwrkojsu4')]],
 	'embedding-a-web-tile': [doc('3mwjap2qjij2v'), [tile(T, '3mw763im3qw2t')]],
 	'glass-lantern-and-coaster-carnival': [doc('3mxc5j2nfvu2w'), [tile(W, '3mwz4el5wug24'), tile(P, '3mx6h2wjtgq2h')]],
+	'in-port': [doc('3n5xut36f2n2r'), [tile(T, '3n5c6eujlsc5y'), `at://${T}/cafe.thunderbird.game.approval/shipcaptaincrew`]],
 	'live-pong': [doc('3mzlvloylkq2g'), [tile(T, '3mzl5yvfay72f')]],
 	'mixtape-burndown': [doc('3n2ttk6z37l2p'), [tile(P, '3n2jjchile422'), `at://${P}/cafe.thunderbird.tile.post/3n2smqmn5fko5`, `at://${P}/cafe.thunderbird.audio.track/3n2cz64eheg2v`]],
 	'mixtape-c60': [doc('3mxau3yctbh2w'), [tile(P, '3mx7opazqwe2a')]],

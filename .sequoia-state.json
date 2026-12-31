@@ -339,6 +339,16 @@
         "uri": "at://did:plc:6vxjigxrqizmbo56gojxico3/app.bsky.feed.post/3n5vixkenjq2a",
         "cid": "bafyreihexyrmmp5xjkkdcvmhk2t3szbwxunz2biuju5zel4n2qdyyl2bti"
       }
+    },
+    "src\\content\\blog\\in-port.mdx": {
+      "contentHash": "147d87bb44abba5bfacb6ee2e39c14b9443a53bf0fee623d81d02e8f576c942e",
+      "atUri": "at://did:plc:6vxjigxrqizmbo56gojxico3/site.standard.document/3n5xut36f2n2r",
+      "lastPublished": "2026-12-31T14:18:23.279Z",
+      "slug": "in-port",
+      "bskyPostRef": {
+        "uri": "at://did:plc:6vxjigxrqizmbo56gojxico3/app.bsky.feed.post/3n5xut3riny26",
+        "cid": "bafyreic2jh5ajoppmlwvnfixfwa3uuybbq6ktwepk6vfghxtazbtj7hlca"
+      }
     }
   },
   "publication": {

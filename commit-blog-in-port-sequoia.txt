@@ -1,0 +1,12 @@
+Bookkeeping after Sequoia published the In port post (record 3n5xut36f2n2r).
+Run directly in C:\thunderbird-cafe\pyxorium.github.io, in a PowerShell window.
+
+cd C:\thunderbird-cafe\pyxorium.github.io
+node --test test/*.test.mjs test/gallery/*.test.mjs
+git add .sequoia-state.json
+git add src\content\blog\in-port.mdx
+git add test\at-tags.test.mjs
+git add commit-blog-in-port-sequoia.txt
+git status
+git commit -m "In port: published through Sequoia (its record address, the state file, the at-tags test)"
+git push
