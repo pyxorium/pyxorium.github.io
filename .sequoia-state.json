@@ -349,6 +349,16 @@
         "uri": "at://did:plc:6vxjigxrqizmbo56gojxico3/app.bsky.feed.post/3n5xut3riny26",
         "cid": "bafyreic2jh5ajoppmlwvnfixfwa3uuybbq6ktwepk6vfghxtazbtj7hlca"
       }
+    },
+    "src\\content\\blog\\bat-to-go.mdx": {
+      "contentHash": "3732cebe59e32b2db531c77644c0306c0c240ae52ee06626b3d34e2815089c6e",
+      "atUri": "at://did:plc:6vxjigxrqizmbo56gojxico3/site.standard.document/3n62q3hetmr26",
+      "lastPublished": "2027-01-01T17:31:34.299Z",
+      "slug": "bat-to-go",
+      "bskyPostRef": {
+        "uri": "at://did:plc:6vxjigxrqizmbo56gojxico3/app.bsky.feed.post/3n62q3hwtlc2y",
+        "cid": "bafyreiaqzyi73gbfyw52vy4k263ndiikh5f4lpb7cipeqodzsfljjfbmxi"
+      }
     }
   },
   "publication": {
