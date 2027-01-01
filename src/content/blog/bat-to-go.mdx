@@ -1,0 +1,98 @@
+---
+title: 'A web tile host from your own PDS in four steps'
+description: 'Download a folder, upload it to Wisp with your AT Protocol handle, and you have a page of your own that plays web tiles. No code needed.'
+pubDate: 'Jan 1 2027'
+heroImage: '../../assets/bat-to-go-cover.png'
+---
+
+import Enlarge from '../../components/Enlarge.astro';
+
+You can have a page of your own that plays [web tiles](https://berjon.com/web-tiles/), the small apps and games people publish on the AT Protocol. Its files live in your own account. Putting your page up takes one download and one upload.
+
+[Here's one, live](https://sites.wisp.place/colorado.atprotocol.space/bat-to-go/). It was made with the same download and the same steps shown below.
+
+The page is called **Bat to go**. It's [Bat](https://thunderbird.cafe/webtiles/bat/), our small tile host, packed in a folder that's ready to upload.
+
+## What your page can do with tiles
+
+Paste a tile's address and press **Play**, or open a tile file you already have. The arrows beside the wheel make a tile bigger, and on computers and Android phones it can fill the screen. If a tile can save your progress to a file, a **Save** button appears. Most tiles can't do that yet; [the last Bat post](/blog/bat/) shows what it looks like when one can.
+
+## The four steps
+
+You need a computer and an AT Protocol account. If you're on Bluesky, you already have one. The page goes online through [Wisp](https://wisp.place/), which hosts simple websites out of people's own accounts.
+
+### 1. Download the folder
+
+**[Download bat-to-go.zip](https://thunderbird.cafe/webtiles/bat/bat-to-go.zip)** (279 KB) and unzip it. On Windows, right-click it and choose **Extract All**.
+
+You'll get a folder called `bat-to-go`. Open it, and there's another `bat-to-go` inside, next to a note called `READ ME FIRST.txt`. That inner one is the folder you'll upload.
+
+![Screenshot of File Explorer on Windows after extracting the zip. The address bar reads Downloads, then bat-to-go. The folder holds LICENSE.txt, READ ME FIRST.txt and another folder called bat-to-go, which is highlighted.](../../assets/bat-to-go-folder.png)
+
+*After extracting: the highlighted folder is the one to upload.*
+
+### 2. Sign in to Wisp
+
+Go to [wisp.place](https://wisp.place/) and sign in with your handle. If it offers you a subdomain, you can press **not now**; you don't need one for this.
+
+![Screenshot of Wisp after signing in as @colorado.atprotocol.space. Six tabs run across the top: sites, domains, upload, webhooks, cli & ci, and accounts. Below them is a box to claim a subdomain, with a “not now” button, and a list of sites that is still empty.](../../assets/bat-to-go-signed-in.png)
+
+### 3. Upload it
+
+Open the **upload** tab, choose **new site**, and type a name, such as `my-bat`. Then drag the inner `bat-to-go` folder into the box.
+
+<Enlarge>
+
+![Screenshot of two windows side by side. On the left, File Explorer, with the inner bat-to-go folder circled. An arrow runs from it to the box on the right, in Wisp’s upload form, which reads “drop your site folder here”. Above the box, “new site” is chosen and the site is named my-bat.](../../assets/bat-to-go-drag.png)
+
+</Enlarge>
+
+The box should now say `bat-to-go/` and **8 files**. If the number is different, press **clear** and check that you have the inner folder.
+
+![Screenshot of Wisp’s upload form with the folder in it. The box reads “bat-to-go/, 8 files, 268.4 KB”. Below it are the address the page will have, sites.wisp.place/colorado.atprotocol.space/my-bat, and a deploy button.](../../assets/bat-to-go-eight-files.png)
+
+The page will be public, and so will anything else you put in that folder. When you're ready, press **deploy**, and wait for the line that says **live everywhere**.
+
+![Screenshot of Wisp’s message after deploying my-bat: “uploaded, 8 files”, then the page’s address, sites.wisp.place/colorado.atprotocol.space/my-bat, and “live everywhere”.](../../assets/bat-to-go-deployed.png)
+
+### 4. Open your page
+
+Your page's address is in that same message. Open it and press **Try one saved at 42**. A counter should land on the wheel, already at 42.
+
+Then try a tile from somewhere else. Paste this address and press **Play**:
+
+`at://colorado.atprotocol.space/ing.dasl.masl/3mw7br7577s2n`
+
+[![Screenshot of Bat to go in a browser, at sites.wisp.place/colorado.atprotocol.space/bat-to-go. Under an address box, a Play button and an “Open a tile file” button is a large clay wheel. On the wheel is a tile: a green cube with the at-proto Colorado logo, against a starry sky.](../../assets/bat-to-go-cube.png)](https://sites.wisp.place/colorado.atprotocol.space/bat-to-go/)
+
+*The at-proto Colorado cube. The page and the tile come from the same account.*
+
+It's a cube you can spin. Any public tile's address works the same way, and so does a link to a tile in [Raku](https://raku.lexicographer.space/).
+
+## Make it yours
+
+The words are in `index.html`, and the colors are at the top of `page.css`. Open either one in a text editor and change what you like. Then go back to Wisp's **upload** tab, choose **update a site**, and drop the folder in again. Your address stays the same.
+
+## What lives where
+
+Your page's files are stored on your PDS, the server that holds your account. Wisp reads them from there and serves them as a website. The tiles you open aren't copied to your page; each one comes from whoever published it.
+
+Two other people's work makes this possible. Wisp is free and run by one person. Robin Berjon, who wrote the web tiles spec, runs [the public server](https://webtil.es/) that gives each tile a separate web address to run at, which keeps it sealed off from your page. He keeps improving it, so if tiles stop opening one day, download a newer Bat to go.
+
+We've done these steps in Edge on Windows, with Wisp. The folder is ordinary web page files, so other places that host websites should work too, but we haven't tried any. We haven't tested this version in Firefox or Safari, or on phones.
+
+## If you put one up
+
+The last Bat post ended with an idea: lots of small hosts, run by people on pages of their own. Back then you needed a web page to put Bat on. Now the page comes with it.
+
+If you make one, feel free to reply to this post on Bluesky with the address. We'd love to see it, and to hear which browser you used and whether anything went wrong.
+
+## Links
+
+- [Bat to go, live on Wisp](https://sites.wisp.place/colorado.atprotocol.space/bat-to-go/)
+- [Download bat-to-go.zip](https://thunderbird.cafe/webtiles/bat/bat-to-go.zip)
+- [The code](https://tangled.org/colorado.atprotocol.space/bat), with the same folder in it
+- [Wisp](https://wisp.place/)
+- [Bat: one JS file that adds web tiles to any page](/blog/bat/), the last Bat post
+- [Web Tiles, by Robin Berjon](https://berjon.com/web-tiles/)
+- [DASL: Web Tiles specification](https://dasl.ing/tiles.html)

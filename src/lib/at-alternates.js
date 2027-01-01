@@ -102,4 +102,6 @@ export const AT_ALTERNATES = {
 		tile(T, '3n5c6eujlsc5y'),
 		`at://${T}/cafe.thunderbird.game.approval/shipcaptaincrew`,
 	],
+	// The at-proto Colorado cube, whose address the post gives readers to paste, and which its pictures show.
+	'bat-to-go': [tile('did:plc:ro563p5faldqu44apudq44k4', '3mw7br7577s2n')],
 };

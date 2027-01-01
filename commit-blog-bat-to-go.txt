@@ -1,0 +1,41 @@
+Bat to go blog post: unpack the pictures, preview, then commit and push.
+Every command runs directly in C:\thunderbird-cafe\pyxorium.github.io, in a PowerShell window.
+
+1. Unpack the seven pictures into src\assets, then remove the zip:
+
+cd C:\thunderbird-cafe\pyxorium.github.io
+Expand-Archive -Force bat-to-go-pictures.zip src\assets
+Remove-Item bat-to-go-pictures.zip
+
+2. Preview (stop it with Ctrl+C when done):
+
+npm run dev
+
+Open http://127.0.0.1:4321/blog/bat-to-go/
+
+STOP HERE until the post reads the way you want it.
+
+3. On the day it goes out: check that pubDate, near the top of src\content\blog\bat-to-go.mdx, is that day's date.
+   Then build, commit and push:
+
+npm run build
+git add src\content\blog\bat-to-go.mdx
+git add src\assets\bat-to-go-cover.png
+git add src\assets\bat-to-go-folder.png
+git add src\assets\bat-to-go-signed-in.png
+git add src\assets\bat-to-go-drag.png
+git add src\assets\bat-to-go-eight-files.png
+git add src\assets\bat-to-go-deployed.png
+git add src\assets\bat-to-go-cube.png
+git add src\lib\at-alternates.js
+git add commit-blog-bat-to-go.txt
+git status
+git commit -m "Blog: A web tile host from your own PDS in four steps (the Bat to go post, its pictures, the cover, and its record in at-alternates)"
+git push
+
+4. Wait for the deploy to go green, open the live page, then go back to the chat for the Sequoia steps:
+
+https://thunderbird.cafe/blog/bat-to-go/
+
+Note: node --test test/*.test.mjs test/gallery/*.test.mjs shows two failures in at-tags.test.mjs until the bookkeeping
+commit after Sequoia adds the post's entry (its record) to test\at-tags.test.mjs. That is expected.
